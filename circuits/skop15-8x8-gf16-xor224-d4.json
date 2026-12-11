@@ -1,0 +1,73 @@
+{
+  "id": "skop15-8x8-gf16-xor224-d4",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "SKOP15 8x8 GF(16) (32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(4)",
+  "sota_prev": "361@4 (Joe-b-20 Nov 2026) / 170@19 (NIST)",
+  "delta": "-137 XOR gates (-38.0%) at depth 4",
+  "gate1_rust": "PASS gates=224 depth=4",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 224,
+    "output_depth": 4,
+    "all_wire_depth": 4,
+    "status": "PASS",
+    "circuit_sha256": "3c132925ce44d7e37391f166905993140ee1dca51b7dc1f80ee1d284ad3e1aab",
+    "spec_sha256": "d3c8715b4dcf3f5cfa60f53500493583293fc9539b30c4e861168e62dfe211a1",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 10/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 224 exceeds claimed 223"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 4 exceeds claimed 3"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x7 ^ x17'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 224,
+    "depth": 4,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS skop15-8x8-gf16-xor224-d4 basis=32 random=102400 gates=224 depth=4",
+  "files": {
+    "slp": {
+      "name": "skop15-8x8-gf16-xor224-d4.slp",
+      "sha256": "458b9f125734045784be350f6713e0d885157ea6b84dfc01f9f99db81a635c47"
+    },
+    "ncff": {
+      "name": "skop15-8x8-gf16-xor224-d4.circ.txt",
+      "sha256": "3a1f2a1660418d57189bcbc3755f22b0c35bb1c9a2e96b55d6189f228917ca2e"
+    },
+    "c99": {
+      "name": "skop15-8x8-gf16-xor224-d4.c",
+      "sha256": "a5a4474d966df59d077a4238ffc8515085ab72c3d351c5f119c704542ad10c87"
+    },
+    "verilog": {
+      "name": "skop15-8x8-gf16-xor224-d4.v",
+      "sha256": "c1a7c9869c6919c379c29a22ff9628dc695c1ee75daefb90cdd2aeaf02894a67"
+    }
+  }
+}

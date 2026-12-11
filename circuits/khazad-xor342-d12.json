@@ -1,0 +1,73 @@
+{
+  "id": "khazad-xor342-d12",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Khazad (NESSIE, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(12)",
+  "sota_prev": "432@11 (d<=13) / 344@14 (Joe-b-20 Nov 2026) / 366@18 (NIST)",
+  "delta": "-90 XOR gates at d<=12; dominates 344@14 (-2g, -2d)",
+  "gate1_rust": "PASS gates=342 depth=12",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 342,
+    "output_depth": 12,
+    "all_wire_depth": 12,
+    "status": "PASS",
+    "circuit_sha256": "6f2f058005d290f38c6844b66374a799b2d1a07ec856203ed6d26fccb2ba1466",
+    "spec_sha256": "fb770a922cf6ef5d2102feb0de7ead38a293c7b9fcd708a386a6e2eb59804eb5",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 33/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 342 exceeds claimed 341"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 12 exceeds claimed 11"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x7 ^ x15'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 342,
+    "depth": 12,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS khazad-xor342-d12 basis=64 random=102400 gates=342 depth=12",
+  "files": {
+    "slp": {
+      "name": "khazad-xor342-d12.slp",
+      "sha256": "6f2f058005d290f38c6844b66374a799b2d1a07ec856203ed6d26fccb2ba1466"
+    },
+    "ncff": {
+      "name": "khazad-xor342-d12.circ.txt",
+      "sha256": "8fc8044ad017dacd6e124bfce9fd70ab7462458d929b37477142d66c7c9f1583"
+    },
+    "c99": {
+      "name": "khazad-xor342-d12.c",
+      "sha256": "56c6b1e423b50ebd3e7aab9d8072ad98fda2c8dcbf6223a70f0dc47b4e13fe56"
+    },
+    "verilog": {
+      "name": "khazad-xor342-d12.v",
+      "sha256": "42645a3e1d12e023b09cf8855fd6a928a81ef417f3ff4eb2989fc2ad9bcf932a"
+    }
+  }
+}

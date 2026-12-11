@@ -1,0 +1,81 @@
+{
+  "id": "aria-s2-a32-ad7-g108-gd24",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "ARIA S2 / SB2 (ISO/IEC 18033-3, RFC 5794)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0)",
+  "sota_prev": "No published <=113-gate 32-AND #NOT=0 circuit (absent from NIST/Joe-b-20)",
+  "delta": "108 total gates at 32 AND, GD=24, #NOT=0",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\aria-s2-a32-ad7-g108-gd24.slp -> A=32 AD=7 G=108 GD=24 (reparented: A=32 AD=7 G=108 GD=24)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 32,
+      "XOR": 61,
+      "XNOR": 15,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 32,
+    "total_gates": 108,
+    "mult_depth": 7,
+    "output_depth": 24,
+    "status": "PASS",
+    "circuit_sha256": "c0c22ef5e2c7ce3e75f3d3b841527b49ed5f8845601f20b7cd1a78df3eaa2081",
+    "spec_sha256": "ad3b93423a7de352371d9dcd0caca644f602e842b6f69efad08d8bcb0466a982",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 192/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 108 exceeds claimed 107"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 24 exceeds claimed 23"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 32 exceeds claimed 31"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 32,
+    "AND_depth": 7,
+    "gates": 108,
+    "depth": 24,
+    "XOR": 61,
+    "XNOR": 15,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS aria-s2-a32-ad7-g108-gd24 exhaustive=256/256 random=102400 gates=108",
+  "files": {
+    "slp": {
+      "name": "aria-s2-a32-ad7-g108-gd24.slp",
+      "sha256": "68fe73e4f6bc99e7354c46c103a4797ea0d588f8a96f1dffab0256ee93722a55"
+    },
+    "ncff": {
+      "name": "aria-s2-a32-ad7-g108-gd24.circ.txt",
+      "sha256": "7798781fbf4e44caa5cde45f0bad7c14ec3aa4c80b80e17c259928db81600555"
+    },
+    "c99": {
+      "name": "aria-s2-a32-ad7-g108-gd24.c",
+      "sha256": "5bbb1f5295df0485fa6c4d3be6f7d5dd152182306aa53f76683bd8080b4a520b"
+    },
+    "verilog": {
+      "name": "aria-s2-a32-ad7-g108-gd24.v",
+      "sha256": "74c72c0588bb9c7ed6e95e8692b5ce2d92b2b08d3173d1a0dbbb14a03ba5599a"
+    }
+  }
+}

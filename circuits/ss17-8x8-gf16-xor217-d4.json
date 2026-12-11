@@ -1,0 +1,73 @@
+{
+  "id": "ss17-8x8-gf16-xor217-d4",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "SS17 8x8 GF(16) (32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(4)",
+  "sota_prev": "335@4 (Joe-b-20 Nov 2026) / 178@10 (NIST)",
+  "delta": "-118 XOR gates (-35.2%) at depth 4",
+  "gate1_rust": "PASS gates=217 depth=4",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 217,
+    "output_depth": 4,
+    "all_wire_depth": 4,
+    "status": "PASS",
+    "circuit_sha256": "3e509196aa52dc30dc2c42a24c781999f7d2939e37850b75110c2c296a0abdbd",
+    "spec_sha256": "dfc54819e490e2bd04af9504ae121af28e7d2e8225da2e5978acc603f9fc17c7",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 9/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 217 exceeds claimed 216"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 4 exceeds claimed 3"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x3 ^ x19'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 217,
+    "depth": 4,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS ss17-8x8-gf16-xor217-d4 basis=32 random=102400 gates=217 depth=4",
+  "files": {
+    "slp": {
+      "name": "ss17-8x8-gf16-xor217-d4.slp",
+      "sha256": "70eb36193553fd4bb641f538cd0e47a1049c816fad2df4b53a8a10f921d62b22"
+    },
+    "ncff": {
+      "name": "ss17-8x8-gf16-xor217-d4.circ.txt",
+      "sha256": "0c8dfa79ca21adef2a64770d78d0c53525aaef6d92099f8c6e3e1768f933d78a"
+    },
+    "c99": {
+      "name": "ss17-8x8-gf16-xor217-d4.c",
+      "sha256": "59a6bcd9f57b3912112d2ea0ffede5e03aadbe0ed704cfe361a675836c47ea2b"
+    },
+    "verilog": {
+      "name": "ss17-8x8-gf16-xor217-d4.v",
+      "sha256": "db50aac7563929c999391bc838638ddef34b90050d8930d953ca7c49b8325eba"
+    }
+  }
+}

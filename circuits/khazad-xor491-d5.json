@@ -1,0 +1,73 @@
+{
+  "id": "khazad-xor491-d5",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "Khazad (NESSIE, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5)",
+  "sota_prev": "1055@5 (Joe-b-20 Nov 2026) / 366@18 (NIST)",
+  "delta": "-564 XOR gates (-53.5%) at depth 5",
+  "gate1_rust": "PASS gates=491 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 491,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "1b61efef6d6d97d2fc755ef1d227c9789a2899d124156aca62fe9d6b8b6c78e8",
+    "spec_sha256": "fb770a922cf6ef5d2102feb0de7ead38a293c7b9fcd708a386a6e2eb59804eb5",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 22/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 491 exceeds claimed 490"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x22 ^ x30'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 491,
+    "depth": 5,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS khazad-xor491-d5 basis=64 random=102400 gates=491 depth=5",
+  "files": {
+    "slp": {
+      "name": "khazad-xor491-d5.slp",
+      "sha256": "1b61efef6d6d97d2fc755ef1d227c9789a2899d124156aca62fe9d6b8b6c78e8"
+    },
+    "ncff": {
+      "name": "khazad-xor491-d5.circ.txt",
+      "sha256": "c37e4b88f36bf7d3d9d879ae65005f4ba61d5a8de6c9ccb1c19a60aaa9453272"
+    },
+    "c99": {
+      "name": "khazad-xor491-d5.c",
+      "sha256": "0a1da151d0a4c5350f65f49e2ebf3b92b85b57c25d0b683945b6221f894ce8b5"
+    },
+    "verilog": {
+      "name": "khazad-xor491-d5.v",
+      "sha256": "68f77c756c37d362a0e2ec095a8106f649215841bcaaa685c8b711c9a240eea2"
+    }
+  }
+}

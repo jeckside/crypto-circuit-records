@@ -1,0 +1,81 @@
+{
+  "id": "camellia-s4-a32-ad5-g110-gd23",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "Camellia S4 (ISO/IEC 18033-3, RFC 3713)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0)",
+  "sota_prev": "~113-120 gates",
+  "delta": "110 gates at 32 AND, AD=5, GD=23, #NOT=0 (0-overhead wire rotation of S1)",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\camellia-s4-a32-ad5-g110-gd23.slp -> A=32 AD=5 G=110 GD=23 (reparented: A=32 AD=5 G=110 GD=23)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 32,
+      "XOR": 59,
+      "XNOR": 19,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 32,
+    "total_gates": 110,
+    "mult_depth": 5,
+    "output_depth": 23,
+    "status": "PASS",
+    "circuit_sha256": "41e74f0064f9976745f936a04a2f3befa077cf89047f363b0fafea69bf85f0ad",
+    "spec_sha256": "ff8888a39aefe36cc60514aa4c5b2f5f221035cc8c1c92b5c9c26b8e2ea4a2bd",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 191/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 110 exceeds claimed 109"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 23 exceeds claimed 22"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 32 exceeds claimed 31"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 32,
+    "AND_depth": 5,
+    "gates": 110,
+    "depth": 23,
+    "XOR": 59,
+    "XNOR": 19,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS camellia-s4-a32-ad5-g110-gd23 exhaustive=256/256 random=102400 gates=110",
+  "files": {
+    "slp": {
+      "name": "camellia-s4-a32-ad5-g110-gd23.slp",
+      "sha256": "d301ff4f9118b9b747c1cec954462bb497bbf2017fbf44cb2a3aae99b594a5e0"
+    },
+    "ncff": {
+      "name": "camellia-s4-a32-ad5-g110-gd23.circ.txt",
+      "sha256": "b4b1d817ff56fb9db3988d1af63980be1867c92854bd3f9909d28c3a1bcafe64"
+    },
+    "c99": {
+      "name": "camellia-s4-a32-ad5-g110-gd23.c",
+      "sha256": "c979023e74620031db6624097b627a889992b334bcaea9ac9f2679ce1adbed54"
+    },
+    "verilog": {
+      "name": "camellia-s4-a32-ad5-g110-gd23.v",
+      "sha256": "f6b3b3f67aaf3130ad8d8dd814bb09202dfb35f883ba78d9ffddc0a335f73f3d"
+    }
+  }
+}

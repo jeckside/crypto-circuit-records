@@ -1,0 +1,204 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Author: Eugene Volokitin (volokitineugene@gmail.com)
+  % Affiliation: Saint Petersburg State University of Aerospace Instrumentation (SUAI)
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % whirlwindm0-xor165-d13 32 32   % Whirlwind M0 32x32 diffusion matrix, 165 XOR, depth 13
+
+## Circuit
+begin circuit whirlwindm0-xor165-d13
+
+  % Description: Whirlwind M0 32x32 diffusion matrix, 165 XOR, depth 13
+  % Tally of variables (197): 32 inputs; 32 outputs; 133 intermediates
+  % Tally of gates (165): 165 XOR
+  % Gate depth 13
+  % Gates per gate level: 18 19 18 17 14 13 9 9 13 14 5 9 7
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t133
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x23 x26
+XOR t2 x3 x6
+XOR t3 x4 x13
+XOR t4 x20 x27
+XOR t5 x5 x7
+XOR t6 x19 x29
+XOR t7 x12 x31
+XOR t8 x7 x8
+XOR t9 x2 x29
+XOR t10 x14 x17
+XOR t11 x17 x25
+XOR t12 x9 x21
+XOR t13 x13 x18
+XOR t14 x0 x15
+XOR t15 x23 x31
+XOR t16 x3 x30
+XOR t17 x1 x11
+XOR t18 x13 x22
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t19 x28 t1
+XOR t20 x16 t2
+XOR t21 t3 t4
+XOR t22 x10 t5
+XOR t23 x12 t6
+XOR t24 x5 t7
+XOR t25 t8 t12
+XOR t26 t3 t10
+XOR t27 x11 t8
+XOR t28 x30 t9
+XOR t29 t5 t10
+XOR t30 t2 t11
+XOR t31 t8 t9
+XOR t32 x18 t14
+XOR t33 x24 t2
+XOR t34 x25 t16
+XOR t35 x26 t3
+XOR t36 x9 t2
+XOR t37 x31 t14
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t38 t6 t19
+XOR t39 x9 t22
+XOR t40 t20 t21
+XOR t41 x1 t20
+XOR t42 x22 t21
+XOR t43 x19 t22
+XOR t44 t24 t27
+XOR t45 t9 t24
+XOR t46 t7 t19
+XOR t47 x30 t26
+XOR t48 x11 t29
+XOR t49 t22 t33
+XOR t50 x10 t25
+XOR t51 x20 t26
+XOR t52 t25 t32
+XOR t53 t4 t29
+XOR t54 t29 t36
+XOR t55 x14 t36
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t56 t39 t40
+XOR t57 t38 t41
+XOR t58 t38 t44
+XOR t59 t13 t42
+XOR t60 t31 t43
+XOR t61 t25 t47
+XOR t62 t34 t45
+XOR t63 t15 t42
+XOR t64 t11 t46
+XOR t65 t45 t50
+XOR t66 t1 t49
+XOR t67 t35 t43
+XOR t68 t19 t52
+XOR t69 t16 t43
+XOR t70 x24 t48
+XOR t71 x27 t46
+XOR t72 t49 t54
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t73 t23 t56
+XOR t74 x26 t57
+XOR t75 x15 t59
+XOR t76 t56 t61
+XOR t77 x16 t60
+XOR t78 t59 t65
+XOR t79 t18 t57
+XOR t80 t48 t62
+XOR y28 t68 t69
+XOR t81 t68 t70
+XOR t82 t63 t72
+XOR t83 t14 t70
+XOR t84 t23 t62
+XOR t85 t62 t71
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t86 x18 t73
+XOR t87 t28 t74
+XOR t88 t15 t76
+XOR t89 t60 t75
+XOR t90 t63 t77
+XOR t91 t75 t80
+XOR t92 t32 t74
+XOR t93 t53 t77
+XOR t94 t38 t78
+XOR t95 t69 t73
+XOR t96 x18 t78
+XOR t97 t74 y28
+XOR t98 y28 t85
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR t99 t17 t86
+XOR t100 t58 t87
+XOR t101 t86 t89
+XOR t102 t66 t88
+XOR t103 t74 t91
+XOR t104 t79 t90
+XOR t105 t71 t90
+XOR t106 t77 t86
+XOR y8 t87 t93
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t107 t64 t99
+XOR t108 t30 t100
+XOR y10 t88 t103
+XOR t109 t67 t99
+XOR t110 t51 t101
+XOR t111 t63 t100
+XOR y9 t81 t104
+XOR t112 t37 t101
+XOR y27 t98 t101
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t113 t92 t107
+XOR t114 t75 t108
+XOR t115 t94 y10
+XOR t116 t109 t110
+XOR t117 t56 t107
+XOR y7 t104 t110
+XOR y18 t54 t107
+XOR t118 t55 t108
+XOR t119 t93 t111
+XOR y14 t96 y9
+XOR t120 t82 t109
+XOR y11 t58 t112
+XOR y20 t109 t112
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR y6 t76 t113
+XOR t121 t102 t114
+XOR y25 t23 t114
+XOR t122 t111 t115
+XOR t123 t79 t116
+XOR t124 t117 y7
+XOR y1 t106 y18
+XOR y2 t62 t113
+XOR y16 t116 t118
+XOR t125 t84 t119
+XOR y24 t49 t119
+XOR t126 t102 t118
+XOR y29 t102 y14
+XOR y31 t115 t116
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t127 t95 y6
+XOR t128 t121 t122
+XOR t129 t121 t123
+XOR y5 t120 y25
+XOR y26 t117 t126
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XOR t130 t93 t127
+XOR t131 t105 t127
+XOR t132 t3 t128
+XOR t133 t124 t128
+XOR y4 y10 t129
+XOR y17 t97 t129
+XOR y22 t112 y5
+XOR y23 y8 t127
+XOR y30 t62 t129
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR y0 t56 t131
+XOR y3 t56 t132
+XOR y12 t83 t130
+XOR y13 t30 t131
+XOR y15 t78 t133
+XOR y19 t125 t133
+XOR y21 t79 t132
+end SLP
+end circuit whirlwindm0-xor165-d13

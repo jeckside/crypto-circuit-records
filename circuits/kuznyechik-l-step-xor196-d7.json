@@ -1,0 +1,73 @@
+{
+  "id": "kuznyechik-l-step-xor196-d7",
+  "group": "R2_New_Dmin",
+  "cipher": "Kuznyechik l-step (GOST R 34.12-2015, 8x128)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(7) [Exact D_min=7]",
+  "sota_prev": "415 direct XORs (GOST R 34.12-2015 single-step l-function)",
+  "delta": "-219 XOR gates (-52.8%) at exact theoretical minimum depth D_min=7",
+  "gate1_rust": "PASS gates=196 depth=7",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 8,
+    "cols": 128,
+    "gates": 196,
+    "output_depth": 7,
+    "all_wire_depth": 7,
+    "status": "PASS",
+    "circuit_sha256": "9d09c681793629c67f05488ca3e649d3aab4fb2d6567f93b5694f99d292fe4e2",
+    "spec_sha256": "e52372b1ebceef56fd09ce9200c1400cb48a3724df3ea2be230577ed8379e77e",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 7/8 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/8 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 196 exceeds claimed 195"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 7 exceeds claimed 6"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "s-XOR requires square matrix, got 8x128"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 196,
+    "depth": 7,
+    "rows": 8,
+    "cols": 128
+  },
+  "gate3_c99": "C99_PASS kuznyechik-l-step-xor196-d7 basis=128 random=102400 gates=196 depth=7",
+  "files": {
+    "slp": {
+      "name": "kuznyechik-l-step-xor196-d7.slp",
+      "sha256": "9d09c681793629c67f05488ca3e649d3aab4fb2d6567f93b5694f99d292fe4e2"
+    },
+    "ncff": {
+      "name": "kuznyechik-l-step-xor196-d7.circ.txt",
+      "sha256": "211de48f9e3466128fa0fe0ba557b244f82e8208ba3b928624b77c348d755ff1"
+    },
+    "c99": {
+      "name": "kuznyechik-l-step-xor196-d7.c",
+      "sha256": "fd0ca3c47b971a20e50486c73ffc23e90d95c58ed2714cce0906c235b7af3deb"
+    },
+    "verilog": {
+      "name": "kuznyechik-l-step-xor196-d7.v",
+      "sha256": "02be3f3e313f7549dcb9238b5ae3a836c5773aaa5028e009ee1e4e24e4a0370a"
+    }
+  }
+}

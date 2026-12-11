@@ -1,0 +1,81 @@
+{
+  "id": "sm4-sbox-a35-ad3-g143-gd27",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "SM4 S-Box (ISO/IEC 18033-3, RFC 8998)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0) [FIRST AD=3]",
+  "sota_prev": "None published (first-ever AD=3 SM4 S-Box)",
+  "delta": "FIRST-EVER AD=3 SM4: 143 gates, A=35, GD=27, #NOT=0",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\sm4-sbox-a35-ad3-g143-gd27.slp -> A=35 AD=3 G=143 GD=27 (reparented: A=35 AD=3 G=143 GD=27)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 35,
+      "XOR": 69,
+      "XNOR": 39,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 35,
+    "total_gates": 143,
+    "mult_depth": 3,
+    "output_depth": 27,
+    "status": "PASS",
+    "circuit_sha256": "a8a0ee97b168c01e3e61519e81d915e3046995ba0004e21e256504a6128f1aa9",
+    "spec_sha256": "fa62858745daab2fd17e1ef80af0d5698320d55d88a437a99b325a5b3bb83f9a",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 192/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 143 exceeds claimed 142"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 27 exceeds claimed 26"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 35 exceeds claimed 34"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 35,
+    "AND_depth": 3,
+    "gates": 143,
+    "depth": 27,
+    "XOR": 69,
+    "XNOR": 39,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS sm4-sbox-a35-ad3-g143-gd27 exhaustive=256/256 random=102400 gates=143",
+  "files": {
+    "slp": {
+      "name": "sm4-sbox-a35-ad3-g143-gd27.slp",
+      "sha256": "6ebfbb594173ebbcd6ce0d37ae09f0882749fbaf56a70da6c3741904f1ae128d"
+    },
+    "ncff": {
+      "name": "sm4-sbox-a35-ad3-g143-gd27.circ.txt",
+      "sha256": "6861d87d86598ae638e45f682414ee675452dbf3c99f556f91274b5e6d7f499d"
+    },
+    "c99": {
+      "name": "sm4-sbox-a35-ad3-g143-gd27.c",
+      "sha256": "257ab87e868eae6d6bfe6dcd52e29daddb117c108519d2e5b5df0a5800e01dde"
+    },
+    "verilog": {
+      "name": "sm4-sbox-a35-ad3-g143-gd27.v",
+      "sha256": "45deff114daf4739eeb734389daafafdd9af2aeb61225aea1df12a945ac8dab8"
+    }
+  }
+}

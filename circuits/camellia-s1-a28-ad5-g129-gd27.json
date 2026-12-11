@@ -1,0 +1,81 @@
+{
+  "id": "camellia-s1-a28-ad5-g129-gd27",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "Camellia S1 (ISO/IEC 18033-3, RFC 3713)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0) [FIRST 28-AND]",
+  "sota_prev": "None published (first-ever 28-AND Camellia S1-S4)",
+  "delta": "FIRST-EVER 28-AND Camellia S1-S4: 129 gates, AD=5, GD=27, #NOT=0",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\camellia-s1-a28-ad5-g129-gd27.slp -> A=28 AD=5 G=129 GD=27 (reparented: A=28 AD=5 G=129 GD=27)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 28,
+      "XOR": 73,
+      "XNOR": 28,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 28,
+    "total_gates": 129,
+    "mult_depth": 5,
+    "output_depth": 27,
+    "status": "PASS",
+    "circuit_sha256": "481596647ac1bfbc78330b6291ef4d4b90201ce914dc654cebf3083589152527",
+    "spec_sha256": "b2d7246ce62bf8562c0596c39952d68bdfbbd59be5c7cafd48595f8b3e7a69c4",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 192/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 129 exceeds claimed 128"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 27 exceeds claimed 26"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 28 exceeds claimed 27"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 28,
+    "AND_depth": 5,
+    "gates": 129,
+    "depth": 27,
+    "XOR": 73,
+    "XNOR": 28,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS camellia-s1-a28-ad5-g129-gd27 exhaustive=256/256 random=102400 gates=129",
+  "files": {
+    "slp": {
+      "name": "camellia-s1-a28-ad5-g129-gd27.slp",
+      "sha256": "d3a8639dd43f8db750d2e09d310674daa22842654a2b04c4b5fc67860f902226"
+    },
+    "ncff": {
+      "name": "camellia-s1-a28-ad5-g129-gd27.circ.txt",
+      "sha256": "8376ce5ab395fc35fcf7db56b87539fe6228107403145c12dbf8996527c05218"
+    },
+    "c99": {
+      "name": "camellia-s1-a28-ad5-g129-gd27.c",
+      "sha256": "8f4140a2d38f1b50317db1e6b28e8332c392924eb6594b88f3103610b170df46"
+    },
+    "verilog": {
+      "name": "camellia-s1-a28-ad5-g129-gd27.v",
+      "sha256": "f5519fe1c0cebb6aeab492115cfcd5ae7f052fe4e32f1817875a1b997cf64551"
+    }
+  }
+}

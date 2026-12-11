@@ -1,0 +1,73 @@
+{
+  "id": "foxmu8-xor640-d5",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "FOX MU8 (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5)",
+  "sota_prev": "1078@5 (Joe-b-20 Nov 2026, 51 min search) / 540@14 (NIST)",
+  "delta": "-438 XOR gates (-40.6%) at depth 5",
+  "gate1_rust": "PASS gates=640 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 640,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "071f519d329a1076c4b5ca8481282608ce9de6fe86963909f9b375d7b38bf1d4",
+    "spec_sha256": "2171f00611116f95c0ec1887b5b90de5f1d8f7cfbc01d763c7fbb287f7e15d9c",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 18/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 640 exceeds claimed 639"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x15 ^ x22'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 640,
+    "depth": 5,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS foxmu8-xor640-d5 basis=64 random=102400 gates=640 depth=5",
+  "files": {
+    "slp": {
+      "name": "foxmu8-xor640-d5.slp",
+      "sha256": "071f519d329a1076c4b5ca8481282608ce9de6fe86963909f9b375d7b38bf1d4"
+    },
+    "ncff": {
+      "name": "foxmu8-xor640-d5.circ.txt",
+      "sha256": "5bbac5ad1090da3f7e0e99435ff680d1fba5cb34690d7cd70f4ad10744466d23"
+    },
+    "c99": {
+      "name": "foxmu8-xor640-d5.c",
+      "sha256": "3968ca0970a7e2cab5a3962006d90c45599b230ecda3b7554c537bc5f828e8d8"
+    },
+    "verilog": {
+      "name": "foxmu8-xor640-d5.v",
+      "sha256": "98313d8b8e6833d3e8b7ded9e33920b1d7ae8b7f681567895e62c86269731c06"
+    }
+  }
+}

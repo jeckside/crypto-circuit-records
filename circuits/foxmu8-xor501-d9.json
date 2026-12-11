@@ -1,0 +1,73 @@
+{
+  "id": "foxmu8-xor501-d9",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "FOX MU8 (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(9)",
+  "sota_prev": "512@9 / 502@10 (Joe-b-20 Nov 2026)",
+  "delta": "-11 XOR gates at depth 9; dominates 502@10 (-1g, -1d)",
+  "gate1_rust": "PASS gates=501 depth=9",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 501,
+    "output_depth": 9,
+    "all_wire_depth": 9,
+    "status": "PASS",
+    "circuit_sha256": "a151aa33c78e924c36f9c84bafc37ed70e18d1e896a6aa5e26991c864c97105e",
+    "spec_sha256": "2171f00611116f95c0ec1887b5b90de5f1d8f7cfbc01d763c7fbb287f7e15d9c",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 23/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 501 exceeds claimed 500"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 9 exceeds claimed 8"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x31 ^ x38'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 501,
+    "depth": 9,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS foxmu8-xor501-d9 basis=64 random=102400 gates=501 depth=9",
+  "files": {
+    "slp": {
+      "name": "foxmu8-xor501-d9.slp",
+      "sha256": "a151aa33c78e924c36f9c84bafc37ed70e18d1e896a6aa5e26991c864c97105e"
+    },
+    "ncff": {
+      "name": "foxmu8-xor501-d9.circ.txt",
+      "sha256": "407f5335f43552f4608f6e9a8acdeaa85c126091a8724c9b305772d7d2c0c0ec"
+    },
+    "c99": {
+      "name": "foxmu8-xor501-d9.c",
+      "sha256": "2285dce3892c3f9e5d8601b0439d1f1def93776fa54471bb3f1646730c8e2035"
+    },
+    "verilog": {
+      "name": "foxmu8-xor501-d9.v",
+      "sha256": "4764702fb2810fab379e39f8a8bc4b5fe8eef10f611b4c2965281caac60d38ce"
+    }
+  }
+}

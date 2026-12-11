@@ -1,0 +1,73 @@
+{
+  "id": "skop15-8x8-gf256-inv-xor405-d5",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "SKOP15 8x8 GF(256) Inv (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5)",
+  "sota_prev": "726@5 & 408@6 (Joe-b-20 Nov 2026) / 348@13 (NIST)",
+  "delta": "-321 XOR gates (-44.2%) at d=5; dominates 408@6 (-3g, -1d)",
+  "gate1_rust": "PASS gates=405 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 405,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "156fecbd00fc9d3a2c10888294421f4311da6be259f572409ee3dd7d1109f77f",
+    "spec_sha256": "9489025e2683389490cc28d745f754f2bd05318499a80212db25e201143ee6a9",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 10/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 405 exceeds claimed 404"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x31 ^ x47'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 405,
+    "depth": 5,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS skop15-8x8-gf256-inv-xor405-d5 basis=64 random=102400 gates=405 depth=5",
+  "files": {
+    "slp": {
+      "name": "skop15-8x8-gf256-inv-xor405-d5.slp",
+      "sha256": "156fecbd00fc9d3a2c10888294421f4311da6be259f572409ee3dd7d1109f77f"
+    },
+    "ncff": {
+      "name": "skop15-8x8-gf256-inv-xor405-d5.circ.txt",
+      "sha256": "afa491a85884c2c0d8bbf1dabc2163ac1a52432a270868880d4a006ff891388e"
+    },
+    "c99": {
+      "name": "skop15-8x8-gf256-inv-xor405-d5.c",
+      "sha256": "a544238f514177a549c643c3e48b6f98edbdf5680b5a286f39eaafce993e99f8"
+    },
+    "verilog": {
+      "name": "skop15-8x8-gf256-inv-xor405-d5.v",
+      "sha256": "52ac564c78ac51505aecebc2ad389d6e223962d57686c3ae5f443d64e56d6fa0"
+    }
+  }
+}

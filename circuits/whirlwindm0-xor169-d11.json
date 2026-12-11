@@ -1,0 +1,73 @@
+{
+  "id": "whirlwindm0-xor169-d11",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Whirlwind M0 (32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(11)",
+  "sota_prev": "187@6 (d<=13) / 170@14 (Joe-b-20 Nov 2026) / 183@14 (NIST)",
+  "delta": "-18 XOR gates at d<=11; dominates 170@14 (-1g, -3d)",
+  "gate1_rust": "PASS gates=169 depth=11",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 169,
+    "output_depth": 11,
+    "all_wire_depth": 11,
+    "status": "PASS",
+    "circuit_sha256": "4b20ec4b5b8765fc90278e77463e64e122b37edcfd0bd75671d993001f99a2c0",
+    "spec_sha256": "8301af72dc981b9d0470fc347777f7357ec1f6c563afd7e1ba9fa91160046f04",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 15/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 169 exceeds claimed 168"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 11 exceeds claimed 10"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x23 ^ x26'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 169,
+    "depth": 11,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS whirlwindm0-xor169-d11 basis=32 random=102400 gates=169 depth=11",
+  "files": {
+    "slp": {
+      "name": "whirlwindm0-xor169-d11.slp",
+      "sha256": "4b20ec4b5b8765fc90278e77463e64e122b37edcfd0bd75671d993001f99a2c0"
+    },
+    "ncff": {
+      "name": "whirlwindm0-xor169-d11.circ.txt",
+      "sha256": "61d10fb38aab81cf78493f9ebf84ec6e46f8ff2e5da01a0b8a219843219d6efe"
+    },
+    "c99": {
+      "name": "whirlwindm0-xor169-d11.c",
+      "sha256": "3ebbec119f9cdeb39eb71d624a8608740672e7a127454d9614506da7a85947ae"
+    },
+    "verilog": {
+      "name": "whirlwindm0-xor169-d11.v",
+      "sha256": "271d94258bf784bb50b566dc38d98c433068997faac1b3ce319068f19170e028"
+    }
+  }
+}

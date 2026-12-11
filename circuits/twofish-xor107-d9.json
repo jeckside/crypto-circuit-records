@@ -1,0 +1,73 @@
+{
+  "id": "twofish-xor107-d9",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Twofish (AES Finalist, 32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(9)",
+  "sota_prev": "108@8 / 107@10 (Joe-b-20 Nov 2026) / 111@8 (NIST)",
+  "delta": "-1 XOR gate at depth 9; -1 depth vs 107@10",
+  "gate1_rust": "PASS gates=107 depth=9",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 107,
+    "output_depth": 9,
+    "all_wire_depth": 9,
+    "status": "PASS",
+    "circuit_sha256": "4d2bb2ac6598b4d42d6652171ed5e569f61f20e2e0e6ce5eafe46bde40ce8463",
+    "spec_sha256": "208f8bf6456f034d9a1be295fad06399656765a1e3aba6751550495d447399d7",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 20/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 107 exceeds claimed 106"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 9 exceeds claimed 8"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x0 ^ x24'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 107,
+    "depth": 9,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS twofish-xor107-d9 basis=32 random=102400 gates=107 depth=9",
+  "files": {
+    "slp": {
+      "name": "twofish-xor107-d9.slp",
+      "sha256": "4d2bb2ac6598b4d42d6652171ed5e569f61f20e2e0e6ce5eafe46bde40ce8463"
+    },
+    "ncff": {
+      "name": "twofish-xor107-d9.circ.txt",
+      "sha256": "48fdfafebd8222644347ebe387f22e38ac22f8a47f5c25a6715485c5ed751eab"
+    },
+    "c99": {
+      "name": "twofish-xor107-d9.c",
+      "sha256": "d02340019ada3f768b0a18666d423fc3becc4e4b9db1d7bad62f04bec8f8937f"
+    },
+    "verilog": {
+      "name": "twofish-xor107-d9.v",
+      "sha256": "09440113a4597f8ab417433f1155a00eaf23e82f71a64f2c96d6f9a4c429699c"
+    }
+  }
+}

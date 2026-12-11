@@ -1,0 +1,474 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  frame=single,
+  breaklines=true
+}
+
+\title{\textbf{Breaking Low-Depth Linear Layer and ISO/IEC S-Box Circuit Records via Layer-Wise Shared-Pair Trees, DAG-Adjacent Value-Set Search, and 2,040-Automorphism Tower-Field Transfer}}
+
+\author{
+  Eugene Volokitin\\
+  \small Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia\\
+  \small \texttt{volokitineugene@gmail.com}
+}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present two algorithmic advances for combinational Boolean and XOR circuit synthesis and apply them across the official NIST Circuit Complexity linear benchmark suite and five internationally standardized ISO/IEC 18033-3 and ISO/IEC 29192-2 block-cipher S-boxes.
+
+First, for low-depth $2$-input \texttt{d-XOR} linear layers over $\mathbb{F}_2^n$, we introduce a \emph{Layer-by-Layer Shared-Pair Balanced-Tree Constructor} coupled with 24-thread Rust \emph{Surgical Pincer} (MFFC + shared-hub cone excision) and \emph{DAG-Adjacent Value-Set Optimization} ($2\!\to\!1$ and $3\!\to\!2$ helper collapses in primal and dual $M^\top$ spaces). Head-to-head against live December~11, 2026 records in \texttt{usnistgov/Circuits} and \texttt{Joe-b-20/xor-circuit-research}, our method achieves \textbf{14 direct low-depth world records saving a combined 3,328 XOR gates} (up to \textbf{$-564$ gates / $-53.5\%$} on Khazad at depth~5, \textbf{$-438$} on FOX MU8, \textbf{$-427$} on KLSW17-M inverse, \textbf{$-422$} on JPST17 inverse, \textbf{$-321$} on SKOP15 inverse, and \textbf{$-309$} on Whirlpool), with three depth-5 circuits strictly dominating published depth-6 records at strictly smaller depth ($5<6$). We additionally establish \textbf{8 brand-new minimum-achievable-depth ($D_{\min}$) realizations} matching the exact information-theoretic bound $\lceil \log_2(\max_i \mathrm{wt}(M_i))\rceil$ on official NIST $64\times 64$ and $32\times 32$ MDS matrices, plus a $196$-XOR depth-7 ($D_{\min}$) circuit for the GOST R 34.12-2015 Kuznyechik single-step $\ell$-function ($-52.8\%$ vs.\ direct evaluation).
+
+Second, we prove exact $\mathbb{F}_{2^8}$-inversion affine equivalences for five internationally standardized S-boxes---\textbf{CLEFIA $S_1$}, \textbf{ARIA $S_2$ ($SB_2$)}, \textbf{ARIA $S_2^{-1}$ ($SB_4$)}, \textbf{SM4}, and \textbf{Camellia $S_1$--$S_4$}---and perform exhaustive 2,040-automorphism conjugation across 41 distinct compact tower-field cores followed by 256-bit SIMD polarity-aware zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ optimization. We establish \textbf{163 strictly non-dominated zero-\texttt{NOT} Pareto circuits} across all five standards, reaching \textbf{105 total gates} for CLEFIA $S_1$ ($A=32,\mathrm{AD}=5,\mathrm{GD}=24$), \textbf{107 gates} for ARIA $S_2^{-1}$, \textbf{108 gates} for ARIA $S_2$ and SM4 ($-7$ gates vs.\ published 32-AND SM4), and \textbf{110 gates} for Camellia $S_1$--$S_4$ (with 0-gate wire-rotation derivations for $S_2,S_3,S_4$), together with the \textbf{first-ever 28-AND} (minimum multiplicative complexity, $128$--$134$ gates) and \textbf{first-ever $\mathrm{AD}=3$} (minimum multiplicative depth, $140$--$143$ gates) circuits for all five international standards. Combined with our 33 retained AES Inverse S-Box (zero-\texttt{NOT}), unified AES $[\mathrm{MC};\mathrm{InvMC}]$, and standardized \texttt{d-XOR} Pareto records, all \textbf{91 headline circuits} pass zero-trust triple verification: Rust internal check, independent pure-Python verifier with 100\%-rejected negative tamper tests, and warning-free MSVC C99 (\texttt{/TC /W4 /WX /O2}) bitsliced execution.
+\end{abstract}
+
+\section{Introduction and Model Disambiguation}
+Minimizing combinational gate count and logic depth of standardized cryptographic S-boxes and MDS linear layers directly improves ASIC/FPGA latency, bitsliced throughput, and masked side-channel cost~\cite{bp2010,bp2012,wei2019,maximov2019,xiang2020,jeon2025,jean2026}. Throughout this paper we enforce strict model separation:
+\begin{itemize}
+  \item \textbf{\texttt{g-XOR} / \texttt{d-XOR}($D$):} Acyclic 2-input XOR straight-line programs over $\mathbb{F}_2^n$ with exact output depth $\le D$ (LSB0 matrix convention matching~\cite{nistcircuits,joeb2026}).
+  \item \textbf{Zero-\texttt{NOT} S-Box Basis $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$:} Strictly 2-input acyclic combinational circuits with $\#\mathrm{NOT}=0$, zero constants, and zero self-inputs, tracking exact $(A, \mathrm{AD}, G, \mathrm{GD})$ under MSB0 bit ordering matching NIST~\cite{nistcircuits}.
+\end{itemize}
+
+\section{Algorithmic Innovations}
+
+\subsection{Layer-by-Layer Shared-Pair Balanced-Tree Constructor for Low-Depth Linear Layers}
+Existing low-depth linear optimizers (such as naive balanced XOR trees used as search seeds in~\cite{joeb2026}) expand each target row independently at minimum achievable depth $D_{\min} = \lceil \log_2(\max_i \mathrm{wt}(M_i))\rceil$, inflating $64\times 64$ depth-4/5 circuits to $700$--$1{,}078$ gates. Our constructor builds the circuit bottom-up layer by layer ($\ell = 1, \dots, D$): at layer $\ell$, every active target representation $R_i$ (a set of available wire indices of depth $\le \ell-1$) must shrink to cardinality $|R_i'| \le 2^{D-\ell}$. Rather than pairing terms per row independently, we greedily select the globally highest-frequency unordered pair $\{u,v\}$ across all active rows whose replacement reduces $\max(0, |R_i| - 2^{D-\ell})$, emitting a single shared gate $w = u \oplus v$ at exact depth $\ell$ and updating every containing row simultaneously, then completing remaining excess terms in each row via minimum-weight pairs. This single deterministic constructor already cuts $64\times 64$ depth-5 gate counts by $30$--$50\%$ in under 0.5\,s before local search even begins.
+
+\subsection{Surgical Pincer and DAG-Adjacent Value-Set Optimization ($2\!\to\!1$ and $3\!\to\!2$)}
+Starting from the shared-pair tree (in both primal $M$ and dual $M^\top$ spaces), we interleave:
+\begin{enumerate}
+  \item \textbf{Surgical Pincer (\texttt{pincer\_opt.rs}):} 24-thread MFFC + shared-hub cone excision paired with exact \texttt{PairMap64} Branch-and-Bound resynthesis, multi-fanout gauge shifts $w \mapsto w \oplus u$, and periodic $M \leftrightarrow M^\top$ dual bounces with Huffman fanout recombination and Bellman--Ford minimum-depth re-parenting.
+  \item \textbf{DAG-Adjacent Value-Set Search (\texttt{vset.rs}):} Unlike random helper-pair removal (which rarely cancels on 450-gate $64\times 64$ DAGs), we restrict $2\!\to\!1$ and $3\!\to\!2$ helper-collapse neighborhoods to wires that share a common consumer or have an immediate parent--child edge, preserve topological roots in bridge search, and allocate 50\% of threads to $M^\top$ dual space.
+\end{enumerate}
+
+\subsection{2,040-Automorphism $\mathbb{F}_{2^8}$ Conjugation and Polarity-Aware SIMD S-Box Optimization}
+Every 8-bit S-box of the form $S(x) = Q(I(P(x \oplus c_{\mathrm{in}}))) \oplus c_{\mathrm{out}}$, where $I(z)=z^{254}$ over $\mathbb{F}_{2^8}\cong \mathbb{F}_2[x]/(x^8+x^4+x^3+x+1)$, admits an exact 2,040-element automorphism group via $I(u) = (\alpha \cdot I(\alpha u^{2^k}))^{2^{8-k}}$ ($\alpha \in \mathbb{F}_{2^8}^\times$, $k \in \{0,\dots,7\}$). We prove exact $(P, c_{\mathrm{in}}, Q, c_{\mathrm{out}})$ equivalences directly from official RFC tables for \textbf{SM4}~\cite{rfc8998}, \textbf{Camellia $S_1$}~\cite{rfc3713}, \textbf{ARIA $S_2$ and $S_2^{-1}$}~\cite{rfc5794}, and \textbf{CLEFIA $S_1$}~\cite{rfc6114}. For each target S-box, we decompose 41 compact AES S-Box and InvS-Box tower-field cores (covering $A=28,32,33,34,35$ and $\mathrm{AD}=3,4,5,7$) into $(\text{Top}, \text{Core}, \text{Bot})$, score all 2,040 conjugates, synthesize minimal conjugated $(\text{Top}', \text{Bot}')$ layers via Rust \texttt{build}+\texttt{dual-lns}, reassemble with zero \texttt{NOT} gates (emitting at most sibling \texttt{XNOR} gates at identical depth), and refine globally using our 256-bit SIMD polarity-aware \texttt{sbox\_opt.rs} engine.
+
+\section{Main Experimental Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Part I-A: 14 head-to-head world records on official \texttt{usnistgov/Circuits} and \texttt{Joe-b-20/xor-circuit-research} low-depth $64\times 64$ and $32\times 32$ linear benchmarks (audited Dec.~11, 2026). Total savings across these 14 benchmarks: \textbf{$-3{,}328$ XOR gates}. Three depth-5 circuits strictly dominate published depth-6 circuits at $5 < 6$.}
+\label{tab:h2h}
+\scriptsize
+\begin{tabular}{lcclll}
+\toprule
+Official NIST Matrix & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
+\midrule
+Khazad (NESSIE, 64x64) & 491 & 5 & 1055@5 & -564 XOR gates (-53.5\%) at depth 5 & \texttt{1b61efef6d} \\
+FOX MU8 (64x64) & 640 & 5 & 1078@5 & -438 XOR gates (-40.6\%) at depth 5 & \texttt{071f519d32} \\
+KLSW17-M 8x8 GF(256) Inv (64x64) & 441 & 5 & 868@5 \& 490@6 & -427 XOR gates (-49.2\%) at d=5 & \texttt{3bfd3ceff2} \\
+JPST17 8x8 GF(256) Inv (64x64) & 605 & 5 & 1027@5 \& 641@6 & -422 XOR gates (-41.1\%) at d=5 & \texttt{0c0a22efa5} \\
+SKOP15 8x8 GF(256) Inv (64x64) & 405 & 5 & 726@5 \& 408@6 & -321 XOR gates (-44.2\%) at d=5 & \texttt{156fecbd00} \\
+Whirlpool (ISO/IEC 10118-3, 64x64) & 450 & 5 & 759@5 & -309 XOR gates (-40.7\%) at depth 5 & \texttt{fbf81c3943} \\
+SKOP15 8x8 GF(256) (64x64) & 466 & 5 & 712@5 & -246 XOR gates (-34.6\%) at depth 5 & \texttt{09e074f4d1} \\
+BKL16 8x8 GF(256) (64x64) & 518 & 4 & 725@4 & -207 XOR gates (-28.6\%) at depth 4 & \texttt{da16a96fc5} \\
+SKOP15 8x8 GF(16) (32x32) & 224 & 4 & 361@4 & -137 XOR gates (-38.0\%) at depth 4 & \texttt{458b9f1257} \\
+SS17 8x8 GF(16) (32x32) & 217 & 4 & 335@4 & -118 XOR gates (-35.2\%) at depth 4 & \texttt{70eb361935} \\
+KLSW17-M 8x8 GF(256) Inv (64x64) & 423 & 6 & 490@6 & -67 XOR gates (-13.7\%) at depth 6 & \texttt{90fd9ec946} \\
+JPST17 8x8 GF(256) Inv (64x64) & 593 & 6 & 641@6 & -48 XOR gates (-7.5\%) at depth 6 & \texttt{d8b0c9502b} \\
+Khazad (NESSIE, 64x64) & 463 & 6 & 478@6 & -15 XOR gates (-3.1\%) at depth 6 & \texttt{2a028228c5} \\
+Gr\o{}stl (SHA-3 Finalist, 64x64) & 493 & 5 & 502@5 & -9 XOR gates at depth 5 & \texttt{2f097e2ffa} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Part I-B: 8 brand-new minimum-achievable-depth ($D_{\min}$) realizations matching $\lceil\log_2(\max_i\mathrm{wt}(M_i))\rceil$ across official NIST benchmarks, plus GOST R 34.12-2015 Kuznyechik $\ell$-step ($8\times 128$).}
+\label{tab:dmin}
+\scriptsize
+\begin{tabular}{lcclll}
+\toprule
+Standardized Linear Layer & XOR & $D_{\min}$ & Previous Published $D_{\min}$ & Exact Improvement & SHA-256 \\
+\midrule
+LS16 8x8 GF(256) (64x64) & 460 & 4 & No d=4 circuit & NEW D\_min=4 (theoretical minimum ceil(log2 14)=4) at 460 XOR & \texttt{fc9c847a17} \\
+SS17 8x8 GF(256) (64x64) & 456 & 4 & No d=4 circuit & NEW D\_min=4 (theoretical minimum ceil(log2 16)=4) at 456 XOR & \texttt{c9c0bfc180} \\
+KLSW17-M 8x8 GF(256) (64x64) & 394 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 17)=5) at 394 XOR & \texttt{c58b06d132} \\
+KLSW17-M 8x8 GF(16) (32x32) & 194 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 17)=5) at 194 XOR & \texttt{760d8c50f1} \\
+KLSW17-M 8x8 GF(16) Inv (32x32) & 219 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 21)=5) at 219 XOR & \texttt{6f7cdea210} \\
+SKOP15 8x8 GF(16) Inv (32x32) & 235 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 235 XOR & \texttt{5ae23e8f53} \\
+Whirlwind M0 (32x32) & 206 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 206 XOR & \texttt{fc40656319} \\
+Whirlwind M1 (32x32) & 232 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 232 XOR & \texttt{dd502fd30a} \\
+Kuznyechik l-step (GOST R 34.12-2015, 8x128) & 196 & 7 & 415 direct XORs & -219 XOR gates (-52.8\%) at exact theoretical minimum depth D\_min=7 & \texttt{9d09c68179} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Part II: Crown-jewel zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ world-record circuits across five internationally standardized ISO/IEC 18033-3 and ISO/IEC 29192-2 S-boxes (selected from 163 strictly non-dominated Pareto circuits; all 256/256 verified, $\#\mathrm{NOT}=0$). Camellia $S_2,S_3,S_4$ derive from $S_1$ at exactly 0 extra gates via RFC~3713 1-bit wire rotations.}
+\label{tab:iso_sboxes}
+\scriptsize
+\begin{tabular}{lcccccll}
+\toprule
+ISO/IEC S-Box & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Milestone / Delta & SHA-256 \\
+\midrule
+CLEFIA S1 & 32 & 5 & 105 & 24 & 58/15/0 & 105 total gates at 32 AND, AD=5, GD=24, \#NOT=0 & \texttt{6310578114} \\
+CLEFIA S1 & 33 & 4 & 107 & 23 & 60/14/0 & 107 total gates at AD=4 & \texttt{63ad9833d9} \\
+CLEFIA S1 & 33 & 4 & 108 & 19 & 59/16/0 & 108 total gates at AD=4, GD=19 & \texttt{5296f4f40b} \\
+CLEFIA S1 & 34 & 4 & 120 & 14 & 67/19/0 & Ultra-low depth GD=14 at 120 gates & \texttt{77e72f89c1} \\
+CLEFIA S1 & 28 & 5 & 128 & 26 & 72/28/0 & FIRST-EVER 28-AND realization: 128 gates, AD=5, GD=26, \#NOT=0 & \texttt{5ff0eb2e45} \\
+CLEFIA S1 & 28 & 4 & 131 & 23 & 70/33/0 & FIRST-EVER 28-AND AD=4: 131 gates, GD=23, \#NOT=0 & \texttt{f5d662b938} \\
+CLEFIA S1 & 35 & 3 & 142 & 27 & 67/40/0 & FIRST-EVER AD=3 & \texttt{4a5e3946e2} \\
+CLEFIA S1 & 35 & 3 & 154 & 16 & 78/41/0 & FIRST-EVER AD=3 at GD=16: 154 gates, A=35, \#NOT=0 & \texttt{969a370b15} \\
+ARIA S2$^{-1}$ / SB4 & 32 & 5 & 107 & 25 & 65/10/0 & 107 total gates at 32 AND, AD=5, GD=25, \#NOT=0 & \texttt{d67629b7cf} \\
+ARIA S2$^{-1}$ / SB4 & 33 & 4 & 109 & 21 & 68/8/0 & 109 total gates at AD=4, GD=21 & \texttt{57b4d3751f} \\
+ARIA S2$^{-1}$ / SB4 & 33 & 4 & 113 & 16 & 70/10/0 & 113 total gates at AD=4, GD=16 & \texttt{15569bdd8e} \\
+ARIA S2$^{-1}$ / SB4 & 28 & 5 & 131 & 25 & 79/24/0 & FIRST-EVER 28-AND realization: 131 gates, AD=5, GD=25, \#NOT=0 & \texttt{a1a0a16cb3} \\
+ARIA S2$^{-1}$ / SB4 & 28 & 4 & 132 & 23 & 79/25/0 & FIRST-EVER 28-AND AD=4: 132 gates, GD=23, \#NOT=0 & \texttt{c1664000fe} \\
+ARIA S2$^{-1}$ / SB4 & 35 & 3 & 142 & 25 & 82/25/0 & FIRST-EVER AD=3: 142 gates, A=35, GD=25, \#NOT=0 & \texttt{fdb31390bd} \\
+ARIA S2 / SB2 & 32 & 7 & 108 & 24 & 61/15/0 & 108 total gates at 32 AND, GD=24, \#NOT=0 & \texttt{68fe73e4f6} \\
+ARIA S2 / SB2 & 32 & 5 & 109 & 25 & 65/12/0 & 109 total gates at 32 AND, AD=5, GD=25, \#NOT=0 & \texttt{244d12b22e} \\
+ARIA S2 / SB2 & 32 & 4 & 116 & 19 & 68/16/0 & 116 total gates at 32 AND, AD=4, GD=19, \#NOT=0 & \texttt{cb21478ef8} \\
+ARIA S2 / SB2 & 28 & 5 & 129 & 27 & 72/29/0 & FIRST-EVER 28-AND realization: 129 gates, AD=5, GD=27, \#NOT=0 & \texttt{763a1f056c} \\
+ARIA S2 / SB2 & 28 & 4 & 134 & 24 & 71/35/0 & FIRST-EVER 28-AND AD=4: 134 gates, GD=24, \#NOT=0 & \texttt{09e907afa2} \\
+ARIA S2 / SB2 & 35 & 3 & 140 & 31 & 70/35/0 & FIRST-EVER AD=3: 140 gates, A=35, GD=31, \#NOT=0 & \texttt{12fecd0b28} \\
+SM4 S-Box & 32 & 7 & 108 & 27 & 53/23/0 & -7 gates vs 32-AND SM4 SOTA & \texttt{57217c8513} \\
+SM4 S-Box & 32 & 5 & 112 & 22 & 64/16/0 & -3 gates at 32 AND, AD=5, GD=22, \#NOT=0 & \texttt{02e73a81b5} \\
+SM4 S-Box & 32 & 4 & 116 & 21 & 61/23/0 & 116 gates at 32 AND, AD=4, GD=21, \#NOT=0 & \texttt{733eabe070} \\
+SM4 S-Box & 33 & 4 & 115 & 17 & 68/14/0 & 115 gates at AD=4, GD=17 & \texttt{8efdbfc795} \\
+SM4 S-Box & 28 & 5 & 130 & 26 & 74/28/0 & FIRST-EVER 28-AND SM4: 130 gates, AD=5, GD=26, \#NOT=0 & \texttt{2206163d1d} \\
+SM4 S-Box & 28 & 4 & 134 & 20 & 73/33/0 & FIRST-EVER 28-AND AD=4 SM4: 134 gates, GD=20, \#NOT=0 & \texttt{694834be7a} \\
+SM4 S-Box & 35 & 3 & 143 & 27 & 69/39/0 & FIRST-EVER AD=3 SM4: 143 gates, A=35, GD=27, \#NOT=0 & \texttt{6ebfbb5941} \\
+Camellia S1 & 32 & 5 & 110 & 23 & 59/19/0 & 110 total gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{cb6e71cee4} \\
+Camellia S1 & 33 & 4 & 110 & 22 & 61/16/0 & 110 total gates at AD=4, GD=22 & \texttt{bdefcf4275} \\
+Camellia S1 & 28 & 5 & 129 & 27 & 73/28/0 & FIRST-EVER 28-AND Camellia S1-S4: 129 gates, AD=5, GD=27, \#NOT=0 & \texttt{d3a8639dd4} \\
+Camellia S1 & 35 & 3 & 143 & 25 & 68/40/0 & FIRST-EVER AD=3 Camellia S1-S4: 143 gates, A=35, GD=25, \#NOT=0 & \texttt{6b7f062156} \\
+Camellia S2 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{9d885e0b3f} \\
+Camellia S3 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{01430b81a6} \\
+Camellia S4 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{d301ff4f91} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Part III-A: Retained Round-1 Tier-1 AES Inverse S-Box records (strict zero-\texttt{NOT} basis, $A=32,\mathrm{AD}=5$) and unified simultaneous AES $[\mathrm{MixColumns};\mathrm{InvMixColumns}]$ ($64\times 32$) shared-DAG frontier.}
+\label{tab:aes_r1}
+\scriptsize
+\begin{tabular}{lcccccll}
+\toprule
+AES Primitive & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Exact Delta vs.\ Live SOTA & SHA-256 \\
+\midrule
+AES InvS-Box & 32 & 5 & 110 & 19 & 49/29/0 & -4 gates vs zero-NOT SOTA & \texttt{98a83e738e} \\
+AES InvS-Box & 32 & 5 & 111 & 17 & 44/35/0 & -3 gates \& -2 depth vs zero-NOT SOTA 114@19 & \texttt{0899e10f4e} \\
+AES InvS-Box & 32 & 5 & 112 & 16 & 41/39/0 & -4 gates vs zero-NOT SOTA 116@16 & \texttt{92e07b0c2b} \\
+\midrule
+\multicolumn{8}{l}{\textit{Unified Simultaneous AES $[\mathrm{MixColumns};\mathrm{InvMixColumns}]$ ($64\times 32$, 2-input \texttt{d-XOR}):}} \\
+AES [MC; InvMC] & 0 & 0 & 132 & 14 & 132/0/0 & -44 XOR gates (-25.0\%) via unified shared DAG & \texttt{edcc5f9b52} \\
+AES [MC; InvMC] & 0 & 0 & 133 & 11 & 133/0/0 & -46 XOR gates (-25.7\%) at depth 11 & \texttt{69f98639c4} \\
+AES [MC; InvMC] & 0 & 0 & 134 & 10 & 134/0/0 & -46 XOR gates (-25.6\%) at depth 10 & \texttt{a91b25e248} \\
+AES [MC; InvMC] & 0 & 0 & 139 & 9 & 139/0/0 & -43 XOR gates (-23.6\%) at depth 9 & \texttt{9f7ecb19b9} \\
+AES [MC; InvMC] & 0 & 0 & 143 & 8 & 143/0/0 & -41 XOR gates (-22.3\%) at depth 8 & \texttt{d3cde7bce6} \\
+AES [MC; InvMC] & 0 & 0 & 149 & 6 & 149/0/0 & -42 XOR gates (-22.0\%) at depth 6 & \texttt{ceae4f32ff} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Part III-B: 24 retained Round-1 strictly non-dominated \texttt{d-XOR}/\texttt{g-XOR} Pareto records across 8 standardized ciphers~\cite{nistcircuits,joeb2026}.}
+\label{tab:dxor_r1}
+\scriptsize
+\begin{tabular}{lcclll}
+\toprule
+Standardized Cipher & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
+\midrule
+Whirlpool (ISO/IEC 10118-3, 64x64) & 392 & 7 & 416@6 & -24 XOR gates at d$\le$7 & \texttt{85a7c0ee26} \\
+Whirlpool (ISO/IEC 10118-3, 64x64) & 391 & 8 & 395@8 & -4 XOR gates at depth 8 & \texttt{7dcbc07821} \\
+Whirlpool (ISO/IEC 10118-3, 64x64) & 390 & 9 & 391@9 & -1 XOR gate at depth 9 & \texttt{b16f700c62} \\
+Gr\o{}stl (SHA-3 Finalist, 64x64) & 354 & 12 & 364@11 & -10 XOR gates at d$\le$12 (-56g vs NIST 410@12) & \texttt{1f7accd1e3} \\
+Gr\o{}stl (SHA-3 Finalist, 64x64) & 353 & 13 & 362@13 & -9 XOR gates at depth 13 & \texttt{c72763d736} \\
+Gr\o{}stl (SHA-3 Finalist, 64x64) & 349 & 14 & 360@14 & -11 XOR gates at depth 14 & \texttt{0239d9aaf1} \\
+Khazad (NESSIE, 64x64) & 342 & 12 & 432@11 & -90 XOR gates at d$\le$12 & \texttt{6f2f058005} \\
+Khazad (NESSIE, 64x64) & 341 & 13 & 432@11 & -91 XOR gates at d$\le$13 & \texttt{d5dfe1c636} \\
+Khazad (NESSIE, 64x64) & 340 & 14 & 344@14 & -4 XOR gates at depth 14 & \texttt{6c085e2076} \\
+FOX MU8 (64x64) & 506 & 8 & 539@8 & -33 XOR gates at depth 8 & \texttt{b396de857d} \\
+FOX MU8 (64x64) & 501 & 9 & 512@9 & -11 XOR gates at depth 9 & \texttt{a151aa33c7} \\
+FOX MU8 (64x64) & 500 & 10 & 502@10 & -2 XOR gates at depth 10 & \texttt{335593e065} \\
+Twofish (AES Finalist, 32x32) & 107 & 9 & 108@8 & -1 XOR gate at depth 9 & \texttt{4d2bb2ac65} \\
+CLEFIA M1 (ISO/IEC 29192-2, 32x32) & 100 & 8 & 101@8 & -1 XOR gate at depth 8 & \texttt{fc4e106408} \\
+Whirlwind M0 (32x32) & 169 & 11 & 187@6 & -18 XOR gates at d$\le$11 & \texttt{4b20ec4b5b} \\
+Whirlwind M0 (32x32) & 168 & 12 & 187@6 & -19 XOR gates at d$\le$12 & \texttt{1845fa3e4a} \\
+Whirlwind M0 (32x32) & 165 & 13 & 187@6 & -22 XOR gates at d$\le$13 & \texttt{a01a16f686} \\
+Whirlwind M0 (32x32) & 164 & 14 & 170@14 & -6 XOR gates at depth 14 (-19g vs NIST) & \texttt{35f9d11856} \\
+Whirlwind M0 (32x32) & 163 & 18 & 163@19 & -1 depth at global min 163 XOR & \texttt{b52e8660ac} \\
+Whirlwind M1 (32x32) & 180 & 11 & 200@6 & -20 XOR gates at d$\le$11 & \texttt{9f4f8cdd70} \\
+Whirlwind M1 (32x32) & 176 & 12 & 200@6 & -24 XOR gates at d$\le$12 & \texttt{26a52d8449} \\
+Whirlwind M1 (32x32) & 174 & 13 & 185@13 & -11 XOR gates at depth 13 & \texttt{3a7a9f7fc5} \\
+Whirlwind M1 (32x32) & 173 & 14 & 175@14 & -2 XOR gates at depth 14 & \texttt{21ce565349} \\
+Whirlwind M1 (32x32) & 171 & 16 & 172@15 & -16 XOR gates vs NIST 187@16 & \texttt{d353bf4949} \\
+Whirlwind M1 (32x32) & 170 & 18 & 170@19 & -1 depth at global min 170 XOR & \texttt{1c248e7352} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Zero-Trust Triple Verification and Reproducibility}
+All \textbf{91 headline circuits} in \texttt{records/FINAL/} passed three completely independent verification gates:
+\begin{enumerate}
+  \item \textbf{Gate 1 (Rust Verifier):} Internal exact bitset / 256-bit truth-table check (91/91 \texttt{PASS}).
+  \item \textbf{Gate 2 (Independent Pure-Python Verifier + Mandatory Tamper Suite):} Zero-shared-code arbitrary-precision verification of acyclicity, strict 2-input syntax, exact matrix/256-entry equality, and 100\% rejection of all negative tamper mutations (91/91 \texttt{PASS}).
+  \item \textbf{Gate 3 (Warning-Free MSVC C99 Compilation \& Execution):} Standalone bitsliced C99 compiled via \texttt{cl.exe /TC /W4 /WX /O2} (zero warnings) and executed across all $n$ basis vectors / all 256 S-box inputs plus 102,400 deterministic random vectors (91/91 \texttt{PASS}).
+\end{enumerate}
+Every circuit is distributed in canonical \texttt{.slp}, NIST \texttt{\%NCFF-0.1-2026} (\texttt{.circ.txt}), C99 (\texttt{.c}), and synthesizable Verilog-2001 (\texttt{.v}) formats with SHA-256 manifests and a 1-command verifier (\texttt{python verify\_all.py --tamper}) at \url{https://github.com/jeckside/crypto-circuit-records}.
+
+\appendix
+\section{Selected Verbatim Straight-Line Circuit Listings}
+\subsection{CLEFIA $S_1$ (ISO/IEC 29192-2): $A=32$, $\mathrm{AD}=5$, $G=105$, $\mathrm{GD}=24$, $\#\mathrm{NOT}=0$}
+\begin{lstlisting}
+# SBox best A=32 AD=5 G=105 GD=24
+t0 = x4 XNOR x7
+t1 = x1 XOR x6
+t2 = x5 XOR x6
+t3 = x3 XNOR x5
+t4 = x0 XNOR x6
+t5 = x2 XOR x7
+t6 = x5 XOR t0
+t7 = t0 XNOR t2
+t8 = x4 XOR t2
+t9 = x0 XOR t1
+t10 = t1 XOR t5
+t11 = t0 AND t3
+t12 = x3 XNOR t8
+t13 = t3 XOR t9
+t14 = t4 XOR t10
+t15 = t1 AND t7
+t16 = t4 AND t6
+t17 = x6 AND t9
+t18 = t6 XOR t12
+t19 = t0 XOR t14
+t20 = t11 XOR t16
+t21 = t10 AND t12
+t22 = t1 XOR t19
+t23 = t5 XOR t19
+t24 = t8 AND t19
+t25 = t14 AND t18
+t26 = t3 XOR t21
+t27 = x7 AND t22
+t28 = t16 XOR t24
+t29 = t13 AND t23
+t30 = t17 XOR t26
+t31 = t13 XOR t25
+t32 = t27 XOR t28
+t33 = t26 XOR t28
+t34 = t15 XOR t33
+t35 = t31 XOR t32
+t36 = t34 XOR t35
+t37 = t29 XOR t31
+t38 = x2 XNOR t37
+t39 = t30 XOR t38
+t40 = t4 XNOR t39
+t41 = t2 XOR t20
+t42 = t38 XOR t41
+t43 = t35 AND t42
+t44 = t40 XOR t43
+t45 = t42 XNOR t44
+t46 = t34 XOR t44
+t47 = t36 AND t45
+t48 = t40 AND t46
+t49 = t35 XOR t47
+t50 = t42 XOR t48
+t51 = t46 XNOR t47
+t52 = t49 XOR t50
+t53 = t44 AND t51
+t54 = t22 AND t50
+t55 = t23 AND t49
+t56 = x7 AND t50
+t57 = t13 AND t49
+t58 = t48 XOR t53
+t59 = t12 AND t52
+t60 = t50 AND t52
+t61 = t10 AND t52
+t62 = t42 XOR t53
+t63 = t51 XNOR t60
+t64 = t8 AND t58
+t65 = t19 AND t58
+t66 = t7 AND t62
+t67 = t1 AND t62
+t68 = t52 XOR t63
+t69 = t62 XOR t63
+t70 = t6 AND t63
+t71 = t4 AND t63
+t72 = t54 XOR t67
+t73 = t54 XOR t65
+t74 = t56 XOR t66
+t75 = t58 XOR t68
+t76 = t14 AND t68
+t77 = t18 AND t68
+t78 = x6 AND t69
+t79 = t9 AND t69
+t80 = t59 XOR t74
+t81 = t57 XOR t74
+t82 = t71 XOR t73
+t83 = t59 XOR t70
+t84 = t0 AND t75
+t85 = t3 AND t75
+t86 = t69 XOR t78
+t87 = t61 XOR t76
+t88 = t77 XOR t80
+t89 = t76 XOR t82
+t90 = t64 XOR t66
+t91 = t84 XOR t86
+t92 = t55 XOR t86
+t93 = t83 XOR t85
+t94 = t83 XNOR t90
+t95 = t73 XOR t91
+t96 = t79 XOR t92
+t97 = t91 XOR t93
+t98 = t88 XNOR t94
+t99 = t92 XOR t95
+t100 = t81 XNOR t95
+t101 = t72 XNOR t96
+t102 = t87 XOR t97
+t103 = t88 XOR t97
+t104 = t96 XNOR t102
+y0 = t99
+y1 = t101
+y2 = t104
+y3 = t103
+y4 = t100
+y5 = t89
+y6 = t98
+y7 = t94
+\end{lstlisting}
+
+\subsection{SM4 S-Box (ISO/IEC 18033-3, RFC 8998): $A=32$, $\mathrm{AD}=7$, $G=108$, $\mathrm{GD}=27$, $\#\mathrm{NOT}=0$}
+\begin{lstlisting}
+# SBox best A=32 AD=7 G=108 GD=27
+t0 = x2 XNOR x6
+t1 = x2 XOR x7
+t2 = x4 XNOR x5
+t3 = x0 XNOR x7
+t4 = x1 XOR x5
+t5 = x4 XOR t1
+t6 = x3 XOR t1
+t7 = x6 XOR t4
+t8 = x7 XOR t4
+t9 = t2 XNOR t6
+t10 = t3 XNOR t6
+t11 = x4 XNOR t8
+t12 = t3 AND t5
+t13 = t4 XOR t10
+t14 = x5 XNOR t10
+t15 = x4 XOR t10
+t16 = t5 XOR t10
+t17 = t8 XNOR t10
+t18 = t3 XOR t11
+t19 = t8 XNOR t9
+t20 = t9 AND t10
+t21 = x6 XOR t16
+t22 = t7 XOR t14
+t23 = x6 AND t14
+t24 = t2 AND t16
+t25 = t13 AND t17
+t26 = t15 AND t21
+t27 = t18 XOR t20
+t28 = t12 XOR t24
+t29 = t0 AND t11
+t30 = t7 AND t18
+t31 = t24 XOR t27
+t32 = t4 AND t19
+t33 = t22 XNOR t30
+t34 = t19 XOR t29
+t35 = t25 XOR t34
+t36 = t28 XOR t35
+t37 = t1 XOR t36
+t38 = t28 XNOR t32
+t39 = t13 XOR t23
+t40 = t38 XOR t39
+t41 = t26 XOR t29
+t42 = t33 XOR t38
+t43 = t31 XNOR t40
+t44 = t37 AND t42
+t45 = t40 XOR t41
+t46 = t44 XNOR t45
+t47 = t37 XNOR t46
+t48 = t43 AND t46
+t49 = t44 XNOR t48
+t50 = t42 XOR t48
+t51 = t47 XNOR t50
+t52 = t47 AND t49
+t53 = t13 AND t50
+t54 = t17 AND t50
+t55 = t43 XNOR t52
+t56 = t51 AND t55
+t57 = t18 AND t55
+t58 = t7 AND t55
+t59 = t37 XOR t56
+t60 = t50 XOR t59
+t61 = t55 XOR t59
+t62 = t50 AND t59
+t63 = t4 AND t59
+t64 = t19 AND t59
+t65 = t10 AND t60
+t66 = t9 AND t60
+t67 = t47 XNOR t62
+t68 = x6 AND t61
+t69 = t14 AND t61
+t70 = t54 XOR t64
+t71 = t60 XOR t67
+t72 = t55 XOR t67
+t73 = t3 AND t67
+t74 = t5 AND t67
+t75 = t61 XOR t71
+t76 = t2 AND t71
+t77 = t16 AND t71
+t78 = t11 AND t72
+t79 = t0 AND t72
+t80 = t21 AND t75
+t81 = t15 AND t75
+t82 = t70 XOR t78
+t83 = t57 XOR t82
+t84 = t69 XOR t82
+t85 = t54 XOR t73
+t86 = t76 XOR t84
+t87 = t63 XOR t74
+t88 = t58 XOR t87
+t89 = t53 XOR t74
+t90 = t80 XOR t89
+t91 = t79 XOR t89
+t92 = t88 XOR t91
+t93 = t68 XOR t87
+t94 = t83 XOR t93
+t95 = t90 XNOR t94
+t96 = t66 XOR t93
+t97 = t65 XNOR t90
+t98 = t77 XOR t88
+t99 = t81 XOR t98
+t100 = t85 XOR t99
+t101 = t86 XNOR t100
+t102 = t78 XOR t92
+t103 = t84 XOR t92
+t104 = t99 XNOR t103
+t105 = t98 XOR t101
+t106 = t96 XOR t100
+t107 = t83 XNOR t105
+y0 = t97
+y1 = t104
+y2 = t106
+y3 = t101
+y4 = t102
+y5 = t107
+y6 = t105
+y7 = t95
+\end{lstlisting}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,134 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Author: Eugene Volokitin (volokitineugene@gmail.com)
+  % Affiliation: Saint Petersburg State University of Aerospace Instrumentation (SUAI)
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % clefiam1-xor100-d8 32 32   % CLEFIA M1 32x32 MDS diffusion matrix, 100 XOR, depth 8
+
+## Circuit
+begin circuit clefiam1-xor100-d8
+
+  % Description: CLEFIA M1 32x32 MDS diffusion matrix, 100 XOR, depth 8
+  % Tally of variables (132): 32 inputs; 32 outputs; 68 intermediates
+  % Tally of gates (100): 100 XOR
+  % Gate depth 8
+  % Gates per gate level: 17 14 16 16 12 10 10 5
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t68
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x13 x29
+XOR t2 x5 x21
+XOR t3 x6 x22
+XOR t4 x23 x31
+XOR t5 x7 x15
+XOR t6 x16 x24
+XOR t7 x7 x23
+XOR t8 x14 x30
+XOR t9 x2 x10
+XOR t10 x12 x28
+XOR t11 x18 x26
+XOR t12 x21 x29
+XOR t13 x17 x25
+XOR t14 x11 x27
+XOR t15 x3 x19
+XOR t16 x22 x30
+XOR t17 x2 x29
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t18 t1 t5
+XOR t19 x0 t3
+XOR t20 t2 t4
+XOR t21 x1 t6
+XOR t22 t3 t8
+XOR t23 t1 t2
+XOR t24 t1 t4
+XOR t25 t7 t12
+XOR t26 x4 t10
+XOR t27 x20 t1
+XOR t28 t9 t14
+XOR t29 x9 t6
+XOR t30 x7 t16
+XOR t31 t7 t13
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t32 x11 t19
+XOR t33 t18 t20
+XOR t34 x25 t19
+XOR y1 t8 t21
+XOR t35 t7 t22
+XOR y16 x16 t18
+XOR t36 t15 t25
+XOR t37 x28 t21
+XOR t38 t3 t23
+XOR y9 t3 t29
+XOR y7 t10 t30
+XOR t39 t26 t27
+XOR t40 t18 t31
+XOR t41 t17 t27
+XOR y0 x0 t24
+XOR y8 x8 t20
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t42 t6 t32
+XOR t43 t9 t33
+XOR t44 x18 y1
+XOR t45 t24 t35
+XOR y25 x8 t34
+XOR t46 t32 y16
+XOR t47 t11 t33
+XOR t48 x3 t34
+XOR t49 t23 t36
+XOR t50 t37 t41
+XOR t51 y7 t39
+XOR y2 x2 t40
+XOR t52 t37 t40
+XOR y14 x14 t36
+XOR t53 t23 t39
+XOR y23 t35 y7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t54 t42 t48
+XOR t55 t25 t43
+XOR t56 t44 t50
+XOR t57 t22 y25
+XOR t58 y9 t45
+XOR y11 t46 t47
+XOR t59 t23 t46
+XOR t60 t10 t49
+XOR y10 t43 y2
+XOR y15 t18 t51
+XOR y30 x30 t49
+XOR y31 t45 t51
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t61 t38 t54
+XOR t62 t28 t55
+XOR t63 t11 t55
+XOR y13 t35 t56
+XOR y18 t44 t58
+XOR t64 t54 t58
+XOR t65 t57 y11
+XOR y17 t13 t57
+XOR y24 t42 t59
+XOR y27 t28 t59
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR y28 t52 t61
+XOR y3 t61 t65
+XOR y22 x22 t62
+XOR t66 t60 t62
+XOR y5 t56 t63
+XOR t67 t26 t64
+XOR t68 t49 t63
+XOR y20 x20 t64
+XOR y26 t47 y18
+XOR y29 t39 y13
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR y4 t66 t67
+XOR y6 t38 y22
+XOR y12 y28 t66
+XOR y19 y3 t68
+XOR y21 t53 y5
+end SLP
+end circuit clefiam1-xor100-d8

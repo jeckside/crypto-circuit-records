@@ -1,0 +1,73 @@
+{
+  "id": "jpst17-8x8-gf256-inv-xor605-d5",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "JPST17 8x8 GF(256) Inv (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5)",
+  "sota_prev": "1027@5 & 641@6 (Joe-b-20 Nov 2026) / 528@11 (NIST)",
+  "delta": "-422 XOR gates (-41.1%) at d=5; dominates 641@6 (-36g, -1d)",
+  "gate1_rust": "PASS gates=605 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 605,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "0c0a22efa5558c2bc9e25788c11386b5a9cc6ca00b827353f4cf4134d5e47af0",
+    "spec_sha256": "7b23762bc1e37f6e7921d7e0fb71212a300f66ac2bc63fdf4098419d9f389644",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 11/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 605 exceeds claimed 604"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x17 ^ x31'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 605,
+    "depth": 5,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS jpst17-8x8-gf256-inv-xor605-d5 basis=64 random=102400 gates=605 depth=5",
+  "files": {
+    "slp": {
+      "name": "jpst17-8x8-gf256-inv-xor605-d5.slp",
+      "sha256": "0c0a22efa5558c2bc9e25788c11386b5a9cc6ca00b827353f4cf4134d5e47af0"
+    },
+    "ncff": {
+      "name": "jpst17-8x8-gf256-inv-xor605-d5.circ.txt",
+      "sha256": "50ef1e66a1c84bcf26bf5f0216dff510841ce317cff85aa547e84e62c370522f"
+    },
+    "c99": {
+      "name": "jpst17-8x8-gf256-inv-xor605-d5.c",
+      "sha256": "3a721f0087b58050698e39db758e33221f850c2178047c2d74d75ad46b5a1cf4"
+    },
+    "verilog": {
+      "name": "jpst17-8x8-gf256-inv-xor605-d5.v",
+      "sha256": "783e222bab9a69261f4727365677c4addb2179d807263df142d993e3d386c159"
+    }
+  }
+}

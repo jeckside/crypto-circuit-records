@@ -1,0 +1,73 @@
+{
+  "id": "klsw17-8x8-gf16-xor194-d5",
+  "group": "R2_New_Dmin",
+  "cipher": "KLSW17-M 8x8 GF(16) (32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5) [NEW D_min=5]",
+  "sota_prev": "No d=5 circuit (published D_min=6: 178@6 Joe / 175@12 NIST)",
+  "delta": "NEW D_min=5 (theoretical minimum ceil(log2 17)=5) at 194 XOR",
+  "gate1_rust": "PASS gates=194 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 194,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "31ec4583ab3196faf683b49d2553abc1380ab8a8960a11c236fd965c82fa08d4",
+    "spec_sha256": "21f55798b5066ea5586c0d5af6f5dc20b709641f04fd16959f86f9706cc31386",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 10/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 194 exceeds claimed 193"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x0 ^ x20'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 194,
+    "depth": 5,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS klsw17-8x8-gf16-xor194-d5 basis=32 random=102400 gates=194 depth=5",
+  "files": {
+    "slp": {
+      "name": "klsw17-8x8-gf16-xor194-d5.slp",
+      "sha256": "760d8c50f18c74815dcb26282006de2d0876ab44b4318f4a3e8d028b616e2ed0"
+    },
+    "ncff": {
+      "name": "klsw17-8x8-gf16-xor194-d5.circ.txt",
+      "sha256": "6a2952ea6846a14510b45c59275b6395f3c55d50d4a65aaf84dcac071b6077b5"
+    },
+    "c99": {
+      "name": "klsw17-8x8-gf16-xor194-d5.c",
+      "sha256": "7aa17c99f2e8a456718fbbb70aa08f3d116cc0f6be480d646c5553956accd09e"
+    },
+    "verilog": {
+      "name": "klsw17-8x8-gf16-xor194-d5.v",
+      "sha256": "9ecde3b266c09ff87000464f507e9d3f9d153f0df43b50913d5c36c5273c7491"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "sm4-sbox-a28-ad5-g130-gd26",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "SM4 S-Box (ISO/IEC 18033-3, RFC 8998)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0) [FIRST 28-AND]",
+  "sota_prev": "None published (first-ever 28-AND SM4 S-Box)",
+  "delta": "FIRST-EVER 28-AND SM4: 130 gates, AD=5, GD=26, #NOT=0",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\sm4-sbox-a28-ad5-g130-gd26.slp -> A=28 AD=5 G=130 GD=26 (reparented: A=28 AD=5 G=130 GD=26)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 28,
+      "XOR": 74,
+      "XNOR": 28,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 28,
+    "total_gates": 130,
+    "mult_depth": 5,
+    "output_depth": 26,
+    "status": "PASS",
+    "circuit_sha256": "c85f33b88bcf5f748530e16a0ce5989b599daa2ad8ad24f84428b330d550f38d",
+    "spec_sha256": "fa62858745daab2fd17e1ef80af0d5698320d55d88a437a99b325a5b3bb83f9a",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 192/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 130 exceeds claimed 129"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 26 exceeds claimed 25"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 28 exceeds claimed 27"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 28,
+    "AND_depth": 5,
+    "gates": 130,
+    "depth": 26,
+    "XOR": 74,
+    "XNOR": 28,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS sm4-sbox-a28-ad5-g130-gd26 exhaustive=256/256 random=102400 gates=130",
+  "files": {
+    "slp": {
+      "name": "sm4-sbox-a28-ad5-g130-gd26.slp",
+      "sha256": "2206163d1d9add5ed125f061825cb65f056d5fbb9f5b63de00eeece681cba21b"
+    },
+    "ncff": {
+      "name": "sm4-sbox-a28-ad5-g130-gd26.circ.txt",
+      "sha256": "f087c5c18f4f29f099b7e5755c32f499d5ad004f21f0525edecd9208a2f3ff78"
+    },
+    "c99": {
+      "name": "sm4-sbox-a28-ad5-g130-gd26.c",
+      "sha256": "8817f97b69306435c349b578edacf147ae20e26982c1db952e11ca5630b40146"
+    },
+    "verilog": {
+      "name": "sm4-sbox-a28-ad5-g130-gd26.v",
+      "sha256": "def5101bf7925fde10b0f2a25b3de7de314d127b1fb53ba6db0f0f74b2c00794"
+    }
+  }
+}

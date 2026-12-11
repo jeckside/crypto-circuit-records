@@ -1,0 +1,81 @@
+{
+  "id": "aria-s2inv-a28-ad5-g131-gd25",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "ARIA S2^-1 / SB4 (ISO/IEC 18033-3, RFC 5794)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0) [FIRST 28-AND]",
+  "sota_prev": "None published (first-ever 28-AND ARIA SB4)",
+  "delta": "FIRST-EVER 28-AND realization: 131 gates, AD=5, GD=25, #NOT=0",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\aria-s2inv-a28-ad5-g131-gd25.slp -> A=28 AD=5 G=131 GD=25 (reparented: A=28 AD=5 G=131 GD=25)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 28,
+      "XOR": 79,
+      "XNOR": 24,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 28,
+    "total_gates": 131,
+    "mult_depth": 5,
+    "output_depth": 25,
+    "status": "PASS",
+    "circuit_sha256": "d9c43ed425df130b80283de618075c990c624000d9d234747c335a0b72aeb113",
+    "spec_sha256": "06b783af359bfdc8ce367ff9610bd40521c3871a5905c52be3c8a5c7cc05a12c",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 191/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 131 exceeds claimed 130"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 25 exceeds claimed 24"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 28 exceeds claimed 27"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 28,
+    "AND_depth": 5,
+    "gates": 131,
+    "depth": 25,
+    "XOR": 79,
+    "XNOR": 24,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS aria-s2inv-a28-ad5-g131-gd25 exhaustive=256/256 random=102400 gates=131",
+  "files": {
+    "slp": {
+      "name": "aria-s2inv-a28-ad5-g131-gd25.slp",
+      "sha256": "a1a0a16cb309081d0b4970980d689e7e32d6983cebcf1051cfea07bdee0968d7"
+    },
+    "ncff": {
+      "name": "aria-s2inv-a28-ad5-g131-gd25.circ.txt",
+      "sha256": "3d78f1562ce5e9696b3b24b3bc66d8ee64fd1d78ea792de1b933c6697422f2ff"
+    },
+    "c99": {
+      "name": "aria-s2inv-a28-ad5-g131-gd25.c",
+      "sha256": "016731dd7831d0c6ca46f40e67ec541a7ea1eb9f9db7dc49866ac87d7418e231"
+    },
+    "verilog": {
+      "name": "aria-s2inv-a28-ad5-g131-gd25.v",
+      "sha256": "ed9a5f9e8a3991121b53411ff67bc1336356313d7c1ce2fc92a29ad4957333ac"
+    }
+  }
+}

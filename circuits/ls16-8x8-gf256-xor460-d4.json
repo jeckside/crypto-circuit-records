@@ -1,0 +1,73 @@
+{
+  "id": "ls16-8x8-gf256-xor460-d4",
+  "group": "R2_New_Dmin",
+  "cipher": "LS16 8x8 GF(256) (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(4) [NEW D_min=4]",
+  "sota_prev": "No d=4 circuit (published D_min=5: 411@5 Joe / 427@9 NIST)",
+  "delta": "NEW D_min=4 (theoretical minimum ceil(log2 14)=4) at 460 XOR",
+  "gate1_rust": "PASS gates=460 depth=4",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 460,
+    "output_depth": 4,
+    "all_wire_depth": 4,
+    "status": "PASS",
+    "circuit_sha256": "3e3bda1467ae183dc8327a4613ec1aa92daff602d31a7133a861a0767b1e7e2a",
+    "spec_sha256": "3c5103b4d91c55adc618b20c0bbe197e28b3f63dd6e66e56aefe1446a9a0ec64",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 8/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 460 exceeds claimed 459"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 4 exceeds claimed 3"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x0 ^ x48'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 460,
+    "depth": 4,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS ls16-8x8-gf256-xor460-d4 basis=64 random=102400 gates=460 depth=4",
+  "files": {
+    "slp": {
+      "name": "ls16-8x8-gf256-xor460-d4.slp",
+      "sha256": "fc9c847a17911583198c57210b019e67e0531e150190f41b416c2e96ab46a5bf"
+    },
+    "ncff": {
+      "name": "ls16-8x8-gf256-xor460-d4.circ.txt",
+      "sha256": "238b27b7a22c87a471ce8fbffde71d8984b6423472ff2f531547e5084daa4f2e"
+    },
+    "c99": {
+      "name": "ls16-8x8-gf256-xor460-d4.c",
+      "sha256": "950a146478091503be12b7229c7296bd69627ff7ed3d1e19739f2d08cd0bd141"
+    },
+    "verilog": {
+      "name": "ls16-8x8-gf256-xor460-d4.v",
+      "sha256": "a3757676045094151d02292675e8ab984c5312fe57a76b44bedcef7255f22886"
+    }
+  }
+}

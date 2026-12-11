@@ -1,0 +1,181 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Author: Eugene Volokitin (volokitineugene@gmail.com)
+  % Affiliation: Saint Petersburg State University of Aerospace Instrumentation (SUAI)
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % clefia-s1-a28-ad5-g128-gd26 8 8   % CLEFIA S1 (ISO/IEC 29192-2), first-ever 28-AND circuit, AD=5, G=128, GD=26
+
+## Circuit
+begin circuit clefia-s1-a28-ad5-g128-gd26
+
+  % Description: CLEFIA S1 (ISO/IEC 29192-2), first-ever 28-AND circuit, AD=5, G=128, GD=26
+  % Tally of variables (136): 8 inputs; 8 outputs; 120 intermediates
+  % Tally of gates (128): 28 AND; 72 XOR; 28 XNOR
+  % Gate depth 26; AND depth 5
+  % Gates per gate level: 7 7 7 5 5 6 5 4 3 1 2 6 4 5 5 6 6 6 5 5 5 6 6 4 4 3
+  % AND gates per AND level: 10 1 2 2 13
+
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a28 t1:t92
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x4 x5
+XOR t2 x2 x3
+XNOR t3 x3 x6
+XOR t4 x4 x6
+XOR t5 x0 x4
+XNOR t6 x6 x7
+XOR t7 x3 x7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t8 x0 t1
+XOR t9 t2 t4
+XOR t10 x0 t2
+XOR t11 x1 t3
+XOR t12 t1 t7
+AND a1 x1 t6
+AND a2 x5 t4
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XNOR t13 t5 t9
+XNOR t14 t8 t11
+XOR t15 t10 t12
+XOR t16 t9 t12
+XOR t17 x0 t11
+AND a3 t9 t10
+XOR t18 a1 a2
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t19 t6 t17
+XOR t20 t16 t17
+AND a4 t4 t14
+AND a5 t5 t15
+AND a6 t13 t16
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XNOR t21 x1 t20
+XOR t22 a1 a6
+AND a7 t14 t19
+AND a8 x5 t19
+AND a9 t3 t20
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t23 a5 a9
+AND a10 t7 t21
+XOR t24 a2 a8
+XOR t25 t21 a9
+XOR t26 a4 a8
+XOR t27 a7 t18
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XNOR t28 t22 t23
+XOR t29 a3 a10
+XOR t30 a7 t24
+XOR t31 a10 t18
+XOR t32 t25 t27
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t33 t23 t29
+XNOR t34 t28 t29
+XNOR t35 t26 t31
+AND a11 t28 t32
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t36 t35 t32
+XOR t37 t33 a11
+XOR t38 t35 a11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR t39 t20 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t40 t28 t39
+AND a12 t35 t39
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XOR t41 t38 a12
+XOR t42 t7 a12
+XOR t43 x1 a12
+AND a13 t38 t40
+XNOR t44 t11 a12
+XOR t45 t13 a12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t46 t32 a13
+XOR t47 t40 t41
+XOR t48 t34 t43
+AND a14 t36 t41
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XOR t49 t2 t46
+XOR t50 x1 t46
+XOR t51 t20 a14
+AND a15 t46 t47
+XOR t52 a12 a14
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XNOR t53 t8 t49
+XNOR t54 t37 a15
+XNOR t55 t7 t51
+XOR t56 t3 t52
+AND a16 t43 t51
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XNOR t57 t1 t54
+XNOR t58 t45 t54
+XNOR t59 t8 t54
+AND a17 t44 t55
+AND a18 t50 t54
+AND a19 t42 t56
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XNOR t60 t16 t58
+XNOR t61 x6 t58
+XOR t62 t50 t57
+XNOR t63 x3 t59
+XOR t64 t30 a18
+XOR t65 a17 a19
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XNOR t66 t13 t60
+XNOR t67 t9 t61
+XOR t68 t49 t62
+XOR t69 x3 t62
+XOR t70 t53 t63
+AND a20 t49 t63
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR t71 t51 t70
+XOR t72 t57 t70
+AND a21 t53 t68
+AND a22 t57 t69
+XOR t73 a20 t65
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XNOR t74 t10 t71
+XNOR t75 t13 t71
+XOR t76 t12 t71
+AND a23 t59 t72
+AND a24 t61 t71
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+XNOR t77 t5 t74
+AND a25 t67 t75
+AND a26 t60 t74
+XOR t78 t48 a24
+AND a27 t58 t76
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+AND a28 t66 t77
+XOR t79 a20 a27
+XOR t80 t26 a25
+XOR t81 a17 a25
+XOR t82 a16 a26
+XOR t83 a26 t65
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 23
+XOR t84 t79 t80
+XOR t85 a23 t79
+XOR y3 t81 t82
+XOR t86 t52 t81
+XOR t87 a28 t83
+XOR t88 a22 t83
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 24
+XNOR y2 t64 t84
+XNOR y7 a24 t85
+XOR t89 t30 t85
+XOR t90 t84 t87
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 25
+XOR t91 t89 t88
+XOR t92 y2 t73
+XNOR y0 t86 t89
+XOR y5 a21 t90
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 26
+XOR y4 a18 t92
+XNOR y1 t78 t91
+XNOR y6 t91 t92
+end SLP
+end circuit clefia-s1-a28-ad5-g128-gd26

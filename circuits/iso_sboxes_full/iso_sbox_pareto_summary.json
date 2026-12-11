@@ -1,0 +1,1153 @@
+{
+  "sm4_sbox": [
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 134,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad4_g134_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 135,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad4_g135_gd19.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 139,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad4_g139_gd18.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 130,
+      "GD": 26,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad5_g130_gd26.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 131,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad5_g131_gd24.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 132,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad5_g132_gd23.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 133,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a28_ad5_g133_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 116,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad4_g116_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 117,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad4_g117_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 119,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad4_g119_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 120,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad4_g120_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 122,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad4_g122_gd16.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 112,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad5_g112_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 113,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad5_g113_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 117,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad5_g117_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 7,
+      "G": 108,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad7_g108_gd27.slp"
+    },
+    {
+      "A": 32,
+      "AD": 7,
+      "G": 109,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad7_g109_gd25.slp"
+    },
+    {
+      "A": 32,
+      "AD": 7,
+      "G": 111,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a32_ad7_g111_gd24.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 113,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a33_ad4_g113_gd19.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 114,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a33_ad4_g114_gd18.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 115,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a33_ad4_g115_gd17.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 143,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g143_gd27.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g144_gd24.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 146,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g146_gd23.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 148,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g148_gd21.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 151,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g151_gd19.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 155,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\sm4_sbox\\PARETO\\sm4_sbox_a35_ad3_g155_gd18.slp"
+    }
+  ],
+  "camellia_s1": [
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 137,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad4_g137_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 138,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad4_g138_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 140,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad4_g140_gd19.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 143,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad4_g143_gd18.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 129,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g129_gd27.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 130,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g130_gd25.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 133,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g133_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 135,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g135_gd21.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 136,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g136_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 139,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a28_ad5_g139_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 118,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad4_g118_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 119,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad4_g119_gd20.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 120,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad4_g120_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 124,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad4_g124_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g110_gd23.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 111,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g111_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 112,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g112_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 113,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g113_gd20.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 114,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g114_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 117,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g117_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 119,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a32_ad5_g119_gd17.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a33_ad4_g110_gd22.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 111,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a33_ad4_g111_gd20.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 112,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a33_ad4_g112_gd19.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 114,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a33_ad4_g114_gd18.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 115,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a33_ad4_g115_gd17.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 143,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a35_ad3_g143_gd25.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a35_ad3_g144_gd24.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 147,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a35_ad3_g147_gd23.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 149,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a35_ad3_g149_gd22.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 156,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\camellia_s1\\PARETO\\camellia_s1_a35_ad3_g156_gd17.slp"
+    }
+  ],
+  "aria_s2": [
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 134,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g134_gd24.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 135,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g135_gd23.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 137,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g137_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 138,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g138_gd21.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 139,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g139_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 141,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g141_gd19.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 142,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad4_g142_gd18.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 129,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g129_gd27.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 130,
+      "GD": 26,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g130_gd26.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 132,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g132_gd23.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 133,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g133_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 134,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g134_gd21.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 135,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g135_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 138,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a28_ad5_g138_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 116,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad4_g116_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 118,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad4_g118_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 119,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad4_g119_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 109,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g109_gd25.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g110_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 111,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g111_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 113,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g113_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 114,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g114_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 115,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad5_g115_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 7,
+      "G": 108,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a32_ad7_g108_gd24.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 113,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a33_ad4_g113_gd22.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 114,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a33_ad4_g114_gd20.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 115,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a33_ad4_g115_gd18.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 116,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a33_ad4_g116_gd17.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 118,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a33_ad4_g118_gd16.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 31,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g140_gd31.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 141,
+      "GD": 29,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g141_gd29.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 142,
+      "GD": 28,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g142_gd28.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 143,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g143_gd27.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 26,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g144_gd26.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 145,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g145_gd25.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 146,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g146_gd24.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 147,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g147_gd23.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 157,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2\\PARETO\\aria_s2_a35_ad3_g157_gd17.slp"
+    }
+  ],
+  "aria_s2_inv": [
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 132,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g132_gd23.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 133,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g133_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 135,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g135_gd21.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 137,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g137_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 140,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g140_gd19.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 141,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad4_g141_gd18.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 131,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a28_ad5_g131_gd25.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 118,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad4_g118_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 119,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad4_g119_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 120,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad4_g120_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 125,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad4_g125_gd16.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 107,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g107_gd25.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g108_gd24.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 109,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g109_gd23.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g110_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 111,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g111_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 113,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g113_gd20.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 116,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g116_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 117,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a32_ad5_g117_gd18.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 109,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a33_ad4_g109_gd21.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a33_ad4_g110_gd20.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 111,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a33_ad4_g111_gd19.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 112,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a33_ad4_g112_gd17.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 113,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a33_ad4_g113_gd16.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 142,
+      "GD": 25,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g142_gd25.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 143,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g143_gd22.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g144_gd21.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 145,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g145_gd20.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 158,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g158_gd19.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 159,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g159_gd18.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 162,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\aria_s2_inv\\PARETO\\aria_s2_inv_a35_ad3_g162_gd17.slp"
+    }
+  ],
+  "clefia_s1": [
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 131,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g131_gd23.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 132,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g132_gd22.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 134,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g134_gd21.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 138,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g138_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 140,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g140_gd19.slp"
+    },
+    {
+      "A": 28,
+      "AD": 4,
+      "G": 141,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad4_g141_gd18.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 128,
+      "GD": 26,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad5_g128_gd26.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 129,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad5_g129_gd24.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 136,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad5_g136_gd20.slp"
+    },
+    {
+      "A": 28,
+      "AD": 5,
+      "G": 137,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a28_ad5_g137_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 115,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad4_g115_gd20.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 116,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad4_g116_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 119,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad4_g119_gd17.slp"
+    },
+    {
+      "A": 32,
+      "AD": 4,
+      "G": 126,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad4_g126_gd16.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 105,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g105_gd24.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 106,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g106_gd23.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 107,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g107_gd22.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g108_gd21.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 109,
+      "GD": 20,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g109_gd20.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g110_gd19.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 111,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g111_gd18.slp"
+    },
+    {
+      "A": 32,
+      "AD": 5,
+      "G": 113,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a32_ad5_g113_gd17.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 107,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a33_ad4_g107_gd23.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 108,
+      "GD": 19,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a33_ad4_g108_gd19.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 109,
+      "GD": 18,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a33_ad4_g109_gd18.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a33_ad4_g110_gd17.slp"
+    },
+    {
+      "A": 33,
+      "AD": 4,
+      "G": 112,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a33_ad4_g112_gd16.slp"
+    },
+    {
+      "A": 34,
+      "AD": 4,
+      "G": 118,
+      "GD": 15,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a34_ad4_g118_gd15.slp"
+    },
+    {
+      "A": 34,
+      "AD": 4,
+      "G": 120,
+      "GD": 14,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a34_ad4_g120_gd14.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 142,
+      "GD": 27,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g142_gd27.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 143,
+      "GD": 24,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g143_gd24.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 23,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g144_gd23.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 146,
+      "GD": 22,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g146_gd22.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 147,
+      "GD": 21,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g147_gd21.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 152,
+      "GD": 17,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g152_gd17.slp"
+    },
+    {
+      "A": 35,
+      "AD": 3,
+      "G": 154,
+      "GD": 16,
+      "file": "c:\\SCIENCE\\crypto_circuit_record\\records\\r2_iso_super\\clefia_s1\\PARETO\\clefia_s1_a35_ad3_g154_gd16.slp"
+    }
+  ]
+}

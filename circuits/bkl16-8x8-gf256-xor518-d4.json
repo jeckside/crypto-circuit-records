@@ -1,0 +1,73 @@
+{
+  "id": "bkl16-8x8-gf256-xor518-d4",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "BKL16 8x8 GF(256) (64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(4)",
+  "sota_prev": "725@4 (Joe-b-20 Nov 2026) / 465@10 (NIST)",
+  "delta": "-207 XOR gates (-28.6%) at depth 4",
+  "gate1_rust": "PASS gates=518 depth=4",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 518,
+    "output_depth": 4,
+    "all_wire_depth": 4,
+    "status": "PASS",
+    "circuit_sha256": "1141de05cc962d8e1a82597107f3e8c166d3550260baf2b3674c05d5875ffd71",
+    "spec_sha256": "1d072fb2d69d6dfb33371081a6f5df9c1a2c913bf33886f685f8e8d2447c3987",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 7/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 518 exceeds claimed 517"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 4 exceeds claimed 3"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x47 ^ x54'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 518,
+    "depth": 4,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS bkl16-8x8-gf256-xor518-d4 basis=64 random=102400 gates=518 depth=4",
+  "files": {
+    "slp": {
+      "name": "bkl16-8x8-gf256-xor518-d4.slp",
+      "sha256": "da16a96fc54c43b2fa1e0108faf434063e0943668542bd45f605812cb1099163"
+    },
+    "ncff": {
+      "name": "bkl16-8x8-gf256-xor518-d4.circ.txt",
+      "sha256": "7c7d401e2101cba31610d3a46f5a28db0896c9d5736d2a6904f6176294fac6d1"
+    },
+    "c99": {
+      "name": "bkl16-8x8-gf256-xor518-d4.c",
+      "sha256": "031c9a68cd89bf4baa282720f113056342e6c92312a4cf935da56b0992a6706e"
+    },
+    "verilog": {
+      "name": "bkl16-8x8-gf256-xor518-d4.v",
+      "sha256": "917804b76d7253e739806cbdab15768a03b1ac010d64ead21c1172b2130fdc84"
+    }
+  }
+}

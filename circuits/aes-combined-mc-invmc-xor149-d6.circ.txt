@@ -1,0 +1,181 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Author: Eugene Volokitin (volokitineugene@gmail.com)
+  % Affiliation: Saint Petersburg State University of Aerospace Instrumentation (SUAI)
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % aes-combined-mc-invmc-xor149-d6 64 32   % Unified simultaneous AES MixColumns + InvMixColumns (64x32), 149 XOR, depth 6
+
+## Circuit
+begin circuit aes-combined-mc-invmc-xor149-d6
+
+  % Description: Unified simultaneous AES MixColumns + InvMixColumns (64x32), 149 XOR, depth 6
+  % Tally of variables (181): 32 inputs; 64 outputs; 85 intermediates
+  % Tally of gates (149): 149 XOR
+  % Gate depth 6
+  % Gates per gate level: 27 26 34 32 22 8
+
+Inputs: x0:x31
+Outputs: y0:y63
+Internal: t1:t85
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x5 x29
+XOR t2 x14 x30
+XOR t3 x12 x20
+XOR t4 x17 x25
+XOR t5 x7 x23
+XOR t6 x0 x16
+XOR t7 x12 x28
+XOR t8 x15 x23
+XOR t9 x18 x26
+XOR t10 x19 x26
+XOR t11 x2 x10
+XOR t12 x19 x27
+XOR t13 x1 x16
+XOR t14 x7 x31
+XOR t15 x23 x31
+XOR t16 x21 x29
+XOR t17 x8 x24
+XOR t18 x0 x9
+XOR t19 x13 x21
+XOR t20 x6 x22
+XOR t21 x7 x15
+XOR t22 x3 x11
+XOR t23 x9 x17
+XOR t24 x1 x9
+XOR t25 x3 x27
+XOR t26 x22 x30
+XOR t27 x4 x28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t28 x26 t4
+XOR t29 x8 t4
+XOR t30 x28 t3
+XOR t31 x5 t27
+XOR t32 x4 t7
+XOR t33 x21 t3
+XOR t34 t2 t5
+XOR t35 x27 t9
+XOR t36 x11 t11
+XOR t37 t6 t14
+XOR t38 x6 t16
+XOR t39 t12 t15
+XOR t40 x2 t14
+XOR t41 t15 t17
+XOR t42 x30 t19
+XOR t43 t15 t20
+XOR t44 t18 t21
+XOR t45 x31 t26
+XOR t46 x2 t23
+XOR t47 t10 t22
+XOR t48 t21 t22
+XOR t49 t1 t19
+XOR t50 x10 t24
+XOR t51 x24 t6
+XOR t52 x4 t25
+XOR t53 t13 t23
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y13 t1 t33
+XOR t54 t3 t52
+XOR t55 t31 t33
+XOR y8 t8 t51
+XOR y22 t2 t38
+XOR y18 t11 t28
+XOR t56 t35 t36
+XOR y24 x8 t37
+XOR t57 t8 t37
+XOR t58 t13 t29
+XOR t59 t15 t35
+XOR y20 t32 t39
+XOR y16 x0 t41
+XOR y14 t20 t42
+XOR y29 t19 t31
+XOR t60 t20 t34
+XOR y23 t21 t45
+XOR y15 t34 t45
+XOR t61 t21 t36
+XOR y1 t29 t44
+XOR y27 t40 t47
+XOR t62 t46 t47
+XOR y10 t9 t46
+XOR y4 t30 t48
+XOR t63 t39 t48
+XOR t64 t34 t49
+XOR t65 t23 t41
+XOR t66 t51 t53
+XOR t67 t28 t50
+XOR y2 t9 t50
+XOR t68 t2 t49
+XOR t69 t7 t49
+XOR t70 t20 t49
+XOR t71 t43 t49
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR y28 t14 t54
+XOR y9 t8 t58
+XOR y0 t57 y16
+XOR t72 t17 t60
+XOR t73 t56 t60
+XOR t74 t57 t60
+XOR y55 t55 y23
+XOR y3 t12 t61
+XOR t75 t59 t61
+XOR y7 t60 y23
+XOR y31 t43 y23
+XOR t76 t29 t62
+XOR y19 t22 t59
+XOR t77 t7 t63
+XOR t78 y20 y4
+XOR y17 t58 t65
+XOR t79 t54 t67
+XOR t80 y18 y2
+XOR y25 t14 t66
+XOR y21 t33 t69
+XOR y5 t31 t69
+XOR y40 y8 t68
+XOR y56 y24 t68
+XOR y30 y14 t68
+XOR y6 y22 t70
+XOR y48 y16 t70
+XOR y41 t58 t71
+XOR t81 t21 t70
+XOR y33 y1 t64
+XOR y26 y10 t67
+XOR t82 y4 t64
+XOR t83 y1 t70
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR y45 y13 t73
+XOR y61 y29 t73
+XOR y50 y18 t74
+XOR y39 t60 y55
+XOR y42 y10 t72
+XOR y54 y22 t78
+XOR y11 y27 t75
+XOR y12 y28 t77
+XOR y46 y14 t77
+XOR t84 t63 t73
+XOR y49 t64 y17
+XOR y34 y2 t74
+XOR y32 t70 y0
+XOR y57 t66 t81
+XOR y60 t79 t81
+XOR y63 t71 y55
+XOR t85 y17 t83
+XOR y59 t76 y40
+XOR y58 t72 y26
+XOR y36 t80 t82
+XOR y62 t77 y30
+XOR y38 t78 y6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR y47 t81 y39
+XOR y35 y3 t85
+XOR y52 t78 y36
+XOR y43 t75 y59
+XOR y53 y21 t84
+XOR y37 y5 t84
+XOR y44 t77 y60
+XOR y51 y19 t85
+end SLP
+end circuit aes-combined-mc-invmc-xor149-d6

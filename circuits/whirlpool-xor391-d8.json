@@ -1,0 +1,73 @@
+{
+  "id": "whirlpool-xor391-d8",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Whirlpool (ISO/IEC 10118-3, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(8)",
+  "sota_prev": "395@8 / 391@9 (Joe-b-20 Nov 2026) / 425@11 (NIST)",
+  "delta": "-4 XOR gates at depth 8; -1 depth vs 391@9",
+  "gate1_rust": "PASS gates=391 depth=8",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 391,
+    "output_depth": 8,
+    "all_wire_depth": 8,
+    "status": "PASS",
+    "circuit_sha256": "7dcbc07821fd1a891ffe4ddfaed688682b4b3b49209a4605e400f99d406a3b79",
+    "spec_sha256": "cb8a540b6ee0e819d2b66eeff810cb80167d6183cf361d0680a2c6963dd6b61e",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 19/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 391 exceeds claimed 390"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 8 exceeds claimed 7"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x22 ^ x31'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 391,
+    "depth": 8,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS whirlpool-xor391-d8 basis=64 random=102400 gates=391 depth=8",
+  "files": {
+    "slp": {
+      "name": "whirlpool-xor391-d8.slp",
+      "sha256": "7dcbc07821fd1a891ffe4ddfaed688682b4b3b49209a4605e400f99d406a3b79"
+    },
+    "ncff": {
+      "name": "whirlpool-xor391-d8.circ.txt",
+      "sha256": "5e2cd0f41be58ef098acd996e6b66075a60ad02868bd8f388bda979deebd493a"
+    },
+    "c99": {
+      "name": "whirlpool-xor391-d8.c",
+      "sha256": "62661dec3aedac7f3bd6c06fa1f6186a234ee35d891d3be7174f36a01f7731bc"
+    },
+    "verilog": {
+      "name": "whirlpool-xor391-d8.v",
+      "sha256": "2c00a682f9a49a433f0cab87a812d5182f674e8ad0c895fd3f6d3d70c96ddd04"
+    }
+  }
+}

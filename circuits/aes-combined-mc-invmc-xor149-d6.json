@@ -1,0 +1,73 @@
+{
+  "id": "aes-combined-mc-invmc-xor149-d6",
+  "group": "R1_AES_Combined",
+  "cipher": "AES [MixColumns; InvMixColumns] Combined (64x32)",
+  "tier": 1,
+  "kind": "linear",
+  "model": "d-XOR(6)",
+  "sota_prev": "191@6 (separate 88@5 + 103@6)",
+  "delta": "-42 XOR gates (-22.0%) at depth 6",
+  "gate1_rust": "PASS gates=149 depth=6",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 32,
+    "gates": 149,
+    "output_depth": 6,
+    "all_wire_depth": 6,
+    "status": "PASS",
+    "circuit_sha256": "ceae4f32ffca664e09353d69571bec5a14d5e4e4f80d0bf14542df6c34d4e9ec",
+    "spec_sha256": "9b6e55c8b5055889d5b0660619a46fe96c2fa23e4793d9122d0f387beef83fdc",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 28/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 149 exceeds claimed 148"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 6 exceeds claimed 5"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "s-XOR requires square matrix, got 64x32"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 149,
+    "depth": 6,
+    "rows": 64,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS aes-combined-mc-invmc-xor149-d6 basis=32 random=102400 gates=149 depth=6",
+  "files": {
+    "slp": {
+      "name": "aes-combined-mc-invmc-xor149-d6.slp",
+      "sha256": "ceae4f32ffca664e09353d69571bec5a14d5e4e4f80d0bf14542df6c34d4e9ec"
+    },
+    "ncff": {
+      "name": "aes-combined-mc-invmc-xor149-d6.circ.txt",
+      "sha256": "3f7b440c75d6b849f4137f0915e5596bffe277101869115f9586ceaa7cc04f06"
+    },
+    "c99": {
+      "name": "aes-combined-mc-invmc-xor149-d6.c",
+      "sha256": "9888650b0f6b4d2541c23f0fe12e1b8eac5ed09c4e6e6aacd86f4a174462bc1e"
+    },
+    "verilog": {
+      "name": "aes-combined-mc-invmc-xor149-d6.v",
+      "sha256": "32cc8462a69666c2a499b3e0a3c726211b4fa72061dc19664d87894fcea1f735"
+    }
+  }
+}

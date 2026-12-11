@@ -1,0 +1,81 @@
+{
+  "id": "clefia-s1-a34-ad4-g120-gd14",
+  "group": "R2_ISO_SBoxes",
+  "cipher": "CLEFIA S1 (ISO/IEC 29192-2, RFC 6114)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0)",
+  "sota_prev": "No published GD=14 circuit",
+  "delta": "Ultra-low depth GD=14 at 120 gates (A=34, AD=4, #NOT=0)",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\clefia-s1-a34-ad4-g120-gd14.slp -> A=34 AD=4 G=120 GD=14 (reparented: A=34 AD=4 G=120 GD=14)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 34,
+      "XOR": 67,
+      "XNOR": 19,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 34,
+    "total_gates": 120,
+    "mult_depth": 4,
+    "output_depth": 14,
+    "status": "PASS",
+    "circuit_sha256": "6f85368ad19da9916275a582c4fa6d76e3ad545ad33595f07bab308b38cf5bfb",
+    "spec_sha256": "45e089c53fa6389ba98e5d8980d8f077042941abb6d25072e0404e54454658f2",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 190/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 120 exceeds claimed 119"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 14 exceeds claimed 13"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 34 exceeds claimed 33"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 34,
+    "AND_depth": 4,
+    "gates": 120,
+    "depth": 14,
+    "XOR": 67,
+    "XNOR": 19,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS clefia-s1-a34-ad4-g120-gd14 exhaustive=256/256 random=102400 gates=120",
+  "files": {
+    "slp": {
+      "name": "clefia-s1-a34-ad4-g120-gd14.slp",
+      "sha256": "77e72f89c1aca2f0588ebd7c83bee4c81524863c8f72329ed85a4401b93a2215"
+    },
+    "ncff": {
+      "name": "clefia-s1-a34-ad4-g120-gd14.circ.txt",
+      "sha256": "0e7168f8cd5a1dd69375151709ad7a3e2e9ef94b749156c68d48841577e921ef"
+    },
+    "c99": {
+      "name": "clefia-s1-a34-ad4-g120-gd14.c",
+      "sha256": "520450a97cbf694fdd052e9b9735d7b2bf983b4449378339f799e1cff08b6e05"
+    },
+    "verilog": {
+      "name": "clefia-s1-a34-ad4-g120-gd14.v",
+      "sha256": "cbef75cf0a0a4d6598b3a272f02fa30ba0afaf9b91aa916b8bea9e40f11c2d65"
+    }
+  }
+}

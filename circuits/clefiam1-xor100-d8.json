@@ -1,0 +1,73 @@
+{
+  "id": "clefiam1-xor100-d8",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "CLEFIA M1 (ISO/IEC 29192-2, 32x32)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(8)",
+  "sota_prev": "101@8 / 100@9 (Joe-b-20 Nov 2026) / 103@10 (NIST)",
+  "delta": "-1 XOR gate at depth 8; -1 depth vs 100@9",
+  "gate1_rust": "PASS gates=100 depth=8",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 32,
+    "cols": 32,
+    "gates": 100,
+    "output_depth": 8,
+    "all_wire_depth": 8,
+    "status": "PASS",
+    "circuit_sha256": "fc4e1064084cdd8df77b7a49f1697b94a2309e6eba2620bd50d340fd2a13745e",
+    "spec_sha256": "5175257992e445fc60c70ce6cd7b5020237f0c7aaeda125f41a339b54c044622",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 11/32 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/32 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 100 exceeds claimed 99"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 8 exceeds claimed 7"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x13 ^ x29'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 100,
+    "depth": 8,
+    "rows": 32,
+    "cols": 32
+  },
+  "gate3_c99": "C99_PASS clefiam1-xor100-d8 basis=32 random=102400 gates=100 depth=8",
+  "files": {
+    "slp": {
+      "name": "clefiam1-xor100-d8.slp",
+      "sha256": "fc4e1064084cdd8df77b7a49f1697b94a2309e6eba2620bd50d340fd2a13745e"
+    },
+    "ncff": {
+      "name": "clefiam1-xor100-d8.circ.txt",
+      "sha256": "c25d25980b922971cbc0ff53d433f80a6f3abc909bc2ae2d03cb76c432247e20"
+    },
+    "c99": {
+      "name": "clefiam1-xor100-d8.c",
+      "sha256": "3f0064562d3b50b810fcd8264e088af7c42e614657f678c66fa7dd7888333450"
+    },
+    "verilog": {
+      "name": "clefiam1-xor100-d8.v",
+      "sha256": "c2cac6dbea090de79555b88cdc7e33c7331ea8c8f92d2a3a038f8e1a5d0257f0"
+    }
+  }
+}

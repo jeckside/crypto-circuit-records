@@ -1,0 +1,73 @@
+{
+  "id": "whirlpool-xor392-d7",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Whirlpool (ISO/IEC 10118-3, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(7)",
+  "sota_prev": "416@6 (d<=7) / 395@8 (Joe-b-20 Nov 2026) / 425@11 (NIST)",
+  "delta": "-24 XOR gates at d<=7; dominates 395@8 (-3g, -1d)",
+  "gate1_rust": "PASS gates=392 depth=7",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 392,
+    "output_depth": 7,
+    "all_wire_depth": 7,
+    "status": "PASS",
+    "circuit_sha256": "85a7c0ee26c06e8a66721e3b1752002e594bf3d35f84fb4b79caa382864812fa",
+    "spec_sha256": "cb8a540b6ee0e819d2b66eeff810cb80167d6183cf361d0680a2c6963dd6b61e",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 19/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 392 exceeds claimed 391"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 7 exceeds claimed 6"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x22 ^ x31'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 392,
+    "depth": 7,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS whirlpool-xor392-d7 basis=64 random=102400 gates=392 depth=7",
+  "files": {
+    "slp": {
+      "name": "whirlpool-xor392-d7.slp",
+      "sha256": "85a7c0ee26c06e8a66721e3b1752002e594bf3d35f84fb4b79caa382864812fa"
+    },
+    "ncff": {
+      "name": "whirlpool-xor392-d7.circ.txt",
+      "sha256": "bb186dc02a31e46b150dffa533e249e19ff3055d62f3d6c42f840f9af2e9754a"
+    },
+    "c99": {
+      "name": "whirlpool-xor392-d7.c",
+      "sha256": "872e93378ca8bf176e79cdcfdb9fb4bf50d33ee352bd127e1e90ed72a7ec69ad"
+    },
+    "verilog": {
+      "name": "whirlpool-xor392-d7.v",
+      "sha256": "23f4f4c3a89fd7a5a69d62dabb4dd6d4728a4553af95fd83f8126fbdb7474f32"
+    }
+  }
+}

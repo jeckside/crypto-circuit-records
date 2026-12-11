@@ -1,0 +1,73 @@
+{
+  "id": "whirlpool-xor450-d5",
+  "group": "R2_HeadToHead_LowDepth",
+  "cipher": "Whirlpool (ISO/IEC 10118-3, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(5)",
+  "sota_prev": "759@5 (Joe-b-20 Nov 2026) / 425@11 (NIST)",
+  "delta": "-309 XOR gates (-40.7%) at depth 5",
+  "gate1_rust": "PASS gates=450 depth=5",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 450,
+    "output_depth": 5,
+    "all_wire_depth": 5,
+    "status": "PASS",
+    "circuit_sha256": "fbf81c3943fae32d96d1d678f82861305d90bab35657c3431c5961584b0b4d89",
+    "spec_sha256": "cb8a540b6ee0e819d2b66eeff810cb80167d6183cf361d0680a2c6963dd6b61e",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 14/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 450 exceeds claimed 449"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 5 exceeds claimed 4"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x7 ^ x31'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 450,
+    "depth": 5,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS whirlpool-xor450-d5 basis=64 random=102400 gates=450 depth=5",
+  "files": {
+    "slp": {
+      "name": "whirlpool-xor450-d5.slp",
+      "sha256": "fbf81c3943fae32d96d1d678f82861305d90bab35657c3431c5961584b0b4d89"
+    },
+    "ncff": {
+      "name": "whirlpool-xor450-d5.circ.txt",
+      "sha256": "76e42d39d66ef37810bd739061b1d04882be1bbfeb415c09dfd4c6916c03ec2d"
+    },
+    "c99": {
+      "name": "whirlpool-xor450-d5.c",
+      "sha256": "c7337f4cad9da9de1587d40c0f22fcaaf939a3b5ef0ae9b218e3088d9238b35b"
+    },
+    "verilog": {
+      "name": "whirlpool-xor450-d5.v",
+      "sha256": "74e93f4796a19ab8ce57ae03e6963a8bbdfa3dfe05b05f2b2812cbe47a3e928a"
+    }
+  }
+}

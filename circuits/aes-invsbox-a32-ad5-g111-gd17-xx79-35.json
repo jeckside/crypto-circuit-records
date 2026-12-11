@@ -1,0 +1,81 @@
+{
+  "id": "aes-invsbox-a32-ad5-g111-gd17-xx79-35",
+  "group": "R1_AES_ZeroNOT_SBox",
+  "cipher": "AES InvS-Box (FIPS-197)",
+  "tier": 1,
+  "kind": "sbox",
+  "model": "{AND, XOR, XNOR} (#NOT=0)",
+  "sota_prev": "114@19 (mizopl, 0-NOT) / 120@17 (NIST/Joe 0-NOT A=32 AD=4)",
+  "delta": "-3 gates & -2 depth vs zero-NOT SOTA 114@19 (-9g vs 120@17)",
+  "gate1_rust": "[SBOX-SEED] c:\\SCIENCE\\crypto_circuit_record\\records\\FINAL\\aes-invsbox-a32-ad5-g111-gd17-xx79-35.slp -> A=32 AD=5 G=111 GD=17 (reparented: A=32 AD=5 G=111 GD=17)",
+  "gate2_python": {
+    "model": "sbox",
+    "bit_order": "msb0",
+    "counts": {
+      "AND": 32,
+      "XOR": 44,
+      "XNOR": 35,
+      "OR": 0,
+      "NAND": 0,
+      "NOR": 0,
+      "NOT": 0
+    },
+    "nonlinear_gates": 32,
+    "total_gates": 111,
+    "mult_depth": 5,
+    "output_depth": 17,
+    "status": "PASS",
+    "circuit_sha256": "0899e10f4e240db3afb70bc1c545ebad50296357c7b25e5b91d37c71b873247f",
+    "spec_sha256": "5f719b5880222e571712f72cd89104209f725c9733807389a8e4c21c7800e8f0",
+    "tamper_tests": {
+      "tamper_gate_op": {
+        "rejected": true,
+        "error": "S-box mismatch on 188/256 inputs (bit_order=msb0)"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire in 't_cyc = t_fwd XOR x0'"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Total gate count 111 exceeds claimed 110"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Depth 17 exceeds claimed 16"
+      },
+      "tamper_claimed_and_minus_1": {
+        "rejected": true,
+        "error": "Nonlinear gate count 32 exceeds claimed 31"
+      }
+    }
+  },
+  "metrics": {
+    "AND": 32,
+    "AND_depth": 5,
+    "gates": 111,
+    "depth": 17,
+    "XOR": 44,
+    "XNOR": 35,
+    "NOT": 0
+  },
+  "gate3_c99": "C99_SBOX_PASS aes-invsbox-a32-ad5-g111-gd17-xx79-35 exhaustive=256/256 random=102400 gates=111",
+  "files": {
+    "slp": {
+      "name": "aes-invsbox-a32-ad5-g111-gd17-xx79-35.slp",
+      "sha256": "0899e10f4e240db3afb70bc1c545ebad50296357c7b25e5b91d37c71b873247f"
+    },
+    "ncff": {
+      "name": "aes-invsbox-a32-ad5-g111-gd17-xx79-35.circ.txt",
+      "sha256": "193a3b088d67c9dd26ab5e8459013c7d942597bf1ad146b7f71858134ef6437c"
+    },
+    "c99": {
+      "name": "aes-invsbox-a32-ad5-g111-gd17-xx79-35.c",
+      "sha256": "42d543cea333846d1baf35947ddf5c36df2aff261c8bd50fdc25a6ae21908103"
+    },
+    "verilog": {
+      "name": "aes-invsbox-a32-ad5-g111-gd17-xx79-35.v",
+      "sha256": "1d12b4d84955a2404fc0e0255d20c8605d6db7e988e0d53f01aa565973293899"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "grostl-xor354-d12",
+  "group": "R1_dXOR_Pareto",
+  "cipher": "Grostl (SHA-3 Finalist, 64x64)",
+  "tier": 2,
+  "kind": "linear",
+  "model": "d-XOR(12)",
+  "sota_prev": "364@11 (d<=12) / 362@13 (Joe-b-20 Nov 2026) / 410@12 (NIST)",
+  "delta": "-10 XOR gates at d<=12 (-56g vs NIST 410@12); dominates 362@13",
+  "gate1_rust": "PASS gates=354 depth=12",
+  "gate2_python": {
+    "model": "d-XOR",
+    "rows": 64,
+    "cols": 64,
+    "gates": 354,
+    "output_depth": 12,
+    "all_wire_depth": 12,
+    "status": "PASS",
+    "circuit_sha256": "1f7accd1e35702d93a1bc8d5ca19913fd3abb1a273beea6ba5378b0dcc156027",
+    "spec_sha256": "de169af1182b3c0c434b2f2b61edce85afa8ba892eeb9f445589ea7c72a4cd7b",
+    "tamper_tests": {
+      "tamper_flip_wire": {
+        "rejected": true,
+        "error": "Matrix mismatch on 39/64 output rows"
+      },
+      "tamper_swap_outputs": {
+        "rejected": true,
+        "error": "Matrix mismatch on 2/64 output rows"
+      },
+      "tamper_cycle": {
+        "rejected": true,
+        "error": "Line 1: undefined input wire 't_future' (forward ref or cycle)"
+      },
+      "tamper_claimed_gates_minus_1": {
+        "rejected": true,
+        "error": "Gate count 354 exceeds claimed 353"
+      },
+      "tamper_claimed_depth_minus_1": {
+        "rejected": true,
+        "error": "Circuit depth 12 exceeds claimed 11"
+      },
+      "tamper_gx_as_sx": {
+        "rejected": true,
+        "error": "Line 3: invalid s-XOR syntax (strictly 'xI ^= xJ' or 'yI = xJ'): 't0 = x55 ^ x63'"
+      }
+    }
+  },
+  "metrics": {
+    "gates": 354,
+    "depth": 12,
+    "rows": 64,
+    "cols": 64
+  },
+  "gate3_c99": "C99_PASS grostl-xor354-d12 basis=64 random=102400 gates=354 depth=12",
+  "files": {
+    "slp": {
+      "name": "grostl-xor354-d12.slp",
+      "sha256": "1f7accd1e35702d93a1bc8d5ca19913fd3abb1a273beea6ba5378b0dcc156027"
+    },
+    "ncff": {
+      "name": "grostl-xor354-d12.circ.txt",
+      "sha256": "a1f8885e4dd4e098970bb035ba9be410c799bf26d0df0977c200241843881772"
+    },
+    "c99": {
+      "name": "grostl-xor354-d12.c",
+      "sha256": "e39c0dc16d05deb24ef3aa87504cbd93ca7f77f1ba9d84d326f3027d3e349ae7"
+    },
+    "verilog": {
+      "name": "grostl-xor354-d12.v",
+      "sha256": "83ea55512758bd78109a0dbc36a68eb4eb97054e6fc2ffd36ffb66dc525bfac5"
+    }
+  }
+}

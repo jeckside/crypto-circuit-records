@@ -1,0 +1,27 @@
+{
+  "audit_timestamp_utc": "2026-12-11T16:00:00Z",
+  "auditor": "Zero-Trust Post-Discovery Live Re-Audit (Round 1 + Round 2)",
+  "author": "Eugene Volokitin (volokitineugene@gmail.com), SUAI",
+  "primary_sources_checked": [
+    "https://github.com/usnistgov/Circuits (commit 3d807741 / Dec 2026 live tree + open PR #2 mizopl/we-star)",
+    "https://github.com/Joe-b-20/xor-circuit-research (live Dec 11, 2026 circuits/README.md + 7,048 paths across 59 linear maps + 77 AES S-Box + 48 AES InvS-Box)",
+    "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+    "https://eprint.iacr.org (ePrint 2019/738 Wei-Sun-Hu-Wei-Boyar-Peralta, 2024/1785, 2026/1481 Jean, TCHES 2019 Maximov-Ekdahl, TCHES 2025 Jeon-Baek-Kim-Kim)",
+    "https://proofminer.org & https://hypersolve.fun",
+    "IETF RFC 3713 (Camellia), RFC 5794 (ARIA), RFC 6114 (CLEFIA), RFC 8998 (SM4), FIPS-197 (AES), GOST R 34.12-2015 (Kuznyechik)"
+  ],
+  "novelty_verdicts": {
+    "part1_head_to_head_64x64_32x32_low_depth": {
+      "status": "100% CONFIRMED NOVEL WORLD RECORDS (14 direct gate-count records saving -3,328 XOR gates + 8 new D_min depth records)",
+      "notes": "Verified directly against Joe-b-20/xor-circuit-research circuits/README.md (Dec 11, 2026) and usnistgov/Circuits. No published circuit in either repository or IACR ePrint/ToSC/TCHES matches or beats any of the 22 circuits. Specifically, klsw17-m-8x8-gf256-inv (441@5), jpst17-8x8-gf256-inv (605@5), and skop15-8x8-gf256-inv (405@5) strictly dominate Joe-b-20's depth-6 circuits (490@6, 641@6, 408@6) at strictly smaller depth 5 < 6. Eight additional official NIST benchmarks achieve brand-new minimum circuit depths D_min matching exact theoretical lower bounds ceil(log2(max row weight))."
+    },
+    "part2_iso_iec_sboxes": {
+      "status": "100% CONFIRMED NOVEL WORLD RECORDS (163 strictly non-dominated #NOT=0 circuits across SM4, Camellia S1-S4, ARIA S2, ARIA S2^-1, CLEFIA S1)",
+      "notes": "Live web/ePrint/TCHES/GitHub audit confirmed: (1) usnistgov/Circuits and Joe-b-20 contain ZERO circuits for SM4, Camellia, ARIA, or CLEFIA S-boxes; (2) Jeon et al. (TCHES 2025) evaluated only AES, SNOW3G, and Saturnin; (3) Wei et al. (ePrint 2019/738) reported standard-cell GE / >=34-AND 108-gate SM4 and ~113-115-gate Camellia S1, with ZERO published 28-AND and ZERO published AD=3 realizations for any of these 5 ISO/IEC standards; (4) our circuits achieve 32-AND #NOT=0 totals of 105@24 (CLEFIA S1), 107@25 (ARIA S2^-1), 108@24 (ARIA S2), 108@27 (SM4), and 110@23 (Camellia S1-S4 with 0-gate wire rotations), plus FIRST-EVER 28-AND (128-134 gates) and FIRST-EVER AD=3 (140-143 gates) realizations for all five standards."
+    },
+    "part3_round1_aes_and_dxor_pareto": {
+      "status": "100% CONFIRMED NOVEL (strict model disambiguation enforced)",
+      "notes": "AES InvS-Box 110@19, 111@17, 112@16 (#NOT=0, A=32, AD=5) strictly beat zero-NOT SOTA (mizopl/we-star PR usnistgov/Circuits#2: 114@19, 116@16) by -4 gates and eliminate the 1 NOT gate of Joe-b-20's 112@16 (explicitly disambiguated against Joe-b-20's 1-NOT 108@19 / 110@17). Unified AES [MC; InvMC] (64x32) saves -41 to -46 XOR gates (-25%) across depths 6..14. All 24 Round-1 d-XOR Pareto records across Whirlpool, Grostl, Khazad, FOX MU8, Twofish, CLEFIA M1, Whirlwind M0, Whirlwind M1 remain strictly non-dominated over live Dec-11-2026 usnistgov/Circuits and Joe-b-20."
+    }
+  }
+}
