@@ -10,6 +10,7 @@ This repository packages **91 independently triple-verified headline circuits** 
 
 ## Manuscript & Full Audit
 
+- **Preprint (Compiled PDF):** [`paper/main.pdf`](paper/main.pdf)
 - **Preprint (LaTeX source):** [`paper/main.tex`](paper/main.tex) + [`paper/references.bib`](paper/references.bib)
 - **Full Technical Report:** [`REPORT.md`](REPORT.md)
 - **Live Dec-11-2026 Novelty Audit:** [`post_discovery_audit.json`](post_discovery_audit.json)

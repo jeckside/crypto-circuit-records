@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
@@ -66,7 +67,7 @@ Every 8-bit S-box of the form $S(x) = Q(I(P(x \oplus c_{\mathrm{in}}))) \oplus c
 \caption{Part I-A: 14 head-to-head world records on official \texttt{usnistgov/Circuits} and \texttt{Joe-b-20/xor-circuit-research} low-depth $64\times 64$ and $32\times 32$ linear benchmarks (audited Dec.~11, 2026). Total savings across these 14 benchmarks: \textbf{$-3{,}328$ XOR gates}. Three depth-5 circuits strictly dominate published depth-6 circuits at $5 < 6$.}
 \label{tab:h2h}
 \scriptsize
-\begin{tabular}{lcclll}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
 \toprule
 Official NIST Matrix & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
 \midrule
@@ -85,7 +86,7 @@ JPST17 8x8 GF(256) Inv (64x64) & 593 & 6 & 641@6 & -48 XOR gates (-7.5\%) at dep
 Khazad (NESSIE, 64x64) & 463 & 6 & 478@6 & -15 XOR gates (-3.1\%) at depth 6 & \texttt{2a028228c5} \\
 Gr\o{}stl (SHA-3 Finalist, 64x64) & 493 & 5 & 502@5 & -9 XOR gates at depth 5 & \texttt{2f097e2ffa} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
@@ -93,7 +94,7 @@ Gr\o{}stl (SHA-3 Finalist, 64x64) & 493 & 5 & 502@5 & -9 XOR gates at depth 5 & 
 \caption{Part I-B: 8 brand-new minimum-achievable-depth ($D_{\min}$) realizations matching $\lceil\log_2(\max_i\mathrm{wt}(M_i))\rceil$ across official NIST benchmarks, plus GOST R 34.12-2015 Kuznyechik $\ell$-step ($8\times 128$).}
 \label{tab:dmin}
 \scriptsize
-\begin{tabular}{lcclll}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
 \toprule
 Standardized Linear Layer & XOR & $D_{\min}$ & Previous Published $D_{\min}$ & Exact Improvement & SHA-256 \\
 \midrule
@@ -107,7 +108,7 @@ Whirlwind M0 (32x32) & 206 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical mini
 Whirlwind M1 (32x32) & 232 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 232 XOR & \texttt{dd502fd30a} \\
 Kuznyechik l-step (GOST R 34.12-2015, 8x128) & 196 & 7 & 415 direct XORs & -219 XOR gates (-52.8\%) at exact theoretical minimum depth D\_min=7 & \texttt{9d09c68179} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
@@ -115,7 +116,7 @@ Kuznyechik l-step (GOST R 34.12-2015, 8x128) & 196 & 7 & 415 direct XORs & -219 
 \caption{Part II: Crown-jewel zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ world-record circuits across five internationally standardized ISO/IEC 18033-3 and ISO/IEC 29192-2 S-boxes (selected from 163 strictly non-dominated Pareto circuits; all 256/256 verified, $\#\mathrm{NOT}=0$). Camellia $S_2,S_3,S_4$ derive from $S_1$ at exactly 0 extra gates via RFC~3713 1-bit wire rotations.}
 \label{tab:iso_sboxes}
 \scriptsize
-\begin{tabular}{lcccccll}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccll}
 \toprule
 ISO/IEC S-Box & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Milestone / Delta & SHA-256 \\
 \midrule
@@ -154,7 +155,7 @@ Camellia S2 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#
 Camellia S3 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{01430b81a6} \\
 Camellia S4 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{d301ff4f91} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
@@ -162,7 +163,7 @@ Camellia S4 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#
 \caption{Part III-A: Retained Round-1 Tier-1 AES Inverse S-Box records (strict zero-\texttt{NOT} basis, $A=32,\mathrm{AD}=5$) and unified simultaneous AES $[\mathrm{MixColumns};\mathrm{InvMixColumns}]$ ($64\times 32$) shared-DAG frontier.}
 \label{tab:aes_r1}
 \scriptsize
-\begin{tabular}{lcccccll}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccll}
 \toprule
 AES Primitive & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Exact Delta vs.\ Live SOTA & SHA-256 \\
 \midrule
@@ -178,7 +179,7 @@ AES [MC; InvMC] & 0 & 0 & 139 & 9 & 139/0/0 & -43 XOR gates (-23.6\%) at depth 9
 AES [MC; InvMC] & 0 & 0 & 143 & 8 & 143/0/0 & -41 XOR gates (-22.3\%) at depth 8 & \texttt{d3cde7bce6} \\
 AES [MC; InvMC] & 0 & 0 & 149 & 6 & 149/0/0 & -42 XOR gates (-22.0\%) at depth 6 & \texttt{ceae4f32ff} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[htbp]
@@ -186,7 +187,7 @@ AES [MC; InvMC] & 0 & 0 & 149 & 6 & 149/0/0 & -42 XOR gates (-22.0\%) at depth 6
 \caption{Part III-B: 24 retained Round-1 strictly non-dominated \texttt{d-XOR}/\texttt{g-XOR} Pareto records across 8 standardized ciphers~\cite{nistcircuits,joeb2026}.}
 \label{tab:dxor_r1}
 \scriptsize
-\begin{tabular}{lcclll}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
 \toprule
 Standardized Cipher & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
 \midrule
@@ -216,7 +217,7 @@ Whirlwind M1 (32x32) & 173 & 14 & 175@14 & -2 XOR gates at depth 14 & \texttt{21
 Whirlwind M1 (32x32) & 171 & 16 & 172@15 & -16 XOR gates vs NIST 187@16 & \texttt{d353bf4949} \\
 Whirlwind M1 (32x32) & 170 & 18 & 170@19 & -1 depth at global min 170 XOR & \texttt{1c248e7352} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Zero-Trust Triple Verification and Reproducibility}
