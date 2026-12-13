@@ -1,0 +1,50 @@
+# Mid-depth XORFlux strict polish Batch 2 (5m, 20 strict workers = 5 per target/cap)
+[campaign]
+name = "middepth-polish-batch2-5m"
+seed = 202612132
+duration = "5m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "foxmu8-d7"
+target = "fox-mu8"
+count = 5
+objective = "gates"
+depth_cap = 7
+seeds = ["middepth_seeds/fox-mu8-529-d7.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "grostl-d8"
+target = "grostl"
+count = 5
+objective = "gates"
+depth_cap = 8
+seeds = ["middepth_seeds/grostl-407-d8.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "grostl-d10"
+target = "grostl"
+count = 5
+objective = "gates"
+depth_cap = 10
+seeds = ["middepth_seeds/grostl-364-d10.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "whirlpool-d6"
+target = "whirlpool-maelstrom"
+count = 5
+objective = "gates"
+depth_cap = 6
+seeds = ["middepth_seeds/whirlpool-maelstrom-408-d6.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0

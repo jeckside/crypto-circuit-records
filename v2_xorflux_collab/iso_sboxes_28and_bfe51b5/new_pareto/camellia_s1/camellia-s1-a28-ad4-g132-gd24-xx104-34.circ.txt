@@ -1,0 +1,186 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Timestamp (UTC): 2026-12-12T13:59:37Z
+  % Not a NIST-issued circuit
+  % Tower-field 2,040-automorphism transfer + zero-NOT optimization
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % camellia-s1-a28-ad4-g132-gd24-xx104-34 8 8
+
+## Circuit
+begin circuit camellia-s1-a28-ad4-g132-gd24-xx104-34
+
+  % Description: Camellia S1 S-Box (ISO/IEC 18033-3, RFC 3713)
+  % Bit order: msb/msb (x0 is MSB of input byte, y0 is MSB of output byte)
+  % Circuit-name syntax: <basename>-aA-adAD-gG-gdGD-xxX-Y
+  % Tally of variables (140): 8 inputs; 8 outputs; 124 intermediates
+  % Tally of gates (132): 28 AND; 70 XOR; 34 XNOR
+  % Gate depth 24; AND depth 4
+  % Gates per gate level: 4 5 5 5 5 5 3 4 4 4 2 2 4 4 9 13 9 9 7 6 7 8 5 3
+  % AND gates per AND level: 9 2 4 13
+
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a28 t1:t96
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x1 x5
+XOR t2 x1 x2
+XOR t3 x4 x5
+XOR t4 x2 x7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XNOR t5 x0 t1
+XNOR t6 x3 t3
+XOR t7 x2 t3
+XNOR t8 x6 t4
+XOR t9 x4 t4
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t10 t6 t8
+XNOR t11 t4 t6
+XNOR t12 x3 t9
+XOR t13 x0 t9
+AND a1 t2 t7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t14 t5 t11
+XNOR t15 t8 t13
+XNOR t16 x2 t13
+AND a2 t5 t10
+AND a3 t8 t11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XNOR t17 x5 t15
+XNOR t18 x3 t15
+XOR t19 t12 t16
+AND a4 t6 t14
+AND a5 t9 t16
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t20 t2 t17
+AND a6 t3 t17
+AND a7 t12 t18
+XOR t21 a2 a5
+AND a8 t15 t19
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+AND a9 x2 t20
+XNOR t22 a6 a7
+XNOR t23 t9 a8
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t24 a1 t22
+XOR t25 a5 t22
+XOR t26 a4 t23
+XOR t27 t1 a9
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XNOR t28 a8 t24
+XOR t29 a3 t26
+XOR t30 t21 t26
+XNOR t31 t25 t27
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XNOR t32 a7 t29
+XOR t33 a2 t29
+XNOR t34 t28 t31
+XOR t35 a1 t31
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+AND a10 t31 t32
+AND a11 t30 t34
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XNOR t36 t32 a11
+XOR t37 a10 a11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t38 t12 t36
+XOR t39 t30 t37
+AND a12 t28 t36
+AND a13 t32 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XOR t40 t37 a12
+XOR t41 t16 a13
+AND a14 t28 t39
+AND a15 t30 t39
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XOR t42 t19 t40
+XNOR t43 t15 t40
+XOR t44 t2 t40
+XNOR t45 x3 a15
+XOR t46 t18 t41
+XOR t47 t19 a15
+XNOR t48 t38 a14
+XOR t49 t7 a15
+XOR t50 t23 a15
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XNOR t51 t20 t42
+XNOR t52 x6 t44
+XOR t53 t41 t44
+XOR t54 t2 t48
+XNOR t55 t18 t48
+XOR t56 t42 t46
+XOR t57 t33 t50
+XOR t58 t35 t50
+XOR t59 t45 t48
+XOR t60 t48 t49
+XNOR t61 t13 t44
+AND a16 t45 t46
+AND a17 t41 t47
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XNOR t62 t49 t56
+XOR t63 t8 t60
+XNOR t64 x5 t60
+XOR t65 t53 t59
+AND a18 t43 t55
+AND a19 t51 t54
+XOR t66 a13 a17
+AND a20 t56 t59
+XOR t67 a16 a17
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XNOR t68 t3 t62
+XNOR t69 t2 t62
+XOR t70 t42 t63
+XOR t71 x4 t63
+XNOR t72 x4 t65
+XOR t73 a12 a18
+XOR t74 t57 t66
+XOR t75 a15 a19
+XOR t76 t58 t67
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR t77 t48 t68
+XNOR t78 t7 t70
+XNOR t79 t49 t71
+XOR t80 t66 t75
+AND a21 t68 t70
+AND a22 t53 t71
+AND a23 t64 t72
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XOR t81 t20 t78
+XOR t82 t1 t79
+AND a24 t62 t78
+AND a25 t63 t77
+XOR t83 t73 a23
+AND a26 t61 t79
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+AND a27 t52 t82
+AND a28 t69 t81
+XOR t84 t74 a25
+XOR t85 a19 a24
+XOR t86 a21 t83
+XNOR y0 t80 a26
+XOR t87 a22 a26
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+XOR t88 t67 t85
+XOR t89 a20 t85
+XOR t90 a27 a28
+XOR t91 t76 a27
+XOR y2 a23 t84
+XOR t92 t84 t86
+XOR t93 a25 t87
+XOR t94 a21 t87
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 23
+XNOR y1 t88 t90
+XOR y5 t89 t92
+XOR t95 y0 t89
+XOR t96 a28 t93
+XOR y3 t91 t94
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 24
+XNOR y6 t91 t95
+XOR y7 t88 t96
+XNOR y4 t86 t96
+end SLP
+end circuit

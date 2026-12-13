@@ -1,0 +1,339 @@
+=== Joe circuits/check.py (khazad 376@9) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\khazad\khazad-xor376-depth9.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (khazad 376@9) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 376,
+  "output_depth": 9,
+  "all_wire_depth": 9,
+  "status": "PASS",
+  "circuit_sha256": "a996c794c9ea7177bb9ec0ef9721aba5a512471dcd6ddf52f00ce86b10970bf1",
+  "spec_sha256": "2be816ec14a1385d3c3e2b6b2ce82de4711aa8cfb39f4ca872f0c37e09ebc0fa"
+}
+
+=== Joe circuits/check.py (khazad 353@10) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\khazad\khazad-xor353-depth10.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (khazad 353@10) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 353,
+  "output_depth": 10,
+  "all_wire_depth": 10,
+  "status": "PASS",
+  "circuit_sha256": "a854b31f8d4a2dc51c0f6c7346444f254fe411b2a1aa2c2b3068e13fd5e9d97b",
+  "spec_sha256": "2be816ec14a1385d3c3e2b6b2ce82de4711aa8cfb39f4ca872f0c37e09ebc0fa"
+}
+
+=== Joe circuits/check.py (khazad 345@11) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\khazad\khazad-xor345-depth11.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (khazad 345@11) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 345,
+  "output_depth": 11,
+  "all_wire_depth": 11,
+  "status": "PASS",
+  "circuit_sha256": "da664142caa247c532703390eaf6b0e872c25187a8ac6c866bc9b9df4152e6c4",
+  "spec_sha256": "2be816ec14a1385d3c3e2b6b2ce82de4711aa8cfb39f4ca872f0c37e09ebc0fa"
+}
+
+=== Joe circuits/check.py (khazad 340@14) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\khazad\khazad-xor340-depth14.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (khazad 340@14) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 340,
+  "output_depth": 14,
+  "all_wire_depth": 14,
+  "status": "PASS",
+  "circuit_sha256": "73c0ecf819bc0f08cbaa91ae6b677a50f96ad5b03adb97af58bddf778ec55df4",
+  "spec_sha256": "2be816ec14a1385d3c3e2b6b2ce82de4711aa8cfb39f4ca872f0c37e09ebc0fa"
+}
+
+=== Joe circuits/check.py (fox-mu8 558@6) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu8\fox-mu8-xor558-depth6.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu8 558@6) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 558,
+  "output_depth": 6,
+  "all_wire_depth": 6,
+  "status": "PASS",
+  "circuit_sha256": "4d1ea9048d58e8e810252694e64a9cc79ec33e64024bbb8fa10c272d72461ec3",
+  "spec_sha256": "3ff47edd98b1a757337d66804afdb4197e949e4f76efb6b2109e7ad060bee6f4"
+}
+
+=== Joe circuits/check.py (fox-mu8 518@7) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu8\fox-mu8-xor518-depth7.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu8 518@7) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 518,
+  "output_depth": 7,
+  "all_wire_depth": 7,
+  "status": "PASS",
+  "circuit_sha256": "174b33648f0feaa90dea9f5e1e428b339a1aa1c627f6d04e4ee3f13138b80f9e",
+  "spec_sha256": "3ff47edd98b1a757337d66804afdb4197e949e4f76efb6b2109e7ad060bee6f4"
+}
+
+=== Joe circuits/check.py (fox-mu8 506@8) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu8\fox-mu8-xor506-depth8.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu8 506@8) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 506,
+  "output_depth": 8,
+  "all_wire_depth": 8,
+  "status": "PASS",
+  "circuit_sha256": "f70ad58c661b350fcf1f0e98d8b0e860eb2abc0d7ba0e6350a0c8268890868d9",
+  "spec_sha256": "3ff47edd98b1a757337d66804afdb4197e949e4f76efb6b2109e7ad060bee6f4"
+}
+
+=== Joe circuits/check.py (fox-mu8 501@9) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu8\fox-mu8-xor501-depth9.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu8 501@9) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 501,
+  "output_depth": 9,
+  "all_wire_depth": 9,
+  "status": "PASS",
+  "circuit_sha256": "cd0966c472999e57e10f6de67fbe88f443fa55477e90119ab394f450119654e2",
+  "spec_sha256": "3ff47edd98b1a757337d66804afdb4197e949e4f76efb6b2109e7ad060bee6f4"
+}
+
+=== Joe circuits/check.py (fox-mu8 500@10) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu8\fox-mu8-xor500-depth10.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu8 500@10) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 500,
+  "output_depth": 10,
+  "all_wire_depth": 10,
+  "status": "PASS",
+  "circuit_sha256": "86e6907424f014d217ceb5e9399fd3afe7d36cb16d1118453874666d4f7e42e2",
+  "spec_sha256": "3ff47edd98b1a757337d66804afdb4197e949e4f76efb6b2109e7ad060bee6f4"
+}
+
+=== Joe circuits/check.py (grostl 377@8) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\grostl\grostl-xor377-depth8.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (grostl 377@8) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 377,
+  "output_depth": 8,
+  "all_wire_depth": 8,
+  "status": "PASS",
+  "circuit_sha256": "b752c97dbf00e1f16f89a59f60e2c81433bae9e2a833fa687e38cfbc96d025ff",
+  "spec_sha256": "348684ccf1027847146451651eeb747b40f136148543b84c3ccf562ed19d2854"
+}
+
+=== Joe circuits/check.py (grostl 355@10) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\grostl\grostl-xor355-depth10.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (grostl 355@10) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 355,
+  "output_depth": 10,
+  "all_wire_depth": 10,
+  "status": "PASS",
+  "circuit_sha256": "9a356ce2008ec74eb9d59b92cee8f938e2fe1379fee3bc946a77c498b3eeb1bd",
+  "spec_sha256": "348684ccf1027847146451651eeb747b40f136148543b84c3ccf562ed19d2854"
+}
+
+=== Joe circuits/check.py (grostl 349@14) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\grostl\grostl-xor349-depth14.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (grostl 349@14) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 349,
+  "output_depth": 14,
+  "all_wire_depth": 14,
+  "status": "PASS",
+  "circuit_sha256": "e4468edfb9c856436e9fc0f9e383679aa21543aaa83e4ae5a31c1036b2407239",
+  "spec_sha256": "348684ccf1027847146451651eeb747b40f136148543b84c3ccf562ed19d2854"
+}
+
+=== Joe circuits/check.py (whirlpool-maelstrom 401@6) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\whirlpool-maelstrom\whirlpool-maelstrom-xor401-depth6.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (whirlpool-maelstrom 401@6) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 401,
+  "output_depth": 6,
+  "all_wire_depth": 6,
+  "status": "PASS",
+  "circuit_sha256": "009e5ff069ec49a1540235c2493040dfad1169eaca4422f92d32fe43d44b8f26",
+  "spec_sha256": "0872ac9014d6acefea67745ffac478fc280c129c35b866cffd216005fb9ed1e9"
+}
+
+=== Joe circuits/check.py (whirlpool-maelstrom 391@8) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\whirlpool-maelstrom\whirlpool-maelstrom-xor391-depth8.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (whirlpool-maelstrom 391@8) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 391,
+  "output_depth": 8,
+  "all_wire_depth": 8,
+  "status": "PASS",
+  "circuit_sha256": "ce52f87a5532de727a93f662acf69a0884438087a2f4f28af4fe344cd150e695",
+  "spec_sha256": "0872ac9014d6acefea67745ffac478fc280c129c35b866cffd216005fb9ed1e9"
+}
+
+=== Joe circuits/check.py (whirlpool-maelstrom 390@9) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\whirlpool-maelstrom\whirlpool-maelstrom-xor390-depth9.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (whirlpool-maelstrom 390@9) ===
+{
+  "model": "d-XOR",
+  "rows": 64,
+  "cols": 64,
+  "gates": 390,
+  "output_depth": 9,
+  "all_wire_depth": 9,
+  "status": "PASS",
+  "circuit_sha256": "df66ae0adc11eeb6670db4d5fd31f7707a7687f5e5545e732d924bd855bb4a76",
+  "spec_sha256": "0872ac9014d6acefea67745ffac478fc280c129c35b866cffd216005fb9ed1e9"
+}
+
+=== Joe circuits/check.py (fox-mu4 134@4) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\fox-mu4\fox-mu4-xor134-depth4.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (fox-mu4 134@4) ===
+{
+  "model": "d-XOR",
+  "rows": 32,
+  "cols": 32,
+  "gates": 134,
+  "output_depth": 4,
+  "all_wire_depth": 4,
+  "status": "PASS",
+  "circuit_sha256": "601ce99a6ff40465a02301a4100bb9d30e2506b05d751f785118294b109e9a40",
+  "spec_sha256": "f1e8e6b1a58bb760e5896a97b92e7e8c1945be077f5976267f9582c8331c635f"
+}
+
+=== Joe circuits/check.py (whirlwind-m1 170@18) ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\pareto_middepth_d4_d18\verified\whirlwind-m1\whirlwind-m1-xor170-depth18.circ.txt
+1/1 circuits ok (linear 1/1, Boolean 0/0)
+
+=== verify_circuit_independent.py (whirlwind-m1 170@18) ===
+{
+  "model": "d-XOR",
+  "rows": 32,
+  "cols": 32,
+  "gates": 170,
+  "output_depth": 18,
+  "all_wire_depth": 18,
+  "status": "PASS",
+  "circuit_sha256": "bce2f30912e196c293876d0f1bc7a2183c1336da593f6c9fc7cc20767141b10f",
+  "spec_sha256": "96c576d75e71608edbbec94383eaf26b2cc3b6bc16366aa0a51a16700c000e87"
+}
+
+=== xorflux verify (khazad 376@9, cap=9) ===
+{"ok": true, "equivalent": true, "gate_count": 376, "depth": 9, "dead_gates": 0, "circuit_sha256": "00bff2ddd2a9dc75af26d94fdee0a59f0686befa88fc6b1c0f0a1009f5ba4a9a", "dag_sha256": "74859abe356f878f1f6e0af10d7d56afff111e23b743a529a571e0b1b349aad7"}
+
+=== xorflux verify (khazad 353@10, cap=10) ===
+{"ok": true, "equivalent": true, "gate_count": 353, "depth": 10, "dead_gates": 0, "circuit_sha256": "294631828c8e6d35d6a4883ed7923ac20dbd3b05259ebe799f33d8bcd804cfd5", "dag_sha256": "7e033f264c929d6fba5f5f912c50e8b950d518ab885612adbbf87a7a80c7cb80"}
+
+=== xorflux verify (khazad 345@11, cap=11) ===
+{"ok": true, "equivalent": true, "gate_count": 345, "depth": 11, "dead_gates": 0, "circuit_sha256": "3403008dd9f9a1011e43f2beb71f2a917cfd02e58e365b4fac9412ce25666457", "dag_sha256": "4365eb71294c60c5bf6d982ec7491b6087aad62ab849ddb071fd832b4b5125f4"}
+
+=== xorflux verify (khazad 340@14, cap=14) ===
+{"ok": true, "equivalent": true, "gate_count": 340, "depth": 14, "dead_gates": 0, "circuit_sha256": "eff1a7eb13846deb7c272600be05a131905b134891a67549b2f95e4c9cae5935", "dag_sha256": "90b296712b006558ebeabbbbe93636ee09ed41235b7307725f65123039602e07"}
+
+=== xorflux verify (fox-mu8 558@6, cap=6) ===
+{"ok": true, "equivalent": true, "gate_count": 558, "depth": 6, "dead_gates": 0, "circuit_sha256": "43cc376062b8bf7b0c63e9b96f6dc9cac41a84be674e0a0968282077984b4189", "dag_sha256": "9aa276b622aff2f88b05240ce99cc797cfac3534c947648dd291f41217e703f2"}
+
+=== xorflux verify (fox-mu8 518@7, cap=7) ===
+{"ok": true, "equivalent": true, "gate_count": 518, "depth": 7, "dead_gates": 0, "circuit_sha256": "3943644fc3bdabf664c5b28a42c844ef4c94d0ee8c3a06f56489bc983240373b", "dag_sha256": "3686ad5bdce1e244e49fd67af5f93f34aa5f20b3ebf04477d315bf2b75b9f5d2"}
+
+=== xorflux verify (fox-mu8 506@8, cap=8) ===
+{"ok": true, "equivalent": true, "gate_count": 506, "depth": 8, "dead_gates": 0, "circuit_sha256": "5ba0551a4824099a1cb78aa7150f78a26e4c1647a50059254c6c04e648d88e7d", "dag_sha256": "9f3da63dad7bbf1142b66f7fd30e4fabf9ed61ff96e62ab958658b4b7662161c"}
+
+=== xorflux verify (fox-mu8 501@9, cap=9) ===
+{"ok": true, "equivalent": true, "gate_count": 501, "depth": 9, "dead_gates": 0, "circuit_sha256": "843fa2b9e31327adacb1798543b16ecec1d311dca1b8efcb5089f2f6d773225f", "dag_sha256": "f4478ef3c32be9ec101cc5f0e7b603fba51bcb84ac9d657e560f34b7b84b300d"}
+
+=== xorflux verify (fox-mu8 500@10, cap=10) ===
+{"ok": true, "equivalent": true, "gate_count": 500, "depth": 10, "dead_gates": 0, "circuit_sha256": "12e94df316d94a1bf6a7fe8aa6cc10a6df8a00c99858574b5dc703a84662553e", "dag_sha256": "713ed86a45e1e47e2c6816a9cbe58c7f522ef139ea71f25886937b3e31a75f1e"}
+
+=== xorflux verify (grostl 377@8, cap=8) ===
+{"ok": true, "equivalent": true, "gate_count": 377, "depth": 8, "dead_gates": 0, "circuit_sha256": "164c5d09fb85392c840e882a7e842285cdd5f145ec39b18f4d84f8f4979469d3", "dag_sha256": "354010c820b588bbc8703051b81235f743f719bbdf595de69bf429ca02d6f90c"}
+
+=== xorflux verify (grostl 355@10, cap=10) ===
+{"ok": true, "equivalent": true, "gate_count": 355, "depth": 10, "dead_gates": 0, "circuit_sha256": "6153af0a249a51e82951824ac7ec8185e5a663d1cad66c742fcb48fea05211f0", "dag_sha256": "f2a6400f1b22b328e55c5d12cf16b8ab2ed350cb474d530265dd54da0dbd9bf1"}
+
+=== xorflux verify (grostl 349@14, cap=14) ===
+{"ok": true, "equivalent": true, "gate_count": 349, "depth": 14, "dead_gates": 0, "circuit_sha256": "3893ecdb21b4bc14cff4b38abe3ee704e6bf566edeed645ead87c0fe19bedc06", "dag_sha256": "796355681e6526439fa5f47162877fc617ae2b8e3fdd9e30439d908f390ff515"}
+
+=== xorflux verify (whirlpool-maelstrom 401@6, cap=6) ===
+{"ok": true, "equivalent": true, "gate_count": 401, "depth": 6, "dead_gates": 0, "circuit_sha256": "2fee4eba2cfa559bc43f17d9213011070a0ea500b6e8723c05f10ced443cdf36", "dag_sha256": "c7aea71378676165baf5fa52df48faca5e7fcc3a11a684306f17026ae80b1790"}
+
+=== xorflux verify (whirlpool-maelstrom 391@8, cap=8) ===
+{"ok": true, "equivalent": true, "gate_count": 391, "depth": 8, "dead_gates": 0, "circuit_sha256": "4afb28ebf2f6546507c0348f9c0b59bbc74b2f9713c0972a6c6551510ab035be", "dag_sha256": "c5d6945ca475267061570df341c9cde746022de6e924bcb548ba3d5df31d8aa6"}
+
+=== xorflux verify (whirlpool-maelstrom 390@9, cap=9) ===
+{"ok": true, "equivalent": true, "gate_count": 390, "depth": 9, "dead_gates": 0, "circuit_sha256": "1ad0dd82f4f2288012603fde95288087e320c2b837751bb6c693b122b9026c86", "dag_sha256": "b078011192143b06eab77d9c4ed2ab49f0104b16a83d96019c11476c6c6db13c"}
+
+=== xorflux verify (fox-mu4 134@4, cap=4) ===
+{"ok": true, "equivalent": true, "gate_count": 134, "depth": 4, "dead_gates": 0, "circuit_sha256": "02520cdd77fac8e2090614771e56826eafbbe48542a57c59ef22dcde86a03971", "dag_sha256": "5903d74ab0e86541e0c64cb8f570adaf331cd8f0175eab4a3278b370941aca14"}
+
+=== xorflux verify (whirlwind-m1 170@18, cap=18) ===
+{"ok": true, "equivalent": true, "gate_count": 170, "depth": 18, "dead_gates": 0, "circuit_sha256": "077122b2b9ab300136648cec91b34fb1efae9b53872c46c8efb461ac6e44fc47", "dag_sha256": "7ecc89c041eabd809521f26d914da611a2123254c9527c651ff745277b9556ca"}

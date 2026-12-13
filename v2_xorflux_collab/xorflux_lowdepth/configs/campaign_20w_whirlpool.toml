@@ -1,0 +1,30 @@
+# Campaign B2: 20 workers on Whirlpool depth-5 (80% strict, 20% repair), restart timers untouched.
+[campaign]
+name = "d5-whirlpool-20w"
+seed = 20261214
+duration = "25m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "whirlpool-strict"
+target = "whirlpool-maelstrom"
+count = 16
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/whirlpool-450.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "whirlpool-repair"
+target = "whirlpool-maelstrom"
+count = 4
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/whirlpool-450.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1

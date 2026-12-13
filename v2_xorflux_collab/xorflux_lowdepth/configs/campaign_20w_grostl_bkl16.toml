@@ -1,0 +1,50 @@
+# Batch 3A: 20 workers on Grostl (d=5) & BKL16 8x8 GF(256) (d=4), 80% strict / 20% repair, restart timers untouched.
+[campaign]
+name = "phase2-grostl-bkl16-20w"
+seed = 20261215
+duration = "45m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "grostl-strict"
+target = "grostl"
+count = 8
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/grostl-493.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "grostl-repair"
+target = "grostl"
+count = 2
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/grostl-493.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1
+
+[[workers]]
+name = "bkl16-strict"
+target = "bkl16-8x8-gf256"
+count = 8
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/bkl16-518.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "bkl16-repair"
+target = "bkl16-8x8-gf256"
+count = 2
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/bkl16-518.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1

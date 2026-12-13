@@ -1,0 +1,188 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Timestamp (UTC): 2026-12-12T13:45:26Z
+  % Not a NIST-issued circuit
+  % Tower-field 2,040-automorphism transfer + zero-NOT optimization
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % aria-s2-a28-ad4-g136-gd22-xx108-39 8 8
+
+## Circuit
+begin circuit aria-s2-a28-ad4-g136-gd22-xx108-39
+
+  % Description: ARIA S2 / SB2 S-Box (ISO/IEC 18033-3, RFC 5794)
+  % Bit order: msb/msb (x0 is MSB of input byte, y0 is MSB of output byte)
+  % Circuit-name syntax: <basename>-aA-adAD-gG-gdGD-xxX-Y
+  % Tally of variables (144): 8 inputs; 8 outputs; 128 intermediates
+  % Tally of gates (136): 28 AND; 69 XOR; 39 XNOR
+  % Gate depth 22; AND depth 4
+  % Gates per gate level: 7 5 9 8 5 4 5 3 3 4 4 8 8 10 7 6 8 6 6 6 8 6
+  % AND gates per AND level: 9 2 4 13
+
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a28 t1:t100
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x4 x5
+XOR t2 x0 x3
+XNOR t3 x3 x5
+XNOR t4 x2 x7
+XOR t5 x0 x6
+XNOR t6 x0 x5
+XNOR t7 x2 x5
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XNOR t8 x6 t1
+XOR t9 x1 t2
+XOR t10 x4 t4
+XNOR t11 x1 t4
+XOR t12 t2 t7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XNOR t13 x1 t8
+XOR t14 x5 t9
+XNOR t15 x2 t8
+XOR t16 x6 t11
+XOR t17 x0 t11
+XNOR t18 t1 t9
+AND a1 t8 t10
+AND a2 t5 t11
+AND a3 t3 t12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XNOR t19 t14 t15
+XNOR t20 t8 t14
+XOR t21 x7 t13
+AND a4 t2 t13
+AND a5 t15 t17
+XNOR t22 t18 a1
+AND a6 t4 t18
+XNOR t23 a1 a3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+AND a7 t6 t19
+AND a8 x4 t20
+AND a9 t16 t21
+XOR t24 a4 a6
+XOR t25 a5 t22
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XNOR t26 a7 a8
+XOR t27 t9 t24
+XNOR t28 a9 t25
+XOR t29 a2 t25
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XNOR t30 a6 t28
+XNOR t31 t26 t27
+XNOR t32 a8 t29
+XOR t33 t23 t26
+XOR t34 t23 t27
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t35 t24 t33
+AND a10 t31 t32
+AND a11 t30 t34
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t36 t1 t35
+XOR t37 a10 a11
+XNOR t38 t32 a11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR t39 t30 t37
+XOR t40 x4 t38
+AND a12 t33 t38
+AND a13 t32 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t41 t37 a12
+XOR t42 t4 a13
+AND a14 t33 t39
+AND a15 t30 t39
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XNOR t43 t14 a15
+XOR t44 t10 t41
+XOR t45 t20 t42
+XOR t46 t12 a15
+XOR t47 t10 a15
+XNOR t48 t8 t41
+XNOR t49 t40 a14
+XOR t50 t13 a15
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t51 t44 t45
+XNOR t52 t2 t44
+XOR t53 t9 t44
+XOR t54 t43 t49
+XNOR t55 t20 t49
+XOR t56 t3 t49
+AND a16 t43 t45
+AND a17 t42 t47
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XNOR t57 t46 t51
+XNOR t58 t5 t53
+XNOR t59 x2 t53
+XOR t60 x7 t54
+XNOR t61 x3 t54
+XOR t62 t50 t51
+XOR t63 a15 a17
+AND a18 t51 t54
+AND a19 t48 t55
+AND a20 t52 t56
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XNOR t64 t3 t57
+XOR t65 t44 t60
+XNOR t66 t11 t61
+XOR t67 t19 t61
+XOR t68 t49 t62
+XOR t69 a12 a19
+XOR t70 a15 a18
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XNOR t71 t12 t65
+XNOR t72 t46 t66
+XNOR t73 t7 t65
+XOR t74 t1 t68
+AND a21 t62 t65
+AND a22 t60 t68
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XOR t75 t9 t72
+XOR t76 x7 t74
+AND a23 t57 t71
+AND a24 t58 t72
+XOR t77 t22 a21
+AND a25 t64 t73
+XOR t78 t36 a21
+AND a26 t66 t74
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+AND a27 t59 t75
+XOR t79 a17 a23
+XOR t80 t29 t77
+XOR t81 a13 a25
+AND a28 t67 t76
+XOR t82 a24 a26
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR t83 a16 a27
+XOR t84 a27 t79
+XOR t85 a9 t80
+XOR t86 a24 t81
+XOR t87 t70 a28
+XOR t88 t36 a28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XOR t89 t81 t85
+XOR t90 t69 t83
+XOR t91 t84 t86
+XOR t92 a20 t86
+XOR t93 a22 t87
+XOR t94 t82 t83
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+XOR y1 t87 t91
+XOR t95 a25 t92
+XOR t96 t89 t91
+XNOR t97 t78 t90
+XOR t98 t88 t92
+XOR t99 t90 t93
+XNOR y2 t78 t93
+XOR t100 t93 t94
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+XNOR y4 t63 t97
+XNOR y5 a16 t98
+XOR y0 t96 t98
+XNOR y7 t95 t99
+XNOR y3 t89 t100
+XOR y6 t97 t100
+end SLP
+end circuit

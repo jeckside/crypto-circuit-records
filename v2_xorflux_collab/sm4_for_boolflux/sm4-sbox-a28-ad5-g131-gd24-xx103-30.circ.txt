@@ -1,0 +1,185 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Timestamp (UTC): 2026-12-13T05:03:43Z
+  % Not a NIST-issued circuit
+  % Tower-field 2,040-automorphism transfer + zero-NOT optimization
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % sm4-sbox-a28-ad5-g131-gd24-xx103-30 8 8
+
+## Circuit
+begin circuit sm4-sbox-a28-ad5-g131-gd24-xx103-30
+
+  % Description: SM4 S-Box (ISO/IEC 18033-3, GB/T 32907-2016, RFC 8998)
+  % Bit order: msb/msb (x0 is MSB of input byte, y0 is MSB of output byte)
+  % Circuit-name syntax: <basename>-aA-adAD-gG-gdGD-xxX-Y
+  % Tally of variables (139): 8 inputs; 8 outputs; 123 intermediates
+  % Tally of gates (131): 28 AND; 73 XOR; 30 XNOR
+  % Gate depth 24; AND depth 5
+  % Gates per gate level: 7 6 8 8 5 4 4 5 2 2 2 5 5 4 6 8 10 9 8 9 7 4 1 2
+  % AND gates per AND level: 10 1 2 2 13
+
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a28 t1:t95
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x0 x7
+XOR t2 x0 x6
+XOR t3 x0 x1
+XNOR t4 x4 x5
+XNOR t5 x3 x4
+XOR t6 x2 x3
+XOR t7 x2 x7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t8 t1 t4
+XOR t9 t4 t6
+XNOR t10 t3 t6
+XOR t11 t2 t7
+XNOR t12 t5 t7
+XNOR t13 x1 t6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t14 x0 t9
+XNOR t15 x6 t9
+XNOR t16 t3 t12
+XNOR t17 x4 t13
+XNOR t18 t12 t13
+XNOR t19 t8 t11
+AND a1 t4 t10
+AND a2 t3 t11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t20 t10 t15
+XOR t21 x3 t16
+XOR t22 t9 t18
+XOR t23 x7 t19
+XNOR t24 t9 a1
+AND a3 t8 t15
+AND a4 t5 t18
+AND a5 t14 t18
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+AND a6 t5 t21
+AND a7 t1 t20
+AND a8 t14 t21
+AND a9 t16 t22
+AND a10 t12 t23
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t25 t24 a7
+XOR t26 a5 a6
+XOR t27 a4 a8
+XOR t28 a2 a9
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR t29 a8 t26
+XOR t30 a3 t28
+XOR t31 t27 t28
+XOR t32 t25 a10
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t33 t25 t29
+XOR t34 t24 t30
+XOR t35 t16 t31
+XOR t36 a9 t32
+XOR t37 t30 t32
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XNOR t38 t33 t36
+AND a11 t34 t35
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XNOR t39 t35 t38
+XOR t40 t36 a11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t41 t34 t40
+AND a12 t38 t40
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XNOR t42 t35 t41
+XOR t43 t23 a12
+XOR t44 t33 a12
+AND a13 t33 t41
+XOR t45 t16 a12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t46 t22 t43
+XNOR t47 t31 a13
+XNOR t48 t41 t44
+XOR t49 t37 t45
+AND a14 t42 t44
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XNOR t50 t17 t47
+XOR t51 t19 t47
+XNOR t52 t40 a14
+AND a15 t39 t48
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XOR t53 t9 t51
+XOR t54 t10 t51
+XOR t55 t12 t52
+XNOR t56 a12 a15
+XOR t57 t3 a15
+XOR t58 t8 t52
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XOR t59 t11 t56
+XOR t60 t50 t55
+XOR t61 t2 t58
+XNOR t62 t23 t57
+XOR t63 a6 t56
+AND a16 t47 t55
+AND a17 t45 t57
+AND a18 t50 t58
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XNOR t64 t51 t59
+XOR t65 t45 t60
+XNOR t66 t17 t61
+XOR t67 t54 t60
+XNOR t68 t2 t60
+XOR t69 t27 t63
+AND a19 t43 t59
+AND a20 t53 t61
+AND a21 t46 t62
+XOR t70 t26 a17
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XOR t71 t4 t64
+XNOR t72 t8 t65
+AND a22 t64 t65
+AND a23 t54 t66
+AND a24 t67 t68
+XOR t73 a19 a21
+XOR t74 a18 a20
+XOR t75 a16 a20
+XOR t76 a17 a20
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XNOR t77 t20 t71
+XOR t78 t10 t72
+AND a25 t71 t72
+XOR t79 t26 a22
+XOR t80 t49 a24
+XNOR y1 t73 t75
+XOR t81 t56 a23
+XOR t82 t69 a22
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XOR t83 t4 t78
+XNOR t84 t1 t77
+AND a26 t77 t78
+XOR t85 a21 t80
+XOR t86 t74 t80
+XOR t87 a24 t79
+XOR t88 t70 a25
+XOR y5 t76 t81
+XOR t89 a25 t81
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+XOR t90 t10 t84
+XNOR t91 t15 t83
+AND a27 t83 t84
+XOR t92 a26 t85
+XOR y0 t85 t88
+XOR t93 a19 y5
+XNOR y6 t82 t88
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+AND a28 t90 t91
+XOR y3 t86 a27
+XNOR y4 t92 t93
+XOR t94 t89 t92
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 23
+XOR t95 a16 a28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 24
+XOR y2 t87 t95
+XOR y7 t94 t95
+end SLP
+end circuit

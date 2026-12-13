@@ -2,6 +2,18 @@
 
 **Author:** Eugene Volokitin (`volokitineugene@gmail.com`), Saint Petersburg State University of Aerospace Instrumentation (SUAI)
 
+## Update `v2.0.0` (2026-12-13) — XORFlux Collaboration & Extended Pareto Frontiers
+
+Added [`v2_xorflux_collab/`](v2_xorflux_collab/README.md) with explicit attribution to **Joe Bachir** ([`Joe-b-20/xor-circuit-research`](https://github.com/Joe-b-20/xor-circuit-research)) for the `XORFlux` v8 linear search engine, `circuits/check.py`, `BoolFlux` verifier, `hardware/research/features.py` delay model, and the `bfe51b5` 28-AND AES S-box cores (leaving all `v1.0.0` files untouched):
+
+- **9 Low-Depth `64x64` Linear Records (`d = 4..5`, `XORFlux` v8 over our seeds):** `Khazad 468@5`, `FOX MU8 614@5`, `KLSW17-M Inv 408@5`, `JPST17 Inv 577@5`, `Whirlpool 421@5`, `Grostl 467@5`, `BKL16 515@4`, `LS16 448@4`, `SS17 443@4` (all 182 target-depth frontier improvements came from strict workers).
+- **17 Mid/High-Depth Classical `g-XOR` Pareto Circuits (`d = 4..18`):** Kraft/Huffman Tree-Rebalancing + Value-Set + CaDiCaL195 SAT seeds plus a 5-minute `XORFlux` v8 strict pass (-120 additional gates across all 8 `d = 6..11` targets), including `Khazad 376@9, 353@10, 345@11, 340@14`, `FOX MU8 558@6, 518@7, 506@8, 501@9, 500@10`, `Grostl 377@8, 355@10, 349@14`, `Whirlpool 401@6, 391@8, 390@9`, `FOX MU4 134@4`, and `Whirlwind M1 170@18`.
+- **35 Verified ISO/IEC S-Box Improvements Across Both Passes (32 Mutually Non-Dominated After Merging, `#NOT = 0`):** 2,040-automorphism transfer of Joe's `bfe51b5` 28-AND cores + flagship deep polish (`SM4 32/7/108/26`, `CLEFIA S1 28/5/129/20`, `Camellia S1-S4 28/5/128/25`, `ARIA S2 28/5/131/21`, `ARIA S2^-1 28/4/131/23 & 134/20`), plus **17 `BoolFlux`-verified SM4 Pareto seeds**.
+- **Controlled AES MixColumns `90@4` Hardware Pair:** `0.221382 ns` vs `0.182049 ns` Nangate45 (`+21.6%`, `+25.9%` SKY130HD) in `.circ.txt`, `.slp`, and Verilog-2001 (`.v`).
+- **One-command `v2.0.0` verifier:** `python v2_xorflux_collab/verify_v2.py` (checks all SHA-256 digests + 28/28 linear circuits + 85/85 S-box circuits).
+
+---
+
 This repository packages **91 independently triple-verified headline circuits** plus a complete **163-circuit strict Pareto archive** for five internationally standardized ISO/IEC S-boxes:
 
 1. **14 Head-to-Head Official `usnistgov/Circuits` & `Joe-b-20` Low-Depth Linear Records (−3,328 XOR Gates Total):** up to **−564 XOR gates (−53.5%)** on `Khazad`, **−438** on `FOX MU8`, **−427** on `klsw17-m-8x8-gf256-inv`, **−422** on `jpst17-8x8-gf256-inv`, **−321** on `skop15-8x8-gf256-inv`, **−309** on `Whirlpool`, plus **8 brand-new `D_min` records** matching exact theoretical minimum depth (`ls16-8x8`, `ss17-8x8`, `klsw17-8x8`, `Whirlwind M0/M1`, etc.) and **GOST R 34.12-2015 `Kuznyechik l-step`** (`196@7`, exact `D_min = 7`).

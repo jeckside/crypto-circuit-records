@@ -1,0 +1,105 @@
+{
+  "commit": "bfe51b5faa0970526619da4cf7b236cdf8c95dca",
+  "total_screened_cores_in_superfactory": 41,
+  "screened_41_cores": [
+    "joe_invsbox_a32_ad4_g118_gd19.slp",
+    "joe_invsbox_a32_ad4_g122_gd16.slp",
+    "joe_invsbox_a32_ad5_g107_gd22.slp",
+    "joe_invsbox_a32_ad5_g108_gd20.slp",
+    "joe_invsbox_a35_ad3_g142_gd22.slp",
+    "joe_invsbox_a35_ad3_g143_gd18.slp",
+    "joe_invsbox_a35_ad3_g151_gd15.slp",
+    "joe_sbox_a28_ad4_g129_gd25.slp",
+    "joe_sbox_a28_ad4_g131_gd21.slp",
+    "joe_sbox_a28_ad5_g125_gd24.slp",
+    "joe_sbox_a32_ad4_g111_gd25.slp",
+    "joe_sbox_a32_ad4_g112_gd21.slp",
+    "joe_sbox_a32_ad4_g114_gd19.slp",
+    "joe_sbox_a32_ad4_g119_gd16.slp",
+    "joe_sbox_a32_ad4_g125_gd15.slp",
+    "joe_sbox_a32_ad5_g104_gd28.slp",
+    "joe_sbox_a32_ad5_g105_gd24.slp",
+    "joe_sbox_a32_ad5_g106_gd21.slp",
+    "joe_sbox_a32_ad5_g108_gd19.slp",
+    "joe_sbox_a32_ad5_g110_gd18.slp",
+    "joe_sbox_a32_ad5_g112_gd17.slp",
+    "joe_sbox_a32_ad7_g103_gd29.slp",
+    "joe_sbox_a33_ad4_g107_gd20.slp",
+    "joe_sbox_a33_ad4_g115_gd15.slp",
+    "joe_sbox_a35_ad3_g137_gd27.slp",
+    "joe_sbox_a35_ad3_g141_gd19.slp",
+    "joe_sbox_a35_ad3_g153_gd15.slp",
+    "mizopl_invsbox_a28_ad4_g134_gd19.slp",
+    "mizopl_invsbox_a28_ad4_g143_gd16.slp",
+    "mizopl_invsbox_a32_ad5_g116_gd16.slp",
+    "mizopl_invsbox_a33_ad4_g109_gd15.slp",
+    "mizopl_invsbox_a33_ad4_g111_gd14.slp",
+    "nist_invsbox_a28_ad5_g126_gd27.slp",
+    "nist_invsbox_a32_ad4_g123_gd15.slp",
+    "nist_invsbox_a32_ad4_g125_gd14.slp",
+    "nist_invsbox_a32_ad5_g106_gd25.slp",
+    "nist_invsbox_a32_ad7_g105_gd27.slp",
+    "nist_invsbox_a33_ad4_g107_gd21.slp",
+    "nist_invsbox_a33_ad4_g123_gd13.slp",
+    "nist_invsbox_a34_ad4_g119_gd13.slp",
+    "nist_sbox_a28_ad5_g124_gd27.slp"
+  ],
+  "cores": [
+    {
+      "repo_path": "circuits/aes-sbox/aes-sbox-a28-ad4-g129-gd25-xx101-47.circ.txt",
+      "filename": "aes-sbox-a28-ad4-g129-gd25-xx101-47.circ.txt",
+      "sha256_raw": "1b2e26ec7886e3d3b72d9aadd2f8f8289a446e5a13f0a1689173598ec7ecd8cc",
+      "sha256_lf": "1b2e26ec7886e3d3b72d9aadd2f8f8289a446e5a13f0a1689173598ec7ecd8cc",
+      "size_bytes": 5228,
+      "present_in_data_dir": [
+        "data\\sbox_and_kste\\joe_sbox_a28_ad4_g129_gd25.circ.txt"
+      ],
+      "included_in_41_screened_cores": true,
+      "matched_41_core_names": [
+        "joe_sbox_a28_ad4_g129_gd25.slp"
+      ],
+      "iso_super_lineage_hits": [
+        "aria_s2\\f2_a28_ad4_minG_raw.slp :: # aria_s2 f2_a28_ad4 minG raw 28/4/134/26 (joe_sbox_a28_ad4_g129_gd25_a1_k0)",
+        "aria_s2_inv\\f2_a28_ad4_minG_raw.slp :: # aria_s2_inv f2_a28_ad4 minG raw 28/4/134/26 (joe_sbox_a28_ad4_g129_gd25_a34_k4)",
+        "clefia_s1\\f2_a28_ad4_minG_raw.slp :: # clefia_s1 f2_a28_ad4 minG raw 28/4/131/24 (joe_sbox_a28_ad4_g129_gd25_a236_k7)"
+      ]
+    },
+    {
+      "repo_path": "circuits/aes-sbox/aes-sbox-a28-ad4-g131-gd21-xx103-42.circ.txt",
+      "filename": "aes-sbox-a28-ad4-g131-gd21-xx103-42.circ.txt",
+      "sha256_raw": "c69d070954c4b6cf83b92416f521cf9011d3cdb9aa5364f8129cc175cc202532",
+      "sha256_lf": "c69d070954c4b6cf83b92416f521cf9011d3cdb9aa5364f8129cc175cc202532",
+      "size_bytes": 5096,
+      "present_in_data_dir": [
+        "data\\sbox_and_kste\\joe_sbox_a28_ad4_g131_gd21.circ.txt"
+      ],
+      "included_in_41_screened_cores": true,
+      "matched_41_core_names": [
+        "joe_sbox_a28_ad4_g131_gd21.slp"
+      ],
+      "iso_super_lineage_hits": []
+    },
+    {
+      "repo_path": "circuits/aes-sbox/aes-sbox-a28-ad5-g127-gd21-xx99-59.circ.txt",
+      "filename": "aes-sbox-a28-ad5-g127-gd21-xx99-59.circ.txt",
+      "sha256_raw": "87e3ad8b8afbcf3208dcba7d2c53f4351137e308965e3f5f9a5176f2c9542cf0",
+      "sha256_lf": "87e3ad8b8afbcf3208dcba7d2c53f4351137e308965e3f5f9a5176f2c9542cf0",
+      "size_bytes": 5029,
+      "present_in_data_dir": [],
+      "included_in_41_screened_cores": false,
+      "matched_41_core_names": [],
+      "iso_super_lineage_hits": []
+    },
+    {
+      "repo_path": "circuits/aes-sbox/aes-sbox-a28-ad5-g135-gd17-xx107-52.circ.txt",
+      "filename": "aes-sbox-a28-ad5-g135-gd17-xx107-52.circ.txt",
+      "sha256_raw": "6c3deb6fd872458e5f6e3766582e17a8595c6f8a67963ac4e2d50eefac028707",
+      "sha256_lf": "6c3deb6fd872458e5f6e3766582e17a8595c6f8a67963ac4e2d50eefac028707",
+      "size_bytes": 4926,
+      "present_in_data_dir": [],
+      "included_in_41_screened_cores": false,
+      "matched_41_core_names": [],
+      "iso_super_lineage_hits": []
+    }
+  ]
+}

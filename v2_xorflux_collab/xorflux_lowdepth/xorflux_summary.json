@@ -1,0 +1,274 @@
+[
+  {
+    "map": "khazad",
+    "depth": 5,
+    "budget": "270m (4.5h, 8+2w)",
+    "our_prev": 491,
+    "joe_prev": 485,
+    "stage1_best": 469,
+    "new_best": 468,
+    "delta_vs_our_seed": -23,
+    "delta_vs_stage1": -1,
+    "delta_vs_joe": -17,
+    "dead_gates": 0,
+    "winning_worker": "khazad-strict-01",
+    "winning_ref": "khazad-strict-01-000017",
+    "winning_t_sec": 12391.21,
+    "dossier": "khazad-strict-01-000017.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 16,
+      "structural.translate": 1
+    },
+    "frontier_groups": {
+      "khazad-strict": 17
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\khazad\\khazad-xor468-depth5.circ.txt",
+    "circ_sha256": "37d2161744a27595e52a9b8c88415d691a442bce5a374fbad22fc7576a50d8a4",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\khazad\\khazad-xor468-d5.slp",
+    "slp_sha256": "4d7c5ee32738f30ec73cd3571b843d043d7410186655f455c167458b70c4bf95",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\khazad\\khazad-468.json",
+    "json_sha256": "19f8cb6c64f7e565d7733dac8b5aa4f1e09d4d6adf7daaa37055d4e194e4d1ea"
+  },
+  {
+    "map": "fox-mu8",
+    "depth": 5,
+    "budget": "270m (4.5h, 8+2w)",
+    "our_prev": 640,
+    "joe_prev": 638,
+    "stage1_best": 621,
+    "new_best": 614,
+    "delta_vs_our_seed": -26,
+    "delta_vs_stage1": -7,
+    "delta_vs_joe": -24,
+    "dead_gates": 0,
+    "winning_worker": "foxmu8-strict-07",
+    "winning_ref": "foxmu8-strict-07-000026",
+    "winning_t_sec": 13069.07,
+    "dossier": "foxmu8-strict-07-000026.dossier.json",
+    "frontier_moves": {
+      "lns.rebuild": 1,
+      "walk.remove1": 21,
+      "structural.translate": 2
+    },
+    "frontier_groups": {
+      "foxmu8-strict": 24
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\fox-mu8\\fox-mu8-xor614-depth5.circ.txt",
+    "circ_sha256": "efc2b8b630bca43db8579183b47e8c9f4925e563538327ec9bd9a39c5978b9b5",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\fox-mu8\\fox-mu8-xor614-d5.slp",
+    "slp_sha256": "754280aca45c0fa14f42dd3725868470563928f56bb07f1e32957a9247963b6d",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\fox-mu8\\fox-mu8-614.json",
+    "json_sha256": "402c320afe996feb44d3db05b544f823c5de0da1352d9128802f7b206540c114"
+  },
+  {
+    "map": "klsw17-m-8x8-gf256-inv",
+    "depth": 5,
+    "budget": "120m (2h, 8+2w)",
+    "our_prev": 441,
+    "joe_prev": null,
+    "stage1_best": 410,
+    "new_best": 408,
+    "delta_vs_our_seed": -33,
+    "delta_vs_stage1": -2,
+    "delta_vs_joe": null,
+    "dead_gates": 0,
+    "winning_worker": "klsw17inv-strict-04",
+    "winning_ref": "klsw17inv-strict-04-000032",
+    "winning_t_sec": 4195.55,
+    "dossier": "klsw17inv-strict-04-000032.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 28,
+      "lns.rebuild": 2,
+      "structural.translate": 2
+    },
+    "frontier_groups": {
+      "klsw17inv-strict": 32
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\klsw17-m-8x8-gf256-inv\\klsw17-m-8x8-gf256-inv-xor408-depth5.circ.txt",
+    "circ_sha256": "39840ae29db77f8b3d8d1c92c94b88eea85d5890e89e5ed88303295cd2dc6086",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\klsw17-m-8x8-gf256-inv\\klsw17-m-8x8-gf256-inv-xor408-d5.slp",
+    "slp_sha256": "15d80076f6c8bc81f52a2784262aa9ff1aa0d32c77dd1f3b263ac31f47f7d5a2",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\klsw17-m-8x8-gf256-inv\\klsw17-m-8x8-gf256-inv-408.json",
+    "json_sha256": "84acdda8004343b42764c962204a6ddb3162b0a85a310bcf3288d45efd24ab7a"
+  },
+  {
+    "map": "jpst17-8x8-gf256-inv",
+    "depth": 5,
+    "budget": "120m (2h, 8+2w)",
+    "our_prev": 605,
+    "joe_prev": null,
+    "stage1_best": 581,
+    "new_best": 577,
+    "delta_vs_our_seed": -28,
+    "delta_vs_stage1": -4,
+    "delta_vs_joe": null,
+    "dead_gates": 0,
+    "winning_worker": "jpst17inv-strict-04",
+    "winning_ref": "jpst17inv-strict-04-000028",
+    "winning_t_sec": 6486.84,
+    "dossier": "jpst17inv-strict-04-000028.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 28
+    },
+    "frontier_groups": {
+      "jpst17inv-strict": 28
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\jpst17-8x8-gf256-inv\\jpst17-8x8-gf256-inv-xor577-depth5.circ.txt",
+    "circ_sha256": "beec98a095452a08b445c7f77edda70e00a0e8b3e0668a929219ccee0d78576e",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\jpst17-8x8-gf256-inv\\jpst17-8x8-gf256-inv-xor577-d5.slp",
+    "slp_sha256": "5e1aaac6858c3469538cce1bada2c67d3511c97a2f9fd35b6441bf16f41d6e9e",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\jpst17-8x8-gf256-inv\\jpst17-8x8-gf256-inv-577.json",
+    "json_sha256": "7bec3d8f39a96749f877666c69727076a02ed2c60aa45e63d36f356ebd2f34ea"
+  },
+  {
+    "map": "whirlpool-maelstrom",
+    "depth": 5,
+    "budget": "70m (16+4w)",
+    "our_prev": 450,
+    "joe_prev": null,
+    "stage1_best": 425,
+    "new_best": 421,
+    "delta_vs_our_seed": -29,
+    "delta_vs_stage1": -4,
+    "delta_vs_joe": null,
+    "dead_gates": 0,
+    "winning_worker": "whirlpool-strict-07",
+    "winning_ref": "whirlpool-strict-07-000029",
+    "winning_t_sec": 2452.6,
+    "dossier": "whirlpool-strict-07-000029.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 26,
+      "walk.expand": 2,
+      "structural.translate": 1
+    },
+    "frontier_groups": {
+      "whirlpool-strict": 29
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\whirlpool-maelstrom\\whirlpool-maelstrom-xor421-depth5.circ.txt",
+    "circ_sha256": "5ce5211f221495ed6e1f5c47148b2a739612849c81b8f14f8350925f4592e48b",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\whirlpool-maelstrom\\whirlpool-maelstrom-xor421-d5.slp",
+    "slp_sha256": "a928c8bdc1ee1c213154641b77a24a79dfbfe4cd9e65cf8568afc37e54353f54",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\whirlpool-maelstrom\\whirlpool-maelstrom-421.json",
+    "json_sha256": "2f3734b72f3e6188296cfc456ff880748026637082c9a18c316c577879a42dab"
+  },
+  {
+    "map": "grostl",
+    "depth": 5,
+    "budget": "45m (8+2w)",
+    "our_prev": 493,
+    "joe_prev": 502,
+    "stage1_best": null,
+    "new_best": 467,
+    "delta_vs_our_seed": -26,
+    "delta_vs_stage1": null,
+    "delta_vs_joe": -35,
+    "dead_gates": 0,
+    "winning_worker": "grostl-strict-05",
+    "winning_ref": "grostl-strict-05-000025",
+    "winning_t_sec": 2368.29,
+    "dossier": "grostl-strict-05-000025.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 23,
+      "walk.expand": 2
+    },
+    "frontier_groups": {
+      "grostl-strict": 25
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\grostl\\grostl-xor467-depth5.circ.txt",
+    "circ_sha256": "0bcd9f31a6c53796c0f081d42c79b6f5369b5f96d95a79ce0dc1927d3c47fc8f",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\grostl\\grostl-xor467-d5.slp",
+    "slp_sha256": "6e3fff915f22ba436a664041ba86c4aa3988a5b2e1dd3c776b27ca5b114c21db",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\grostl\\grostl-467.json",
+    "json_sha256": "d557f191e1c3313028afa388ae074d36228039bb9e619292e750998274c60d9b"
+  },
+  {
+    "map": "bkl16-8x8-gf256",
+    "depth": 4,
+    "budget": "45m (8+2w)",
+    "our_prev": 518,
+    "joe_prev": 725,
+    "stage1_best": null,
+    "new_best": 515,
+    "delta_vs_our_seed": -3,
+    "delta_vs_stage1": null,
+    "delta_vs_joe": -210,
+    "dead_gates": 0,
+    "winning_worker": "bkl16-strict-00",
+    "winning_ref": "bkl16-strict-00-000003",
+    "winning_t_sec": 502.37,
+    "dossier": "bkl16-strict-00-000003.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 2,
+      "structural.translate": 1
+    },
+    "frontier_groups": {
+      "bkl16-strict": 3
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\bkl16-8x8-gf256\\bkl16-8x8-gf256-xor515-depth4.circ.txt",
+    "circ_sha256": "dbbc2b6e8c3aac644e8720b62813b30e182d5ebe056d71ac2ce7507069491573",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\bkl16-8x8-gf256\\bkl16-8x8-gf256-xor515-d4.slp",
+    "slp_sha256": "63a1ad28e60b9f989804276cdcb4c532889b69e07240e26fe6cd567bb2a08a73",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\bkl16-8x8-gf256\\bkl16-8x8-gf256-515.json",
+    "json_sha256": "f6783ce1b67507c7df66662a04a71a94eae14862329f3e4bbcb1e0d3d290f053"
+  },
+  {
+    "map": "ls16-8x8-gf256",
+    "depth": 4,
+    "budget": "45m (8+2w)",
+    "our_prev": 460,
+    "joe_prev": null,
+    "stage1_best": null,
+    "new_best": 448,
+    "delta_vs_our_seed": -12,
+    "delta_vs_stage1": null,
+    "delta_vs_joe": null,
+    "dead_gates": 0,
+    "winning_worker": "ls16-strict-04",
+    "winning_ref": "ls16-strict-04-000012",
+    "winning_t_sec": 1967.78,
+    "dossier": "ls16-strict-04-000012.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 11,
+      "structural.cores": 1
+    },
+    "frontier_groups": {
+      "ls16-strict": 12
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ls16-8x8-gf256\\ls16-8x8-gf256-xor448-depth4.circ.txt",
+    "circ_sha256": "94de9dfb6f7beab88e46f09d78eaca9b1129320b536c1dcf3a916f0be44da27c",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ls16-8x8-gf256\\ls16-8x8-gf256-xor448-d4.slp",
+    "slp_sha256": "669d0a73acfdef687cee97ae767b4a103f5a1b7ac207f44da69a36c08e4d6053",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ls16-8x8-gf256\\ls16-8x8-gf256-448.json",
+    "json_sha256": "d7dd70f40a9bd42e14e8acea43cc9449a4e684d8bd1579fb6d370553ceb8acd2"
+  },
+  {
+    "map": "ss17-8x8-gf256",
+    "depth": 4,
+    "budget": "45m (8+2w)",
+    "our_prev": 456,
+    "joe_prev": null,
+    "stage1_best": null,
+    "new_best": 443,
+    "delta_vs_our_seed": -13,
+    "delta_vs_stage1": null,
+    "delta_vs_joe": null,
+    "dead_gates": 0,
+    "winning_worker": "ss17-strict-03",
+    "winning_ref": "ss17-strict-03-000012",
+    "winning_t_sec": 2318.38,
+    "dossier": "ss17-strict-03-000012.dossier.json",
+    "frontier_moves": {
+      "walk.remove1": 11,
+      "structural.translate": 1
+    },
+    "frontier_groups": {
+      "ss17-strict": 12
+    },
+    "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ss17-8x8-gf256\\ss17-8x8-gf256-xor443-depth4.circ.txt",
+    "circ_sha256": "2997bbae71425b72f7efe6ef6a85777ebfa742ec88f0788e09193a01d29330ab",
+    "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ss17-8x8-gf256\\ss17-8x8-gf256-xor443-d4.slp",
+    "slp_sha256": "1627d643617be20d9107f62c8683453a2afa0b223cba6491b432e0dbbc4a5432",
+    "compact_json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\xorflux_runs\\verified_improvements\\ss17-8x8-gf256\\ss17-8x8-gf256-443.json",
+    "json_sha256": "cf942a52428138f2338807cd1a33396cc21804c37864f014bb1f4f31d5ddcf44"
+  }
+]

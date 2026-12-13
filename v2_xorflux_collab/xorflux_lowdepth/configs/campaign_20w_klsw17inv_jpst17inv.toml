@@ -1,0 +1,50 @@
+# Campaign B1: 20 workers (80% depth-5 strict, 20% depth-6 repair per map), restart timers untouched.
+[campaign]
+name = "d5-klsw17inv-jpst17inv-20w"
+seed = 20261213
+duration = "30m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "klsw17inv-strict"
+target = "klsw17-m-8x8-gf256-inv"
+count = 8
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/klsw17-inv-441.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "klsw17inv-repair"
+target = "klsw17-m-8x8-gf256-inv"
+count = 2
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/klsw17-inv-441.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1
+
+[[workers]]
+name = "jpst17inv-strict"
+target = "jpst17-8x8-gf256-inv"
+count = 8
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/jpst17-inv-605.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "jpst17inv-repair"
+target = "jpst17-8x8-gf256-inv"
+count = 2
+objective = "gates"
+depth_cap = 5
+seeds = ["extra_seeds/jpst17-inv-605.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1

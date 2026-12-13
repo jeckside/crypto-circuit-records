@@ -1,0 +1,243 @@
+{
+  "elapsed_seconds": 1337.8,
+  "flagship_runs": [
+    {
+      "label": "sm4_a32_ad7_g108_gd27",
+      "iso_name": "sm4_sbox",
+      "start": [
+        32,
+        7,
+        108,
+        27
+      ],
+      "best_minG": [
+        32,
+        7,
+        108,
+        26
+      ],
+      "best_minGD": [
+        32,
+        7,
+        113,
+        21
+      ],
+      "strictly_improved_minG": true
+    },
+    {
+      "label": "sm4_a28_ad4_g132_gd22",
+      "iso_name": "sm4_sbox",
+      "start": [
+        28,
+        4,
+        132,
+        22
+      ],
+      "best_minG": [
+        28,
+        4,
+        132,
+        22
+      ],
+      "best_minGD": [
+        28,
+        4,
+        136,
+        19
+      ],
+      "strictly_improved_minG": false
+    },
+    {
+      "label": "sm4_a28_ad5_g130_gd26",
+      "iso_name": "sm4_sbox",
+      "start": [
+        28,
+        5,
+        130,
+        26
+      ],
+      "best_minG": [
+        28,
+        5,
+        130,
+        26
+      ],
+      "best_minGD": [
+        28,
+        5,
+        135,
+        20
+      ],
+      "strictly_improved_minG": false
+    },
+    {
+      "label": "camellia_a28_ad5_g128_gd25",
+      "iso_name": "camellia_s1",
+      "start": [
+        28,
+        5,
+        128,
+        25
+      ],
+      "best_minG": [
+        28,
+        5,
+        128,
+        25
+      ],
+      "best_minGD": [
+        28,
+        5,
+        132,
+        21
+      ],
+      "strictly_improved_minG": false
+    },
+    {
+      "label": "clefia_a28_ad5_g130_gd20",
+      "iso_name": "clefia_s1",
+      "start": [
+        28,
+        5,
+        130,
+        20
+      ],
+      "best_minG": [
+        28,
+        5,
+        129,
+        20
+      ],
+      "best_minGD": [
+        28,
+        5,
+        129,
+        20
+      ],
+      "strictly_improved_minG": true
+    },
+    {
+      "label": "aria_s2_a28_ad5_g131_gd21",
+      "iso_name": "aria_s2",
+      "start": [
+        28,
+        5,
+        131,
+        21
+      ],
+      "best_minG": [
+        28,
+        5,
+        131,
+        21
+      ],
+      "best_minGD": [
+        28,
+        5,
+        135,
+        20
+      ],
+      "strictly_improved_minG": false
+    },
+    {
+      "label": "aria_s2_inv_a28_ad4_g131_gd23",
+      "iso_name": "aria_s2_inv",
+      "start": [
+        28,
+        4,
+        131,
+        23
+      ],
+      "best_minG": [
+        28,
+        4,
+        131,
+        23
+      ],
+      "best_minGD": [
+        28,
+        4,
+        134,
+        20
+      ],
+      "strictly_improved_minG": false
+    }
+  ],
+  "new_verified_improvements": [
+    {
+      "iso_name": "sm4_sbox",
+      "source_flagship": "sm4_a32_ad7_g108_gd27",
+      "A": 32,
+      "AD": 7,
+      "G": 108,
+      "GD": 26,
+      "XOR": 55,
+      "XNOR": 21,
+      "NOT": 0,
+      "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4_sbox_a32_ad7_g108_gd26.slp",
+      "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4-sbox-a32-ad7-g108-gd26-xx76-21.circ.txt",
+      "slp_sha256": "b1dd91c0e56e170ef070b4d34d2515f7d7076974c652b2a8c06b8dc911128c71"
+    },
+    {
+      "iso_name": "sm4_sbox",
+      "source_flagship": "sm4_a32_ad7_g108_gd27",
+      "A": 32,
+      "AD": 7,
+      "G": 109,
+      "GD": 23,
+      "XOR": 56,
+      "XNOR": 21,
+      "NOT": 0,
+      "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4_sbox_a32_ad7_g109_gd23.slp",
+      "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4-sbox-a32-ad7-g109-gd23-xx77-21.circ.txt",
+      "slp_sha256": "02c422173be0fdc9d54352971bac79f2408b09b57baef61ceb3ce73ae7b7b25f"
+    },
+    {
+      "iso_name": "sm4_sbox",
+      "source_flagship": "sm4_a32_ad7_g108_gd27",
+      "A": 32,
+      "AD": 7,
+      "G": 111,
+      "GD": 22,
+      "XOR": 57,
+      "XNOR": 22,
+      "NOT": 0,
+      "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4_sbox_a32_ad7_g111_gd22.slp",
+      "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\sm4_sbox\\sm4-sbox-a32-ad7-g111-gd22-xx79-22.circ.txt",
+      "slp_sha256": "16fdf28ac56a6d2190985224e6d8eb9a62e3c086df3def349b717f8c26124887"
+    },
+    {
+      "iso_name": "clefia_s1",
+      "source_flagship": "clefia_a28_ad5_g130_gd20",
+      "A": 28,
+      "AD": 5,
+      "G": 129,
+      "GD": 20,
+      "XOR": 60,
+      "XNOR": 41,
+      "NOT": 0,
+      "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\clefia_s1\\clefia_s1_a28_ad5_g129_gd20.slp",
+      "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\clefia_s1\\clefia-s1-a28-ad5-g129-gd20-xx101-41.circ.txt",
+      "slp_sha256": "3b94a3df145de0b47a6eaaa8ae293636e4dfeca6b799598fe5195ddd9259755b"
+    },
+    {
+      "iso_name": "aria_s2_inv",
+      "source_flagship": "aria_s2_inv_a28_ad4_g131_gd23",
+      "A": 28,
+      "AD": 4,
+      "G": 134,
+      "GD": 20,
+      "XOR": 79,
+      "XNOR": 27,
+      "NOT": 0,
+      "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\aria_s2_inv\\aria_s2_inv_a28_ad4_g134_gd20.slp",
+      "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_deep_polish\\new_improvements\\aria_s2_inv\\aria-s2-inv-a28-ad4-g134-gd20-xx106-27.circ.txt",
+      "slp_sha256": "b1af7e8b10209fbd6427bad84c197dbd970efea725406e151110b6e8f22e8e13"
+    }
+  ],
+  "boolflux_logs": [
+    "ok   /mnt/c/SCIENCE/crypto_circuit_record/joe_collab/sbox_deep_polish/new_improvements/sm4_sbox/sm4-sbox-a32-ad7-g108-gd26-xx76-21.circ.txt {\"cost\": 108.0, \"G\": 108, \"A\": 32, \"GD\": 26, \"AD\": 7, \"counts\": {\"AND\": 32, \"XNOR\": 21, \"XOR\": 55}} core=True indep=True lib=True",
+    "ok   /mnt/c/SCIENCE/crypto_circuit_record/joe_collab/sbox_deep_polish/new_improvements/sm4_sbox/sm4-sbox-a32-ad7-g109-gd23-xx77-21.circ.txt {\"cost\": 109.0, \"G\": 109, \"A\": 32, \"GD\": 23, \"AD\": 7, \"counts\": {\"AND\": 32, \"XNOR\": 21, \"XOR\": 56}} core=True indep=True lib=True",
+    "ok   /mnt/c/SCIENCE/crypto_circuit_record/joe_collab/sbox_deep_polish/new_improvements/sm4_sbox/sm4-sbox-a32-ad7-g111-gd22-xx79-22.circ.txt {\"cost\": 111.0, \"G\": 111, \"A\": 32, \"GD\": 22, \"AD\": 7, \"counts\": {\"AND\": 32, \"XNOR\": 22, \"XOR\": 57}} core=True indep=True lib=True"
+  ]
+}

@@ -1,0 +1,50 @@
+# Batch 3B: 20 workers on LS16 8x8 GF(256) (d=4) & SS17 8x8 GF(256) (d=4), 80% strict / 20% repair, restart timers untouched.
+[campaign]
+name = "phase2-ls16-ss17-20w"
+seed = 20261216
+duration = "45m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "ls16-strict"
+target = "ls16-8x8-gf256"
+count = 8
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/ls16-460.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "ls16-repair"
+target = "ls16-8x8-gf256"
+count = 2
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/ls16-460.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1
+
+[[workers]]
+name = "ss17-strict"
+target = "ss17-8x8-gf256"
+count = 8
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/ss17-456.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "ss17-repair"
+target = "ss17-8x8-gf256"
+count = 2
+objective = "gates"
+depth_cap = 4
+seeds = ["extra_seeds/ss17-456.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1

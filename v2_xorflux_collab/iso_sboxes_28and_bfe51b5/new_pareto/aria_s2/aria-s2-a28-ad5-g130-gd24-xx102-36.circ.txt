@@ -1,0 +1,184 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Timestamp (UTC): 2026-12-12T13:45:26Z
+  % Not a NIST-issued circuit
+  % Tower-field 2,040-automorphism transfer + zero-NOT optimization
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % aria-s2-a28-ad5-g130-gd24-xx102-36 8 8
+
+## Circuit
+begin circuit aria-s2-a28-ad5-g130-gd24-xx102-36
+
+  % Description: ARIA S2 / SB2 S-Box (ISO/IEC 18033-3, RFC 5794)
+  % Bit order: msb/msb (x0 is MSB of input byte, y0 is MSB of output byte)
+  % Circuit-name syntax: <basename>-aA-adAD-gG-gdGD-xxX-Y
+  % Tally of variables (138): 8 inputs; 8 outputs; 122 intermediates
+  % Tally of gates (130): 28 AND; 66 XOR; 36 XNOR
+  % Gate depth 24; AND depth 5
+  % Gates per gate level: 4 4 6 4 5 6 6 4 2 3 3 3 4 3 5 7 5 7 10 11 9 8 6 5
+  % AND gates per AND level: 10 1 2 2 13
+
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a28 t1:t94
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x1 x6
+XOR t2 x2 x5
+XOR t3 x0 x6
+XOR t4 x1 x4
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XNOR t5 x7 t2
+XOR t6 x4 t3
+XOR t7 x4 t2
+XNOR t8 t3 t4
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t9 t1 t5
+XOR t10 x3 t7
+XOR t11 t3 t5
+XOR t12 x3 t8
+XOR t13 x2 t8
+XOR t14 t2 t8
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XNOR t15 x2 t9
+XNOR t16 t11 t12
+XNOR t17 t4 t10
+AND a1 t11 t14
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t18 t4 t15
+XNOR t19 t13 t16
+AND a2 t6 t15
+AND a3 t1 t15
+AND a4 t16 t17
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t20 x0 t19
+XOR t21 t7 t19
+AND a5 t6 t18
+AND a6 t1 t18
+AND a7 t5 t19
+XOR t22 a1 a2
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XNOR t23 t11 t20
+XNOR t24 a3 a5
+XOR t25 a2 a6
+AND a8 t13 t21
+AND a9 t8 t20
+XOR t26 x7 t20
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XNOR t27 t20 t24
+AND a10 t2 t23
+XOR t28 a1 a8
+XOR t29 a5 t25
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t30 a10 t28
+XOR t31 t27 a10
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XNOR t32 a4 t30
+XOR t33 t25 t30
+XOR t34 t22 t31
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XNOR t35 a9 t33
+XNOR t36 a7 t33
+AND a11 t32 t34
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XOR t37 t11 t36
+XOR t38 t28 t35
+XNOR t39 t24 t35
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XNOR t40 t32 t37
+XOR t41 t34 t38
+XNOR t42 t37 a11
+XOR t43 t38 a11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XOR t44 t36 t43
+AND a12 t40 t43
+AND a13 t38 t42
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XOR t45 t34 a12
+XOR t46 t43 a13
+XNOR t47 t8 a13
+XNOR t48 t40 a13
+XNOR t49 t23 a13
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XOR t50 t23 t45
+XOR t51 t9 t45
+XNOR t52 t14 t49
+XOR t53 t19 t45
+XOR t54 t39 t48
+AND a14 t41 t46
+AND a15 t45 t48
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XNOR t55 t12 t51
+XOR t56 t10 t50
+XNOR t57 t11 a14
+XOR t58 t2 a14
+XNOR t59 t44 a15
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XOR t60 t47 t56
+XNOR t61 t8 t57
+XNOR t62 t56 t59
+XNOR t63 t12 t59
+AND a16 t47 t58
+AND a17 t49 t57
+AND a18 t50 t59
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR t64 t57 t60
+XNOR t65 t53 t62
+XOR t66 t61 t62
+XOR t67 t10 t63
+AND a19 t52 t61
+XOR t68 t14 a16
+AND a20 t53 t63
+XOR t69 t20 a17
+XOR t70 t54 a17
+XNOR t71 t62 t26
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XNOR t72 t13 t64
+XNOR t73 t17 t64
+XNOR t74 t5 t66
+XNOR t75 t21 t66
+XOR t76 t7 t66
+XNOR t77 t21 t64
+AND a21 t55 t67
+XNOR t78 a18 t70
+AND a22 t51 t65
+XOR t79 t2 a19
+AND a23 t56 t71
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+XNOR t80 t17 t76
+XNOR t81 t16 t77
+AND a24 t66 t73
+AND a25 t64 t74
+AND a26 t76 t77
+XOR t82 t68 a22
+XOR t83 a21 a22
+XOR t84 t29 a23
+XOR t85 a21 a23
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+AND a27 t72 t80
+AND a28 t75 t81
+XOR t86 a26 t79
+XOR t87 a20 t84
+XOR t88 t54 t84
+XOR t89 t78 a25
+XOR t90 t82 t84
+XOR t91 a24 t85
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 23
+XOR y3 t78 a28
+XOR t92 t27 t86
+XOR y5 t87 t89
+XOR t93 a26 t91
+XOR y6 t86 t88
+XOR t94 a28 t91
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 24
+XOR y0 a27 t92
+XOR y1 t69 t93
+XOR y7 t83 t93
+XNOR y4 t24 t94
+XOR y2 t90 t94
+end SLP
+end circuit

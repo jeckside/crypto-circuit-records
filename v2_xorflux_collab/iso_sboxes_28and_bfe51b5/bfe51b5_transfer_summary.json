@@ -1,0 +1,1716 @@
+{
+  "elapsed_seconds": 1787.51,
+  "cores": {
+    "bfe_a28_ad5_g127_gd21": {
+      "source_file": "aes-sbox-a28-ad5-g127-gd21-xx99-59.circ.txt",
+      "is_new_unscreened": true,
+      "A": 28,
+      "AD": 5,
+      "G": 127,
+      "GD": 21,
+      "NOT": 0
+    },
+    "bfe_a28_ad5_g135_gd17": {
+      "source_file": "aes-sbox-a28-ad5-g135-gd17-xx107-52.circ.txt",
+      "is_new_unscreened": true,
+      "A": 28,
+      "AD": 5,
+      "G": 135,
+      "GD": 17,
+      "NOT": 0
+    },
+    "bfe_a28_ad4_g129_gd25": {
+      "source_file": "aes-sbox-a28-ad4-g129-gd25-xx101-47.circ.txt",
+      "is_new_unscreened": false,
+      "A": 28,
+      "AD": 4,
+      "G": 129,
+      "GD": 25,
+      "NOT": 0
+    },
+    "bfe_a28_ad4_g131_gd21": {
+      "source_file": "aes-sbox-a28-ad4-g131-gd21-xx103-42.circ.txt",
+      "is_new_unscreened": false,
+      "A": 28,
+      "AD": 4,
+      "G": 131,
+      "GD": 21,
+      "NOT": 0
+    }
+  },
+  "iso_results": {
+    "sm4_sbox": {
+      "existing_a28_pareto": [
+        [
+          28,
+          4,
+          134,
+          20
+        ],
+        [
+          28,
+          4,
+          135,
+          19
+        ],
+        [
+          28,
+          4,
+          139,
+          18
+        ],
+        [
+          28,
+          5,
+          130,
+          26
+        ],
+        [
+          28,
+          5,
+          131,
+          24
+        ],
+        [
+          28,
+          5,
+          132,
+          23
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ]
+      ],
+      "per_core_best": {
+        "bfe_a28_ad5_g127_gd21": {
+          "min_g": [
+            28,
+            5,
+            132,
+            25
+          ],
+          "min_gd": [
+            28,
+            5,
+            139,
+            19
+          ]
+        },
+        "bfe_a28_ad5_g135_gd17": {
+          "min_g": [
+            28,
+            5,
+            132,
+            22
+          ],
+          "min_gd": [
+            28,
+            5,
+            136,
+            20
+          ]
+        },
+        "bfe_a28_ad4_g129_gd25": {
+          "min_g": [
+            28,
+            4,
+            135,
+            24
+          ],
+          "min_gd": [
+            28,
+            4,
+            142,
+            18
+          ]
+        },
+        "bfe_a28_ad4_g131_gd21": {
+          "min_g": [
+            28,
+            4,
+            132,
+            22
+          ],
+          "min_gd": [
+            28,
+            4,
+            137,
+            19
+          ]
+        }
+      },
+      "new_non_dominated_points": [
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 132,
+          "GD": 22,
+          "XOR": 73,
+          "XNOR": 31,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\sm4_sbox\\sm4_sbox_a28_ad4_g132_gd22.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\sm4_sbox\\sm4-sbox-a28-ad4-g132-gd22-xx104-31.circ.txt",
+          "slp_sha256": "a644c273eee49af756c0429a8b61a5a0d6ff0d32ddf4042896419b668da05bbb"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 133,
+          "GD": 21,
+          "XOR": 73,
+          "XNOR": 32,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\sm4_sbox\\sm4_sbox_a28_ad4_g133_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\sm4_sbox\\sm4-sbox-a28-ad4-g133-gd21-xx105-32.circ.txt",
+          "slp_sha256": "7f19e70569dd806f2b280d4513c2a0189a4816c1efdd1e45aa2468efc468e131"
+        }
+      ],
+      "old_points_dominated": [
+        [
+          28,
+          5,
+          132,
+          23
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ]
+      ],
+      "updated_a28_pareto": [
+        [
+          28,
+          4,
+          132,
+          22
+        ],
+        [
+          28,
+          4,
+          133,
+          21
+        ],
+        [
+          28,
+          4,
+          134,
+          20
+        ],
+        [
+          28,
+          4,
+          135,
+          19
+        ],
+        [
+          28,
+          4,
+          139,
+          18
+        ],
+        [
+          28,
+          5,
+          130,
+          26
+        ],
+        [
+          28,
+          5,
+          131,
+          24
+        ]
+      ]
+    },
+    "clefia_s1": {
+      "existing_a28_pareto": [
+        [
+          28,
+          4,
+          131,
+          23
+        ],
+        [
+          28,
+          4,
+          132,
+          22
+        ],
+        [
+          28,
+          4,
+          134,
+          21
+        ],
+        [
+          28,
+          4,
+          138,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          4,
+          141,
+          18
+        ],
+        [
+          28,
+          5,
+          128,
+          26
+        ],
+        [
+          28,
+          5,
+          129,
+          24
+        ],
+        [
+          28,
+          5,
+          136,
+          20
+        ],
+        [
+          28,
+          5,
+          137,
+          19
+        ]
+      ],
+      "per_core_best": {
+        "bfe_a28_ad5_g127_gd21": {
+          "min_g": [
+            28,
+            5,
+            130,
+            20
+          ],
+          "min_gd": [
+            28,
+            5,
+            135,
+            19
+          ]
+        },
+        "bfe_a28_ad5_g135_gd17": {
+          "min_g": [
+            28,
+            5,
+            132,
+            21
+          ],
+          "min_gd": [
+            28,
+            5,
+            136,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g129_gd25": {
+          "min_g": [
+            28,
+            4,
+            132,
+            23
+          ],
+          "min_gd": [
+            28,
+            4,
+            138,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g131_gd21": {
+          "min_g": [
+            28,
+            4,
+            133,
+            22
+          ],
+          "min_gd": [
+            28,
+            4,
+            140,
+            18
+          ]
+        }
+      },
+      "new_non_dominated_points": [
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 136,
+          "GD": 20,
+          "XOR": 73,
+          "XNOR": 35,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia_s1_a28_ad4_g136_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia-s1-a28-ad4-g136-gd20-xx108-35.circ.txt",
+          "slp_sha256": "43d6b0cbbe5e8bdf2b7f12f8465de0b00d2b95ea24f963bcd360437eea10e773"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 138,
+          "GD": 19,
+          "XOR": 75,
+          "XNOR": 35,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia_s1_a28_ad4_g138_gd19.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia-s1-a28-ad4-g138-gd19-xx110-35.circ.txt",
+          "slp_sha256": "fed65c3362617709f9b25f4c4a1ea848ddfd7645ddf63357fc0cd9c955c90e2a"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 140,
+          "GD": 18,
+          "XOR": 80,
+          "XNOR": 32,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia_s1_a28_ad4_g140_gd18.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia-s1-a28-ad4-g140-gd18-xx112-32.circ.txt",
+          "slp_sha256": "e61f6697ed691f17944e149f0b69735d55e1141a791d0050309006f25b474b31"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 130,
+          "GD": 20,
+          "XOR": 61,
+          "XNOR": 41,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia_s1_a28_ad5_g130_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia-s1-a28-ad5-g130-gd20-xx102-41.circ.txt",
+          "slp_sha256": "dc11f5ae9e64a7e28bc9e6b10b5e720d58f26f60375aa0270a7e023a01d7e99b"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 135,
+          "GD": 19,
+          "XOR": 67,
+          "XNOR": 40,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia_s1_a28_ad5_g135_gd19.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\clefia_s1\\clefia-s1-a28-ad5-g135-gd19-xx107-40.circ.txt",
+          "slp_sha256": "4a2ee630f76199e3b5284ad51712dccca44bf7e18d0d7ff391ca4f431a640de4"
+        }
+      ],
+      "old_points_dominated": [
+        [
+          28,
+          4,
+          138,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          4,
+          141,
+          18
+        ],
+        [
+          28,
+          5,
+          136,
+          20
+        ],
+        [
+          28,
+          5,
+          137,
+          19
+        ]
+      ],
+      "updated_a28_pareto": [
+        [
+          28,
+          4,
+          131,
+          23
+        ],
+        [
+          28,
+          4,
+          132,
+          22
+        ],
+        [
+          28,
+          4,
+          134,
+          21
+        ],
+        [
+          28,
+          4,
+          136,
+          20
+        ],
+        [
+          28,
+          4,
+          138,
+          19
+        ],
+        [
+          28,
+          4,
+          140,
+          18
+        ],
+        [
+          28,
+          5,
+          128,
+          26
+        ],
+        [
+          28,
+          5,
+          129,
+          24
+        ],
+        [
+          28,
+          5,
+          130,
+          20
+        ],
+        [
+          28,
+          5,
+          135,
+          19
+        ]
+      ]
+    },
+    "aria_s2": {
+      "existing_a28_pareto": [
+        [
+          28,
+          4,
+          134,
+          24
+        ],
+        [
+          28,
+          4,
+          135,
+          23
+        ],
+        [
+          28,
+          4,
+          137,
+          22
+        ],
+        [
+          28,
+          4,
+          138,
+          21
+        ],
+        [
+          28,
+          4,
+          139,
+          20
+        ],
+        [
+          28,
+          4,
+          141,
+          19
+        ],
+        [
+          28,
+          4,
+          142,
+          18
+        ],
+        [
+          28,
+          5,
+          129,
+          27
+        ],
+        [
+          28,
+          5,
+          130,
+          26
+        ],
+        [
+          28,
+          5,
+          132,
+          23
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ],
+        [
+          28,
+          5,
+          134,
+          21
+        ],
+        [
+          28,
+          5,
+          135,
+          20
+        ],
+        [
+          28,
+          5,
+          138,
+          19
+        ]
+      ],
+      "per_core_best": {
+        "bfe_a28_ad5_g127_gd21": {
+          "min_g": [
+            28,
+            5,
+            130,
+            24
+          ],
+          "min_gd": [
+            28,
+            5,
+            136,
+            19
+          ]
+        },
+        "bfe_a28_ad5_g135_gd17": {
+          "min_g": [
+            28,
+            5,
+            135,
+            23
+          ],
+          "min_gd": [
+            28,
+            5,
+            147,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g129_gd25": {
+          "min_g": [
+            28,
+            4,
+            133,
+            26
+          ],
+          "min_gd": [
+            28,
+            4,
+            145,
+            18
+          ]
+        },
+        "bfe_a28_ad4_g131_gd21": {
+          "min_g": [
+            28,
+            4,
+            136,
+            23
+          ],
+          "min_gd": [
+            28,
+            4,
+            145,
+            19
+          ]
+        }
+      },
+      "new_non_dominated_points": [
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 133,
+          "GD": 26,
+          "XOR": 68,
+          "XNOR": 37,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad4_g133_gd26.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad4-g133-gd26-xx105-37.circ.txt",
+          "slp_sha256": "5072f6628905722d7d89a5f2491c45f15006f0beeba88b22e3f215e0ce1593ab"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 136,
+          "GD": 22,
+          "XOR": 69,
+          "XNOR": 39,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad4_g136_gd22.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad4-g136-gd22-xx108-39.circ.txt",
+          "slp_sha256": "3bfe79bc5771af7a1cb000260cd40c33753caecb26ae06c3b6612a8dccf7ceb3"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 130,
+          "GD": 24,
+          "XOR": 66,
+          "XNOR": 36,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad5_g130_gd24.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad5-g130-gd24-xx102-36.circ.txt",
+          "slp_sha256": "f68ab203d1bb33e1ad355d939e36b802f7f65ad08e2bd4f3d159cba62acf674c"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 131,
+          "GD": 21,
+          "XOR": 65,
+          "XNOR": 38,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad5_g131_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad5-g131-gd21-xx103-38.circ.txt",
+          "slp_sha256": "b6a5f62f6d432110e22895e9adb701d77c9cedaafc0a531666159a2eedb86eba"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 134,
+          "GD": 20,
+          "XOR": 69,
+          "XNOR": 37,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad5_g134_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad5-g134-gd20-xx106-37.circ.txt",
+          "slp_sha256": "c6751d8655266d63d6c344ad3b757917ab8ca39e82c71bf71e5b76bbb3f64b93"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 136,
+          "GD": 19,
+          "XOR": 68,
+          "XNOR": 40,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria_s2_a28_ad5_g136_gd19.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2\\aria-s2-a28-ad5-g136-gd19-xx108-40.circ.txt",
+          "slp_sha256": "b9bb47bf8ea699159036b6900fd81781010de1b6bc46424bdbc73cf21f5a3744"
+        }
+      ],
+      "old_points_dominated": [
+        [
+          28,
+          4,
+          137,
+          22
+        ],
+        [
+          28,
+          5,
+          130,
+          26
+        ],
+        [
+          28,
+          5,
+          132,
+          23
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ],
+        [
+          28,
+          5,
+          134,
+          21
+        ],
+        [
+          28,
+          5,
+          135,
+          20
+        ],
+        [
+          28,
+          5,
+          138,
+          19
+        ]
+      ],
+      "updated_a28_pareto": [
+        [
+          28,
+          4,
+          133,
+          26
+        ],
+        [
+          28,
+          4,
+          134,
+          24
+        ],
+        [
+          28,
+          4,
+          135,
+          23
+        ],
+        [
+          28,
+          4,
+          136,
+          22
+        ],
+        [
+          28,
+          4,
+          138,
+          21
+        ],
+        [
+          28,
+          4,
+          139,
+          20
+        ],
+        [
+          28,
+          4,
+          141,
+          19
+        ],
+        [
+          28,
+          4,
+          142,
+          18
+        ],
+        [
+          28,
+          5,
+          129,
+          27
+        ],
+        [
+          28,
+          5,
+          130,
+          24
+        ],
+        [
+          28,
+          5,
+          131,
+          21
+        ],
+        [
+          28,
+          5,
+          134,
+          20
+        ],
+        [
+          28,
+          5,
+          136,
+          19
+        ]
+      ]
+    },
+    "aria_s2_inv": {
+      "existing_a28_pareto": [
+        [
+          28,
+          4,
+          132,
+          23
+        ],
+        [
+          28,
+          4,
+          133,
+          22
+        ],
+        [
+          28,
+          4,
+          135,
+          21
+        ],
+        [
+          28,
+          4,
+          137,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          4,
+          141,
+          18
+        ],
+        [
+          28,
+          5,
+          131,
+          25
+        ]
+      ],
+      "per_core_best": {
+        "bfe_a28_ad5_g127_gd21": {
+          "min_g": [
+            28,
+            5,
+            132,
+            22
+          ],
+          "min_gd": [
+            28,
+            5,
+            136,
+            20
+          ]
+        },
+        "bfe_a28_ad5_g135_gd17": {
+          "min_g": [
+            28,
+            5,
+            136,
+            21
+          ],
+          "min_gd": [
+            28,
+            5,
+            145,
+            18
+          ]
+        },
+        "bfe_a28_ad4_g129_gd25": {
+          "min_g": [
+            28,
+            4,
+            131,
+            23
+          ],
+          "min_gd": [
+            28,
+            4,
+            138,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g131_gd21": {
+          "min_g": [
+            28,
+            4,
+            133,
+            23
+          ],
+          "min_gd": [
+            28,
+            4,
+            136,
+            20
+          ]
+        }
+      },
+      "new_non_dominated_points": [
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 131,
+          "GD": 23,
+          "XOR": 77,
+          "XNOR": 26,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad4_g131_gd23.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad4-g131-gd23-xx103-26.circ.txt",
+          "slp_sha256": "b3511f11f88f77743068831781187fc56b9d8f158a94c9a30371e6207293fb68"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 132,
+          "GD": 22,
+          "XOR": 76,
+          "XNOR": 28,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad4_g132_gd22.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad4-g132-gd22-xx104-28.circ.txt",
+          "slp_sha256": "bd8c39595cbbf5c178f15bc4de70d9f11f9eb5099a852a682e9305ce679ce6fb"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 134,
+          "GD": 21,
+          "XOR": 80,
+          "XNOR": 26,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad4_g134_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad4-g134-gd21-xx106-26.circ.txt",
+          "slp_sha256": "2d63cccf3db245b900d6de223c9c05d95411722944019d3d9f64c33def1e18b6"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 136,
+          "GD": 20,
+          "XOR": 76,
+          "XNOR": 32,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad4_g136_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad4-g136-gd20-xx108-32.circ.txt",
+          "slp_sha256": "20e031d67b8df7121f69f4ee3ed35c8ad201c9c3a8fa8c34c565be4f41e586ee"
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 138,
+          "GD": 19,
+          "XOR": 88,
+          "XNOR": 22,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad4_g138_gd19.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad4-g138-gd19-xx110-22.circ.txt",
+          "slp_sha256": "aa1cfd0e36ec91114372a82041d0914933a738811d68c3182dac050d0fbf9379"
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 133,
+          "GD": 21,
+          "XOR": 64,
+          "XNOR": 41,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria_s2_inv_a28_ad5_g133_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\aria_s2_inv\\aria-s2-inv-a28-ad5-g133-gd21-xx105-41.circ.txt",
+          "slp_sha256": "131aa62c650fd2990f010f59bcd71d3ffc3a943cfb41640ad560094d7cfb1b47"
+        }
+      ],
+      "old_points_dominated": [
+        [
+          28,
+          4,
+          132,
+          23
+        ],
+        [
+          28,
+          4,
+          133,
+          22
+        ],
+        [
+          28,
+          4,
+          135,
+          21
+        ],
+        [
+          28,
+          4,
+          137,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          5,
+          131,
+          25
+        ]
+      ],
+      "updated_a28_pareto": [
+        [
+          28,
+          4,
+          131,
+          23
+        ],
+        [
+          28,
+          4,
+          132,
+          22
+        ],
+        [
+          28,
+          4,
+          134,
+          21
+        ],
+        [
+          28,
+          4,
+          136,
+          20
+        ],
+        [
+          28,
+          4,
+          138,
+          19
+        ],
+        [
+          28,
+          4,
+          141,
+          18
+        ],
+        [
+          28,
+          5,
+          133,
+          21
+        ]
+      ]
+    },
+    "camellia_s1": {
+      "existing_a28_pareto": [
+        [
+          28,
+          4,
+          137,
+          22
+        ],
+        [
+          28,
+          4,
+          138,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          4,
+          143,
+          18
+        ],
+        [
+          28,
+          5,
+          129,
+          27
+        ],
+        [
+          28,
+          5,
+          130,
+          25
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ],
+        [
+          28,
+          5,
+          135,
+          21
+        ],
+        [
+          28,
+          5,
+          136,
+          20
+        ],
+        [
+          28,
+          5,
+          139,
+          19
+        ]
+      ],
+      "per_core_best": {
+        "bfe_a28_ad5_g127_gd21": {
+          "min_g": [
+            28,
+            5,
+            128,
+            25
+          ],
+          "min_gd": [
+            28,
+            5,
+            134,
+            20
+          ]
+        },
+        "bfe_a28_ad5_g135_gd17": {
+          "min_g": [
+            28,
+            5,
+            134,
+            23
+          ],
+          "min_gd": [
+            28,
+            5,
+            140,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g129_gd25": {
+          "min_g": [
+            28,
+            4,
+            132,
+            24
+          ],
+          "min_gd": [
+            28,
+            4,
+            138,
+            19
+          ]
+        },
+        "bfe_a28_ad4_g131_gd21": {
+          "min_g": [
+            28,
+            4,
+            135,
+            22
+          ],
+          "min_gd": [
+            28,
+            4,
+            140,
+            18
+          ]
+        }
+      },
+      "new_non_dominated_points": [
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 132,
+          "GD": 24,
+          "XOR": 70,
+          "XNOR": 34,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g132_gd24.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g132-gd24-xx104-34.circ.txt",
+          "slp_sha256": "9f557e2f3810a2b9c1b88c7259a0f71625c4e301a0318b78a3221bef25e5de76",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g132_gd24.slp",
+              "sha256": "fce71f527fd45341192642eb8558ff77115519f6fcd8724ea9a7a2cb447b463e",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g132_gd24.slp",
+              "sha256": "b51d57ab97c453d1ccaa721183b40f55693e10060a60c30892e2325aaab5d43e",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g132_gd24.slp",
+              "sha256": "fd0cb0fabda37a6a4286bf645fdc9703e90c0ba8f3bf62890b19b43792cfa156",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 133,
+          "GD": 22,
+          "XOR": 76,
+          "XNOR": 29,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g133_gd22.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g133-gd22-xx105-29.circ.txt",
+          "slp_sha256": "5723ca2bd94aa9eebb34c801880df18244d973191036483a7b1c019c5ac62ab7",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g133_gd22.slp",
+              "sha256": "e04dea04865fc8e64847d1ca0931d5d110ce17399ee20f211901125ae7bbee18",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g133_gd22.slp",
+              "sha256": "30257c3fb6ae16064e29d405a87d63e1629ede79fe74ff15e0a7c475f4da4710",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g133_gd22.slp",
+              "sha256": "7ef51e9b43e4d05c28d1ef255cbc195b87deefca50215016909e08164c6123a9",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 135,
+          "GD": 21,
+          "XOR": 74,
+          "XNOR": 33,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g129_gd25",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g135_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g135-gd21-xx107-33.circ.txt",
+          "slp_sha256": "6519e1aaa5523c84c707a6983fcd641156496be9125c4dc6b49750696d1b2c0e",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g135_gd21.slp",
+              "sha256": "6b1f0fe937a5b20227d0fcba60e682781c7dfee37519811610579c0f8383e16f",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g135_gd21.slp",
+              "sha256": "c1005bd1ef29c76d52a5696371548c1fe4ce1236e76ea1e551294044f2bf3d80",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g135_gd21.slp",
+              "sha256": "3b88a5bbca854da8feb20f85303c716df9fbbde0166ef73e497bde1473cf18ba",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 136,
+          "GD": 20,
+          "XOR": 74,
+          "XNOR": 34,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g136_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g136-gd20-xx108-34.circ.txt",
+          "slp_sha256": "cf5a488c9a9ca472eeb6e8399c9bc1e633ee29fcb07edcb8ea428a50c30efb17",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g136_gd20.slp",
+              "sha256": "4454d3a6f45f72a10ded3a8fadc287586a05e3cf1d868b9f91d5ae42a152a3aa",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g136_gd20.slp",
+              "sha256": "823011c5bb5301316f8b0fc41bac540c66988a636c0dafb58079644209c7f767",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g136_gd20.slp",
+              "sha256": "4754372ab5c7d51cfc5172c384859c5a5cbc8799f1b5de6ac60274a1fc0589a0",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 137,
+          "GD": 19,
+          "XOR": 75,
+          "XNOR": 34,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g137_gd19.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g137-gd19-xx109-34.circ.txt",
+          "slp_sha256": "0850348bab9222335eafa868734f8c893331b5fb8fa9b787c550ad48de99960c",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g137_gd19.slp",
+              "sha256": "d9418aa7dbcb15d6274064cd091078a9201629609faa98fe2501e404207dcea1",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g137_gd19.slp",
+              "sha256": "1090a1ea97a4a40118a158b82dd19b5e8c2c8af21aaecf22c295ade19a0f97c4",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g137_gd19.slp",
+              "sha256": "182cf25bc5fd28d8a37b729ef769a263c957c522b0a39e0b3eea65435ff09ab2",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 4,
+          "G": 140,
+          "GD": 18,
+          "XOR": 79,
+          "XNOR": 33,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad4_g131_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad4_g140_gd18.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad4-g140-gd18-xx112-33.circ.txt",
+          "slp_sha256": "cffa184288ff5ad5622148d5f678934c39925c848cae2991e1b79901c7a38b5b",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad4_g140_gd18.slp",
+              "sha256": "e45b7159fee0c9d93254cd7cafeb411113045ccaeea99e11af5f0890998659f4",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad4_g140_gd18.slp",
+              "sha256": "71b16c937035ea080472f2c6bb15cb1027a8c74e44957ccd6d9adea701ba43de",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad4_g140_gd18.slp",
+              "sha256": "91a4a67c48fcbf005f8775010030c52390e17aee09ec55808e7667d32b1a4226",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 128,
+          "GD": 25,
+          "XOR": 61,
+          "XNOR": 39,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad5_g128_gd25.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad5-g128-gd25-xx100-39.circ.txt",
+          "slp_sha256": "386ab3b067cbe19e6fdb5fd70e78c7b70750fad6f6c6658eb19c05000f4d7945",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad5_g128_gd25.slp",
+              "sha256": "936544cf70e2ef5a2807f3f9960048bd39e85952f553a880f522d71e57266e43",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad5_g128_gd25.slp",
+              "sha256": "24d6b3599e6c9bcb3e82de98477b6f1aef35850000f90473605712f47638d2a8",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad5_g128_gd25.slp",
+              "sha256": "2d9abb47f13eef5942f9bb224a031356771363287dbdb5c4b177e4551b07cd48",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 129,
+          "GD": 23,
+          "XOR": 66,
+          "XNOR": 35,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad5_g129_gd23.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad5-g129-gd23-xx101-35.circ.txt",
+          "slp_sha256": "a591625cb2eb810740e3b805e8b34b0dbf7a3d8ac70c37cde618ad0f473ca1e6",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad5_g129_gd23.slp",
+              "sha256": "06d16eacd6e5e2386925afa491878ba25695770daaea6958e30bb7519e16518d",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad5_g129_gd23.slp",
+              "sha256": "940e35dab9e5d18d686e6f1d74259767246a63911eb8acd902fcc7918aea9f4f",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad5_g129_gd23.slp",
+              "sha256": "f4e17da38259ba350ab3022224cc61b304a1c73fdd7cb7a2015315f0e48d5d80",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 130,
+          "GD": 22,
+          "XOR": 68,
+          "XNOR": 34,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad5_g130_gd22.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad5-g130-gd22-xx102-34.circ.txt",
+          "slp_sha256": "36b29feedd758c2ae12de71f1a1af50fefbb029462aa898367c0b1f3211053ac",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad5_g130_gd22.slp",
+              "sha256": "f2466b6801135fc2aa97a1a811b3ad8ef3e13aa0d2fb024c0a57326d858dfa5e",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad5_g130_gd22.slp",
+              "sha256": "bdc5e363d0a3217f09d4a0244a5a6b994a3bf688d1d91bd73d694b7db4bac5cc",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad5_g130_gd22.slp",
+              "sha256": "d90347cd9de8aa5a8b28203544a7b4a7292e3cf7cb4cfb7cb80711ed63a70aac",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 131,
+          "GD": 21,
+          "XOR": 64,
+          "XNOR": 39,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad5_g131_gd21.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad5-g131-gd21-xx103-39.circ.txt",
+          "slp_sha256": "f1eb6a069587a3c347fbb0f5ff3dfc18bf149b0514b3bd2a671cb00731534855",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad5_g131_gd21.slp",
+              "sha256": "66f3783e6e504b12d6d7af93c9ed551041952736d6c04100921c49cb28a34f3b",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad5_g131_gd21.slp",
+              "sha256": "85a1b9c6269012c6176279b05563579383162418a0e8eea69669cd8fc3d9b232",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad5_g131_gd21.slp",
+              "sha256": "886d8914ae31562bb4a51e6eff07f5eb3a53514513a49a5da91a0cd0f4365734",
+              "status": "PASS"
+            }
+          }
+        },
+        {
+          "A": 28,
+          "AD": 5,
+          "G": 134,
+          "GD": 20,
+          "XOR": 69,
+          "XNOR": 37,
+          "NOT": 0,
+          "source_core": "bfe_a28_ad5_g127_gd21",
+          "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s1_a28_ad5_g134_gd20.slp",
+          "circ_txt": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia-s1-a28-ad5-g134-gd20-xx106-37.circ.txt",
+          "slp_sha256": "d8926adcceea5ac6bdc68f9fa6deb116e7aa3066639a4a1e3a5646929bf745cb",
+          "camellia_rotations": {
+            "camellia_s2": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s2_a28_ad5_g134_gd20.slp",
+              "sha256": "2be8810769385fd2339a3a5b2e9d06e31e02e1a064f30af4e376ce091f0ae4fc",
+              "status": "PASS"
+            },
+            "camellia_s3": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s3_a28_ad5_g134_gd20.slp",
+              "sha256": "b2f6387fd57e393e5f6588d2b6ead5056f4eb809b18c3c0b95e7ffcbbb3d04f6",
+              "status": "PASS"
+            },
+            "camellia_s4": {
+              "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\sbox_28and_audit\\new_pareto\\camellia_s1\\camellia_s4_a28_ad5_g134_gd20.slp",
+              "sha256": "4ac547f3fae5255d6a50a86b9abdafaa8a4b00a8aa23a92761e48bec4257d897",
+              "status": "PASS"
+            }
+          }
+        }
+      ],
+      "old_points_dominated": [
+        [
+          28,
+          4,
+          137,
+          22
+        ],
+        [
+          28,
+          4,
+          138,
+          20
+        ],
+        [
+          28,
+          4,
+          140,
+          19
+        ],
+        [
+          28,
+          4,
+          143,
+          18
+        ],
+        [
+          28,
+          5,
+          129,
+          27
+        ],
+        [
+          28,
+          5,
+          130,
+          25
+        ],
+        [
+          28,
+          5,
+          133,
+          22
+        ],
+        [
+          28,
+          5,
+          135,
+          21
+        ],
+        [
+          28,
+          5,
+          136,
+          20
+        ],
+        [
+          28,
+          5,
+          139,
+          19
+        ]
+      ],
+      "updated_a28_pareto": [
+        [
+          28,
+          4,
+          132,
+          24
+        ],
+        [
+          28,
+          4,
+          133,
+          22
+        ],
+        [
+          28,
+          4,
+          135,
+          21
+        ],
+        [
+          28,
+          4,
+          136,
+          20
+        ],
+        [
+          28,
+          4,
+          137,
+          19
+        ],
+        [
+          28,
+          4,
+          140,
+          18
+        ],
+        [
+          28,
+          5,
+          128,
+          25
+        ],
+        [
+          28,
+          5,
+          129,
+          23
+        ],
+        [
+          28,
+          5,
+          130,
+          22
+        ],
+        [
+          28,
+          5,
+          131,
+          21
+        ],
+        [
+          28,
+          5,
+          134,
+          20
+        ]
+      ]
+    }
+  }
+}

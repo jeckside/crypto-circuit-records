@@ -1,0 +1,51 @@
+# Campaign A: 20 workers on 24-thread machine (80% depth-5 strict, 20% depth-6 repair per map)
+# Restart timers intentionally left untouched (profiles = ["default", "large"]).
+[campaign]
+name = "d5-khazad-foxmu8-20w"
+seed = 20261212
+duration = "60m"
+profiles = ["default", "large"]
+sharing = "pull"
+
+[set]
+"sharing.scope" = "group"
+
+[[workers]]
+name = "khazad-strict"
+target = "khazad"
+count = 8
+objective = "gates"
+depth_cap = 5
+seeds = ["best/khazad-485.json", "best/khazad-485.json", "best/khazad-485.json", "seeds/khazad-491.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "khazad-repair"
+target = "khazad"
+count = 2
+objective = "gates"
+depth_cap = 5
+seeds = ["best/khazad-485.json", "best/khazad-485.json", "best/khazad-485.json", "seeds/khazad-491.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1
+
+[[workers]]
+name = "foxmu8-strict"
+target = "fox-mu8"
+count = 8
+objective = "gates"
+depth_cap = 5
+seeds = ["best/foxmu8-638.json", "best/foxmu8-638.json", "best/foxmu8-638.json", "seeds/foxmu8-640.json"]
+[workers.set]
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "foxmu8-repair"
+target = "fox-mu8"
+count = 2
+objective = "gates"
+depth_cap = 5
+seeds = ["best/foxmu8-638.json", "best/foxmu8-638.json", "best/foxmu8-638.json", "seeds/foxmu8-640.json"]
+[workers.set]
+"objective.soft_depth_slack" = 1

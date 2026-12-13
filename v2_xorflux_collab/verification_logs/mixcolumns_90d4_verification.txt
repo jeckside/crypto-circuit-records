@@ -1,0 +1,36 @@
+=== verify_circuit_independent.py (mixcolumns_90d4_high_cp_fanout.slp) ===
+{
+  "model": "d-XOR",
+  "rows": 32,
+  "cols": 32,
+  "gates": 90,
+  "output_depth": 4,
+  "all_wire_depth": 4,
+  "status": "PASS",
+  "circuit_sha256": "728653266866055e4ac7268a7733f119ca47eeb0f320e766f2388aaebacd12ec",
+  "spec_sha256": "7215e8db3bce8367d3810f2cd013c41b935994adcc7b5765b8d76bc369eb8668"
+}
+
+=== independent Verilog-2001 sim (mixcolumns_90d4_high_cp_fanout.v) ===
+{"verilog_file": "mixcolumns_90d4_high_cp_fanout.v", "xor_ops": 90, "vectors_checked": 10034, "status": "PASS"}
+
+=== verify_circuit_independent.py (mixcolumns_90d4_low_cp_fanout.slp) ===
+{
+  "model": "d-XOR",
+  "rows": 32,
+  "cols": 32,
+  "gates": 90,
+  "output_depth": 4,
+  "all_wire_depth": 4,
+  "status": "PASS",
+  "circuit_sha256": "83b6ce485b9cd17488ef8e1377396bddaeb705e2251ba8d1e5f58fcf1dd224b3",
+  "spec_sha256": "7215e8db3bce8367d3810f2cd013c41b935994adcc7b5765b8d76bc369eb8668"
+}
+
+=== independent Verilog-2001 sim (mixcolumns_90d4_low_cp_fanout.v) ===
+{"verilog_file": "mixcolumns_90d4_low_cp_fanout.v", "xor_ops": 90, "vectors_checked": 10034, "status": "PASS"}
+
+=== Joe circuits/check.py ===
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\mixcolumns_90d4\_joe_check_dir\mixcolumns_90d4_high_cp_fanout-xor90-depth4.circ.txt
+ok   C:\SCIENCE\crypto_circuit_record\joe_collab\mixcolumns_90d4\_joe_check_dir\mixcolumns_90d4_low_cp_fanout-xor90-depth4.circ.txt
+2/2 circuits ok (linear 2/2, Boolean 0/0)
