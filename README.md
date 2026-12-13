@@ -10,6 +10,7 @@ Added [`v2_xorflux_collab/`](v2_xorflux_collab/README.md) with explicit attribut
 - **17 Mid/High-Depth Classical `g-XOR` Pareto Circuits (`d = 4..18`):** Kraft/Huffman Tree-Rebalancing + Value-Set + CaDiCaL195 SAT seeds plus a 5-minute `XORFlux` v8 strict pass (-120 additional gates across all 8 `d = 6..11` targets), including `Khazad 376@9, 353@10, 345@11, 340@14`, `FOX MU8 558@6, 518@7, 506@8, 501@9, 500@10`, `Grostl 377@8, 355@10, 349@14`, `Whirlpool 401@6, 391@8, 390@9`, `FOX MU4 134@4`, and `Whirlwind M1 170@18`.
 - **35 Verified ISO/IEC S-Box Improvements Across Both Passes (32 Mutually Non-Dominated After Merging, `#NOT = 0`):** 2,040-automorphism transfer of Joe's `bfe51b5` 28-AND cores + flagship deep polish (`SM4 32/7/108/26`, `CLEFIA S1 28/5/129/20`, `Camellia S1-S4 28/5/128/25`, `ARIA S2 28/5/131/21`, `ARIA S2^-1 28/4/131/23 & 134/20`), plus **17 `BoolFlux`-verified SM4 Pareto seeds**.
 - **Controlled AES MixColumns `90@4` Hardware Pair:** `0.221382 ns` vs `0.182049 ns` Nangate45 (`+21.6%`, `+25.9%` SKY130HD) in `.circ.txt`, `.slp`, and Verilog-2001 (`.v`).
+- **Full Solver Source Code ([`solvers/`](solvers/README.md)):** zero-dependency Rust crates (`rust_solver`, `mc90_hunter`, `kraft_huffman_sat_engine/rust_engine`) plus Python tower-field transfer and CaDiCaL SAT-LNS scripts (`sbox_transfer_and_sat`, `kraft_huffman_sat_engine/scripts`).
 - **One-command `v2.0.0` verifier:** `python v2_xorflux_collab/verify_v2.py` (checks all SHA-256 digests + 28/28 linear circuits + 85/85 S-box circuits).
 
 ---
