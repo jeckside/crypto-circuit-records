@@ -1,8 +1,17 @@
 # Solver Source Code
 
-Open-source release of our synthesis and optimization engines behind `v1.0.0` and `v2.0.0`. All three Rust crates have **zero external dependencies** and build cleanly with standard `cargo build --release`.
+Open-source release of our synthesis and optimization engines behind `v1.0.0`, `v2.0.0`, and **`v3.0.0`**. All four Rust crates have **zero external C/C++ dependencies** and build cleanly with standard `cargo build --release`.
 
 ## Components
+
+0. **`hyperflux_v3/` (`v3.0.0` Next-Generation Engines — Pure-Rust AVX2 `HyperFlux v23b` + Exact CP-SAT / 256-Bit ODC Python Suite, see [`hyperflux_v3/README.md`](hyperflux_v3/README.md)):**
+   - **`hyperflux_rs/`** (8 zero-warning Rust binaries): `hyperflux` (`v23b`, `5.7×–16.7×` faster than `XORFlux v9` C++17, `G35` global pivot-hoisting + `G43` exact `R(u₁) ∩ R(u₂)` FO1/FO2 collision engine), `sl_reduce_beam` (`G34v2` two-sided `SL × SL` beam), `gxor_beam` (`G37`), `quotient_rnbp` (`G32-v3` `Aut(M)` quotient), `quotient_hf`, `xiang_bp`, `half_dag_rnbp`, `tensor_flip_v2`.
+   - **`python_engines/`**: `G1` Rectangular Tellegen 255-universe exact CP-SAT (`Kuznyechik 168@7..165@20`), `G2` `Aut(M)` quotient, `G3`/`G18` Super-Bank Column-Generation, `G23` 255-universe S-box zone CP-SAT, `G38-v2` Zero-AD-Constraint multi-zone CP-SAT, `G39`/`G45-v2` Exact 256-Bit ODC S-box engine (`CLEFIA S1 → 103`, `AES 28-AND → 124`, `SM4 → 106 & 127`, `Whirlpool S-Box → 105`), `G41/G47` 2,040-automorphism conjugator, and controlled equal-CPU A/B benchmark harnesses.
+   - Build:
+     ```bash
+     cd solvers/hyperflux_v3/hyperflux_rs
+     cargo build --release
+     ```
 
 1. **`rust_solver/` (`crypto_circuit_hunter`, pure Rust):**
    - Multi-threaded linear `g-XOR` / `d-XOR` / `s-XOR` optimizer (`vset`, `rr_vset`, `lns`, `dual_lns`, `hyper_opt`, `pincer_opt`, `constructive`) and zero-`NOT` S-box optimizer (`sbox_opt`, `sbox --squeeze`).

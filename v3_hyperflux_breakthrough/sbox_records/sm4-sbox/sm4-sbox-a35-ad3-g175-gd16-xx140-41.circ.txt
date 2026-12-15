@@ -1,0 +1,215 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G9I-G5B-aes-invsbox-aut1770
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % sm4-sbox-a35-ad3-g175-gd16-xx140-41 8 8   % sm4-sbox; 8-bit S-box; zero-NOT {AND, XOR, XNOR}
+
+## Circuit
+begin circuit sm4-sbox-a35-ad3-g175-gd16-xx140-41
+
+  % Tally of gates (175): 35 AND; 99 XOR; 41 XNOR; 0 NOT
+  % Multiplicative depth 3
+  % Gate depth 16
+  % Gates per gate level: 12 10 14 7 8 9 14 21 14 12 15 12 5 8 9 5
+
+Inputs: U0:U7
+Outputs: S0:S7
+Internal: t1:t167
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 U0 U1
+XOR t2 U2 U4
+XOR t3 U2 U5
+XOR t4 U3 U5
+XNOR t5 U4 U5
+XOR t6 U0 U6
+XOR t7 U2 U6
+XNOR t8 U3 U6
+XNOR t9 U0 U7
+XNOR t10 U1 U7
+XOR t11 U5 U7
+XNOR t12 U0 U5
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t13 U3 t3
+XNOR t14 t1 t5
+XNOR t15 U2 t5
+XOR t16 t5 t6
+XNOR t17 U3 t10
+XOR t18 t6 t10
+XNOR t19 t7 t10
+XNOR t20 U2 t6
+XOR t21 U6 t3
+XOR t22 U0 t12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t23 U0 t13
+XNOR t24 U1 t13
+XNOR t25 t11 t18
+XOR t26 U5 t17
+XNOR t27 U7 t13
+XOR t28 t15 t17
+XNOR t29 U4 t18
+XNOR t30 U3 t16
+AND t31 t14 t19
+AND t32 t5 t15
+AND t33 t3 t18
+AND t34 t8 t16
+AND t35 t9 t15
+AND t36 t10 t17
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t37 t4 t31
+XOR t38 t33 t34
+AND t39 t22 t24
+AND t40 t20 t23
+AND t41 t9 t25
+AND t42 t5 t25
+AND t43 t26 t27
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t44 t23 t39
+XOR t45 t25 t39
+XNOR t46 t10 t39
+XOR t47 t2 t40
+XOR t48 t37 t40
+XOR t49 t32 t41
+XOR t50 t38 t39
+XOR t51 t35 t43
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XNOR t52 t38 t48
+XOR t53 t45 t47
+XOR t54 t44 t48
+XOR t55 t45 t48
+XOR t56 t46 t48
+XOR t57 t36 t49
+XOR t58 t41 t44
+XOR t59 t42 t49
+XOR t60 t43 t49
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR t61 t24 t52
+XOR t62 t15 t52
+XOR t63 t21 t52
+XOR t64 t30 t52
+XNOR t65 t11 t52
+XOR t66 t32 t53
+XOR t67 t34 t53
+XOR t68 t28 t58
+XOR t69 t46 t57
+XNOR t70 t50 t60
+XOR t71 t54 t60
+XNOR t72 t55 t60
+XNOR t73 t56 t60
+XOR t74 t51 t59
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XNOR t75 t62 t66
+XNOR t76 t26 t65
+XNOR t77 t20 t61
+XOR t78 U7 t61
+XOR t79 t26 t62
+XNOR t80 t27 t63
+XOR t81 t67 t69
+XOR t82 t65 t69
+XNOR t83 t17 t70
+XOR t84 t51 t69
+XNOR t85 t24 t71
+XOR t86 t29 t73
+XNOR t87 t19 t72
+XOR t88 t11 t71
+XOR t89 t28 t72
+XOR t90 t68 t74
+XOR t91 t67 t74
+AND t92 t52 t72
+AND t93 t62 t70
+AND t94 t64 t73
+AND t95 t63 t71
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t96 t4 t77
+XOR t97 t82 t89
+XOR t98 t2 t83
+XOR t99 t82 t90
+XOR t100 t59 t92
+XOR t101 t75 t95
+XOR t102 t94 t95
+AND t103 t89 t90
+AND t104 t77 t86
+AND t105 t76 t88
+AND t106 t78 t87
+AND t107 t80 t85
+AND t108 t79 t83
+XOR t109 t84 t93
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR t110 t91 t101
+XNOR t111 t97 t103
+XOR t112 t81 t104
+XOR t113 t100 t104
+XOR t114 t102 t105
+XOR t115 t94 t106
+XOR t116 t100 t107
+XOR t117 t101 t108
+AND t118 t97 t98
+AND t119 t96 t99
+XOR t120 t81 t100
+XOR t121 t105 t109
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t122 t102 t110
+XNOR t123 t101 t114
+XOR t124 t92 t114
+XOR t125 t112 t114
+XOR t126 t106 t110
+XOR t127 t112 t115
+XNOR t128 t75 t116
+XOR t129 t93 t116
+XNOR t130 t115 t117
+XOR t131 t111 t118
+XNOR t132 t111 t119
+XNOR t133 t118 t119
+XNOR t134 t113 t121
+XNOR t135 t115 t121
+XOR t136 t108 t120
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XOR t137 t93 t122
+XOR t138 t127 t129
+XOR t139 t108 t129
+AND t140 t128 t133
+AND t141 t124 t131
+AND t142 t123 t133
+AND t143 t131 t134
+AND t144 t132 t135
+AND t145 t125 t132
+AND t146 t130 t131
+AND t147 t133 t136
+AND t148 t126 t132
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t149 t140 t142
+AND t150 t133 t138
+AND t151 t131 t137
+AND t152 t132 t139
+XOR t153 t143 t145
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XOR t154 t148 t149
+XOR t155 t141 t149
+XOR t156 t144 t150
+XOR t157 t145 t150
+XOR t158 t147 t151
+XOR t159 t145 t152
+XOR t160 t147 t152
+XOR t161 t142 t152
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XOR t162 t140 t155
+XOR t163 t154 t156
+XOR S4 t154 t157
+XOR t164 t140 t158
+XOR t165 t150 t158
+XOR t166 t143 t160
+XOR t167 t146 t160
+XNOR S0 t154 t159
+XOR S5 t157 t161
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XNOR S7 t153 t164
+XOR S2 t162 t165
+XNOR S3 t155 t167
+XNOR S6 S4 t166
+XNOR S1 t163 t167
+end SLP
+end circuit sm4-sbox-a35-ad3-g175-gd16-xx140-41

@@ -1,0 +1,92 @@
+[
+  {
+    "map": "aes-mixcolumns",
+    "g37_g": 107,
+    "g37_d": 3,
+    "g37_cpu_s": 0.016,
+    "xb_g": 99,
+    "xb_d": 5,
+    "xb_cpu_s": 0.625,
+    "delta": 8
+  },
+  {
+    "map": "aes-invmixcolumns",
+    "g37_g": 159,
+    "g37_d": 8,
+    "g37_cpu_s": 0.062,
+    "xb_g": 129,
+    "xb_d": 31,
+    "xb_cpu_s": 0.781,
+    "delta": 30
+  },
+  {
+    "map": "aes-mc-invmc-combined",
+    "g37_g": 209,
+    "g37_d": 7,
+    "g37_cpu_s": 0.25,
+    "xb_g": 154,
+    "xb_d": 11,
+    "xb_cpu_s": 4.391,
+    "delta": 55
+  },
+  {
+    "map": "khazad",
+    "g37_g": 502,
+    "g37_d": 9,
+    "g37_cpu_s": 0.891,
+    "xb_g": 493,
+    "xb_d": 9,
+    "xb_cpu_s": 6.078,
+    "delta": 9
+  },
+  {
+    "map": "grostl",
+    "g37_g": 479,
+    "g37_d": 7,
+    "g37_cpu_s": 0.922,
+    "xb_g": 464,
+    "xb_d": 8,
+    "xb_cpu_s": 5.062,
+    "delta": 15
+  },
+  {
+    "map": "whirlpool-maelstrom",
+    "g37_g": 469,
+    "g37_d": 6,
+    "g37_cpu_s": 0.531,
+    "xb_g": 463,
+    "xb_d": 6,
+    "xb_cpu_s": 3.406,
+    "delta": 6
+  },
+  {
+    "map": "fox-mu8",
+    "g37_g": 595,
+    "g37_d": 7,
+    "g37_cpu_s": 0.953,
+    "xb_g": 574,
+    "xb_d": 10,
+    "xb_cpu_s": 6.734,
+    "delta": 21
+  },
+  {
+    "map": "bkl16-8x8-gf256",
+    "g37_g": 497,
+    "g37_d": 5,
+    "g37_cpu_s": 0.438,
+    "xb_g": 495,
+    "xb_d": 5,
+    "xb_cpu_s": 3.281,
+    "delta": 2
+  },
+  {
+    "map": "aria",
+    "g37_g": 392,
+    "g37_d": 4,
+    "g37_cpu_s": 0.609,
+    "xb_g": 391,
+    "xb_d": 5,
+    "xb_cpu_s": 2.281,
+    "delta": 1
+  }
+]

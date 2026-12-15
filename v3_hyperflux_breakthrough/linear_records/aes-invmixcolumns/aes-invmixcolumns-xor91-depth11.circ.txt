@@ -1,0 +1,105 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+% V3 Ping-Pong Campaign (2026-12-14): aes-invmixcolumns 91@11
+% Provenance: wave2c_primal_v9:aes-invmixcolumns-p2c-c14-00
+% Exported by xorflux; not a NIST-issued circuit.
+begin circuit aes-invmixcolumns
+% Linear target matrix SHA-256: 7a3774b642e7c92bfaea20e6c1b379c3f4f0f389592f0ab26d089745e40f94a3
+% Gates: 91 XOR; output depth: 11
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t0:t58
+GateSyntax: GateName Output Inputs
+begin SLP
+XOR t0 x0 x8
+XOR t1 x3 x11
+XOR t2 x7 x15
+XOR t3 x2 x18
+XOR t4 x5 x21
+XOR t5 x13 x22
+XOR t6 x15 x23
+XOR t7 x0 x24
+XOR t8 x9 x25
+XOR t9 x2 x26
+XOR t10 x10 x26
+XOR t11 x3 x27
+XOR t12 x12 x28
+XOR t13 x22 x30
+XOR t14 t0 x16
+XOR t15 t1 x19
+XOR t16 x16 t7
+XOR t17 x17 t8
+XOR t18 x20 t12
+XOR t19 t4 x29
+XOR t20 x14 t13
+XOR t21 t2 x31
+XOR t22 x1 t17
+XOR t23 t0 t17
+XOR t24 t15 x27
+XOR t25 x4 t18
+XOR t26 t5 t19
+XOR t27 x23 t21
+XOR t28 t3 t22
+XOR t29 t22 t10
+XOR t30 t4 t25
+XOR t31 x6 t26
+XOR t32 t26 t20
+XOR t33 x8 t27
+XOR t34 t12 t27
+XOR t35 x10 t28
+XOR t36 t1 t28
+XOR t37 t29 t11
+XOR t38 x13 t30
+XOR t39 t2 t31
+XOR t40 t30 t13
+XOR t41 t6 t32
+XOR t42 t8 t33
+XOR t43 t24 t34
+XOR t44 t7 t39
+XOR t45 t37 t39
+XOR y8 t16 t41
+XOR y1 t23 t41
+XOR t46 t36 t41
+XOR t47 t16 t42
+XOR t48 x21 t43
+XOR y23 t40 t21
+XOR t49 t41 t27
+XOR y0 t14 t44
+XOR t50 x25 t44
+XOR t51 x28 t45
+XOR t52 t39 t46
+XOR y4 t18 t46
+XOR t53 t9 t47
+XOR t54 t38 t48
+XOR y16 t44 t33
+XOR y15 t41 y23
+XOR y24 t14 t49
+XOR y25 t22 t50
+XOR y28 t25 t51
+XOR t55 t50 y1
+XOR t56 t24 t52
+XOR t57 t51 y4
+XOR t58 t15 t53
+XOR y7 t39 y15
+XOR y6 t20 t54
+XOR y26 t35 t55
+XOR y29 t38 t57
+XOR y27 t58 t49
+XOR y13 t19 t57
+XOR y31 y7 t49
+XOR y9 y25 t47
+XOR y3 t45 t58
+XOR y12 y28 t43
+XOR y22 t31 y6
+XOR y19 t56 y27
+XOR y10 t29 y26
+XOR y30 t40 y22
+XOR y2 y26 t53
+XOR y17 t55 y9
+XOR y5 y13 t54
+XOR y11 t52 y3
+XOR y20 t57 y12
+XOR y18 t28 y2
+XOR y14 t32 y30
+XOR y21 t30 y5
+end SLP
+end circuit

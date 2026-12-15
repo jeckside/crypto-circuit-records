@@ -1,0 +1,314 @@
+[
+  {
+    "case": "tree_aes_comb@6",
+    "map": "aes-mc-invmc-combined",
+    "cap": 6,
+    "threads": 1,
+    "dual": false,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.119,
+        "cpu_s": 8.984,
+        "props": 352959,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.02s threads=1 total_props=352959 (29363.7 props/s/core) | r1=348518/59965/228 r2=1618/32/0 lns=1808/1316/4 sdual=814/250/9 exp=201/114 slack=4 relink_w=0",
+        "gates": 159,
+        "depth": 6,
+        "props_per_cpu_s": 39287.5
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.082,
+        "cpu_s": 8.25,
+        "props": 296689,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.03s threads=1 total_props=296689 (24661.4 props/s/core) | r1=292659/50970/217 r2=1307/35/1 lns=1528/1051/2 sdual=539/174/4 mcut=472/348/0 ruin=94/13 exp=90/64 slack=7 relink_w=0",
+        "gates": 145,
+        "depth": 6,
+        "props_per_cpu_s": 35962.3
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.057,
+        "cpu_s": 11.391,
+        "props": 430310,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.01s threads=1 total_props=430310 (35816.7 props/s/core) | r1=420772/64878/238 quad=3430/404/2 r2=2072/29/0 lns=2063/1588/2 sdual=780/228/2 mcut=815/668/1 pp=90/0/0 ruin=155/25 exp=133/101 slack=7 relink_w=0",
+        "gates": 156,
+        "depth": 6,
+        "props_per_cpu_s": 37776.3
+      }
+    }
+  },
+  {
+    "case": "tree_khazad@5",
+    "map": "khazad",
+    "cap": 5,
+    "threads": 1,
+    "dual": false,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.08,
+        "cpu_s": 9.75,
+        "props": 354044,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.01s threads=1 total_props=354044 (29486.0 props/s/core) | r1=350832/37728/135 r2=1329/5/0 lns=1277/753/0 sdual=558/153/10 exp=48/11 slack=5 relink_w=0",
+        "gates": 663,
+        "depth": 5,
+        "props_per_cpu_s": 36312.2
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.07,
+        "cpu_s": 10.031,
+        "props": 323840,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.02s threads=1 total_props=323840 (26952.3 props/s/core) | r1=320530/36579/128 r2=1207/3/0 lns=1269/779/0 sdual=481/136/1 mcut=291/266/0 ruin=19/1 exp=43/6 slack=5 relink_w=0",
+        "gates": 675,
+        "depth": 5,
+        "props_per_cpu_s": 32283.9
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.18,
+        "cpu_s": 9.656,
+        "props": 313855,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.05s threads=1 total_props=313855 (26055.0 props/s/core) | r1=308813/32964/138 quad=2110/389/3 r2=1109/0/0 lns=1129/709/3 sdual=438/124/5 mcut=209/155/0 pp=4/0/0 ruin=3/0 exp=40/10 slack=8 relink_w=0",
+        "gates": 659,
+        "depth": 5,
+        "props_per_cpu_s": 32503.6
+      }
+    }
+  },
+  {
+    "case": "tree_fox-mu8@5",
+    "map": "fox-mu8",
+    "cap": 5,
+    "threads": 1,
+    "dual": false,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.242,
+        "cpu_s": 6.953,
+        "props": 207358,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.01s threads=1 total_props=207358 (17258.7 props/s/core) | r1=205455/28672/103 r2=750/0/0 lns=794/472/1 sdual=330/111/5 exp=29/6 slack=6 relink_w=0",
+        "gates": 695,
+        "depth": 5,
+        "props_per_cpu_s": 29822.8
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.256,
+        "cpu_s": 7.0,
+        "props": 203520,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.04s threads=1 total_props=203520 (16899.6 props/s/core) | r1=201444/26648/101 r2=720/3/0 lns=826/403/1 sdual=343/109/6 mcut=149/105/0 ruin=11/0 exp=27/5 slack=6 relink_w=0",
+        "gates": 696,
+        "depth": 5,
+        "props_per_cpu_s": 29074.3
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.28,
+        "cpu_s": 9.922,
+        "props": 338943,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.02s threads=1 total_props=338943 (28192.9 props/s/core) | r1=333589/41596/119 quad=2295/416/4 r2=1151/3/0 lns=1171/690/0 sdual=477/174/7 mcut=209/146/0 pp=6/0/0 ruin=8/1 exp=37/4 slack=9 relink_w=0",
+        "gates": 675,
+        "depth": 5,
+        "props_per_cpu_s": 34160.8
+      }
+    }
+  },
+  {
+    "case": "tree_bkl16@4",
+    "map": "bkl16-8x8-gf256",
+    "cap": 4,
+    "threads": 1,
+    "dual": false,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.13,
+        "cpu_s": 8.422,
+        "props": 530172,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.03s threads=1 total_props=530172 (44058.7 props/s/core) | r1=525000/48698/75 r2=2074/8/0 lns=2063/1252/1 sdual=933/257/19 exp=102/19 slack=1 relink_w=0",
+        "gates": 548,
+        "depth": 4,
+        "props_per_cpu_s": 62950.8
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.175,
+        "cpu_s": 9.281,
+        "props": 505856,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.07s threads=1 total_props=505856 (41910.7 props/s/core) | r1=500674/50996/84 r2=1919/10/0 lns=1939/1193/0 sdual=746/197/16 mcut=477/397/0 ruin=22/1 exp=79/21 slack=1 relink_w=0",
+        "gates": 560,
+        "depth": 4,
+        "props_per_cpu_s": 54504.5
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.19,
+        "cpu_s": 7.391,
+        "props": 395775,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.02s threads=1 total_props=395775 (32915.5 props/s/core) | r1=388984/35428/74 quad=2689/561/8 r2=1471/3/0 lns=1586/891/2 sdual=582/175/9 mcut=370/277/0 pp=13/0/0 ruin=27/1 exp=53/9 slack=1 relink_w=0",
+        "gates": 546,
+        "depth": 4,
+        "props_per_cpu_s": 53548.2
+      }
+    }
+  },
+  {
+    "case": "mat2_aes_comb@6",
+    "map": "aes-mc-invmc-combined",
+    "cap": 6,
+    "threads": 2,
+    "dual": true,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.212,
+        "cpu_s": 18.641,
+        "props": 800144,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.05s threads=2 total_props=800144 (33193.2 props/s/core) | r1=788830/72428/510 r2=3883/50/4 lns=4810/3946/10 sdual=1951/285/1 exp=670/527 slack=0 relink_w=0",
+        "gates": 139,
+        "depth": 6,
+        "props_per_cpu_s": 42923.9
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.172,
+        "cpu_s": 18.25,
+        "props": 765367,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.04s threads=2 total_props=765367 (31777.4 props/s/core) | r1=753820/66281/392 r2=3730/50/1 lns=4146/3097/6 sdual=1509/195/0 mcut=1577/1274/1 ruin=306/43 exp=279/215 slack=4 relink_w=0",
+        "gates": 139,
+        "depth": 6,
+        "props_per_cpu_s": 41937.9
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.099,
+        "cpu_s": 21.25,
+        "props": 922319,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.02s threads=2 total_props=922319 (38352.6 props/s/core) | r1=902115/147081/120 quad=7083/696/2 r2=4432/54/0 lns=4608/3906/2 sdual=1684/627/1 mcut=1855/1599/2 pp=237/26/2 ruin=164/31 exp=141/104 slack=1 relink_w=0",
+        "gates": 139,
+        "depth": 6,
+        "props_per_cpu_s": 43403.2
+      }
+    }
+  },
+  {
+    "case": "mat2_bkl16@4",
+    "map": "bkl16-8x8-gf256",
+    "cap": 4,
+    "threads": 2,
+    "dual": true,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.213,
+        "cpu_s": 20.797,
+        "props": 1469689,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.03s threads=2 total_props=1469689 (61105.3 props/s/core) | r1=1450785/110757/20 r2=6838/4/0 lns=7975/5412/0 sdual=3500/450/0 exp=591/51 slack=0 relink_w=0",
+        "gates": 496,
+        "depth": 4,
+        "props_per_cpu_s": 70668.3
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.17,
+        "cpu_s": 18.891,
+        "props": 1233152,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.04s threads=2 total_props=1233152 (51216.5 props/s/core) | r1=1217092/92601/21 r2=5600/5/0 lns=5839/3897/0 sdual=2097/244/0 mcut=2049/1940/0 ruin=214/13 exp=261/30 slack=0 relink_w=0",
+        "gates": 496,
+        "depth": 4,
+        "props_per_cpu_s": 65277.2
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.123,
+        "cpu_s": 20.703,
+        "props": 1000704,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.01s threads=2 total_props=1000704 (41646.4 props/s/core) | r1=981714/167881/39 quad=7421/1750/3 r2=4088/11/0 lns=4181/2935/5 sdual=1603/617/1 mcut=1490/1355/0 pp=96/18/5 ruin=29/4 exp=82/34 slack=0 relink_w=0",
+        "gates": 496,
+        "depth": 4,
+        "props_per_cpu_s": 48336.2
+      }
+    }
+  },
+  {
+    "case": "mat2_grostl@5",
+    "map": "grostl",
+    "cap": 5,
+    "threads": 2,
+    "dual": true,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.238,
+        "cpu_s": 18.406,
+        "props": 876020,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.03s threads=2 total_props=876020 (36397.6 props/s/core) | r1=864590/99380/34 r2=4118/14/0 lns=4850/4082/0 sdual=2106/501/1 exp=356/68 slack=0 relink_w=0",
+        "gates": 450,
+        "depth": 5,
+        "props_per_cpu_s": 47594.3
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.126,
+        "cpu_s": 18.188,
+        "props": 846079,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.02s threads=2 total_props=846079 (35190.4 props/s/core) | r1=834631/96255/21 r2=3996/11/0 lns=4177/3357/0 sdual=1488/378/0 mcut=1457/1362/0 ruin=153/20 exp=177/36 slack=0 relink_w=0",
+        "gates": 450,
+        "depth": 5,
+        "props_per_cpu_s": 46518.5
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.191,
+        "cpu_s": 18.094,
+        "props": 726776,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.04s threads=2 total_props=726776 (30187.3 props/s/core) | r1=713566/158648/90 quad=5228/802/3 r2=2986/14/1 lns=2889/2475/1 sdual=1051/564/3 mcut=897/815/0 pp=66/3/2 ruin=21/4 exp=72/49 slack=0 relink_w=0",
+        "gates": 448,
+        "depth": 5,
+        "props_per_cpu_s": 40166.7
+      }
+    }
+  },
+  {
+    "case": "mat2_fox-mu8@5",
+    "map": "fox-mu8",
+    "cap": 5,
+    "threads": 2,
+    "dual": true,
+    "versions": {
+      "v12": {
+        "rc": 0,
+        "wall_s": 12.075,
+        "cpu_s": 19.812,
+        "props": 1056476,
+        "done_line": "[HYPERFLUX v11 DONE] elapsed=12.03s threads=2 total_props=1056476 (43923.7 props/s/core) | r1=1043148/83974/19 r2=4923/2/0 lns=5595/4886/0 sdual=2408/484/0 exp=402/42 slack=0 relink_w=0",
+        "gates": 587,
+        "depth": 5,
+        "props_per_cpu_s": 53325.1
+      },
+      "v14b": {
+        "rc": 0,
+        "wall_s": 12.139,
+        "cpu_s": 22.328,
+        "props": 1122033,
+        "done_line": "[HYPERFLUX v14 DONE] elapsed=12.04s threads=2 total_props=1122033 (46583.0 props/s/core) | r1=1107570/89420/14 r2=5016/3/0 lns=5326/4550/0 sdual=2043/380/0 mcut=1681/1567/0 ruin=169/12 exp=228/22 slack=0 relink_w=0",
+        "gates": 586,
+        "depth": 5,
+        "props_per_cpu_s": 50252.3
+      },
+      "v15": {
+        "rc": 0,
+        "wall_s": 12.17,
+        "cpu_s": 23.891,
+        "props": 866549,
+        "done_line": "[HYPERFLUX v15 DONE] elapsed=12.04s threads=2 total_props=866549 (35982.5 props/s/core) | r1=850843/162168/75 quad=6269/1211/5 r2=3528/5/0 lns=3400/2908/0 sdual=1330/566/1 mcut=1043/932/0 pp=68/4/2 ruin=14/1 exp=54/37 slack=0 relink_w=0",
+        "gates": 584,
+        "depth": 5,
+        "props_per_cpu_s": 36270.9
+      }
+    }
+  }
+]

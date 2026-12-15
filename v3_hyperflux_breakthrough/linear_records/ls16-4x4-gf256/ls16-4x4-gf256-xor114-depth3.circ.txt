@@ -1,0 +1,142 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G4-HyperFlux-v12-RPaar
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % ls16-4x4-gf256-xor114-depth3 32 32   % ls16-4x4-gf256; 32x32 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit ls16-4x4-gf256-xor114-depth3
+
+  % Description: y = A.x with A in ls16-4x4-gf256.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (146): 32 inputs; 32 outputs; 82 intermediates
+  % Tally of gates (114): 114 XOR
+  % Gate depth 3
+  % Gates per gate level: 55 35 24
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t82
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x15 x17
+XOR t2 x23 x25
+XOR t3 x23 x31
+XOR t4 x1 x16
+XOR t5 x7 x22
+XOR t6 x0 x8
+XOR t7 x1 x15
+XOR t8 x14 x31
+XOR t9 x7 x8
+XOR t10 x9 x23
+XOR t11 x2 x10
+XOR t12 x17 x28
+XOR t13 x3 x11
+XOR t14 x18 x29
+XOR t15 x4 x12
+XOR t16 x19 x24
+XOR t17 x5 x13
+XOR t18 x20 x25
+XOR t19 x6 x14
+XOR t20 x2 x31
+XOR t21 x3 x9
+XOR t22 x17 x24
+XOR t23 x4 x10
+XOR t24 x18 x25
+XOR t25 x5 x11
+XOR t26 x19 x26
+XOR t27 x0 x6
+XOR t28 x12 x20
+XOR t29 x1 x7
+XOR t30 x13 x21
+XOR t31 x1 x22
+XOR t32 x0 x30
+XOR t33 x10 x16
+XOR t34 x0 x7
+XOR t35 x11 x17
+XOR t36 x1 x12
+XOR t37 x18 x26
+XOR t38 x2 x13
+XOR t39 x19 x27
+XOR t40 x3 x8
+XOR t41 x14 x20
+XOR t42 x4 x9
+XOR t43 x15 x21
+XOR t44 x5 x9
+XOR t45 x0 x18
+XOR t46 x8 x19
+XOR t47 x2 x9
+XOR t48 x20 x26
+XOR t49 x3 x10
+XOR t50 x21 x27
+XOR t51 x4 x11
+XOR t52 x16 x22
+XOR t53 x5 x12
+XOR t54 x17 x23
+XOR t55 x6 x13
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t56 x9 t9
+XOR t57 x24 t2
+XOR t58 x16 t1
+XOR t59 x26 t6
+XOR t60 x27 t4
+XOR y2 t11 t12
+XOR y3 t13 t14
+XOR t61 x30 t15
+XOR t62 x31 t17
+XOR t63 x21 t2
+XOR t64 x15 t5
+XOR t65 t4 t6
+XOR t66 x31 t21
+XOR y10 t23 t24
+XOR y11 t25 t26
+XOR t67 x27 t27
+XOR t68 x28 t29
+XOR t69 x29 t8
+XOR t70 t3 t7
+XOR t71 x24 t33
+XOR t72 x25 t34
+XOR y18 t36 t37
+XOR y19 t38 t39
+XOR t73 x28 t40
+XOR t74 x29 t42
+XOR t75 x30 t5
+XOR t76 x6 t3
+XOR t77 x24 t45
+XOR t78 x25 t7
+XOR y26 t47 t48
+XOR y27 t49 t50
+XOR t79 x28 t51
+XOR t80 x29 t53
+XOR t81 x30 t1
+XOR t82 x7 t8
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y0 t57 t59
+XOR y1 t10 t60
+XOR y4 t16 t61
+XOR y5 t18 t62
+XOR y6 t19 t63
+XOR y7 t57 t64
+XOR y8 t20 t65
+XOR y9 t22 t66
+XOR y12 t28 t67
+XOR y13 t30 t68
+XOR y14 t31 t69
+XOR y15 t32 t70
+XOR y16 t56 t71
+XOR y17 t35 t72
+XOR y20 t41 t73
+XOR y21 t43 t74
+XOR y22 t44 t75
+XOR y23 t56 t76
+XOR y24 t58 t77
+XOR y25 t46 t78
+XOR y28 t52 t79
+XOR y29 t54 t80
+XOR y30 t55 t81
+XOR y31 t58 t82
+end SLP
+end circuit

@@ -1,0 +1,122 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+begin circuit rev-aria_s2-from-sm4_32_ad7-a32-ad7-g109-gd23.circ
+  % Description: V3 Rev2040 sm4->aria_s2
+  % Bit order: msb/msb (x0 is MSB of input byte, y0 is MSB of output byte)
+Inputs: x0:x7
+Outputs: y0:y7
+Internal: a1:a32 t1:t69
+GateSyntax: GateName Output Inputs
+
+begin SLP
+XOR t1 x1 x5
+XOR t2 x6 x7
+XOR t3 x0 x1
+XOR t4 x2 x3
+XOR t5 x5 t4
+XOR t6 x7 t4
+XOR t7 x0 t4
+XOR t8 t2 t3
+XOR t9 x4 t4
+XOR t10 x4 t1
+AND a1 x0 t2
+AND a2 t3 t4
+XOR t11 t2 t5
+XOR t12 x3 t10
+XOR t13 x7 t10
+AND a3 t7 t8
+XOR t14 x2 t11
+XOR t15 x0 t13
+XOR t16 t11 t12
+XOR t17 t11 a3
+AND a4 t11 t13
+XOR t18 t7 t14
+XOR t19 x7 t16
+XOR t20 t3 t16
+AND a5 t12 t14
+AND a6 t5 t15
+AND a7 t6 t16
+XOR t21 t10 a4
+AND a8 t9 t18
+XOR t22 a3 a5
+XOR t23 a1 t19
+AND a9 t19 t20
+XOR t24 a2 a7
+XOR t25 t1 a7
+XOR t26 x6 t21
+XOR t27 t17 a8
+XNOR t28 a6 t22
+XOR t29 t22 a9
+XOR t30 t23 t28
+XOR t31 t25 t29
+XNOR t32 t28 t26
+XNOR t33 t27 t30
+XOR t34 t24 t30
+AND a10 t31 t32
+XNOR t35 t34 a10
+XNOR t36 t31 t35
+AND a11 t33 t35
+XNOR t37 a10 a11
+XOR t38 t32 a11
+XNOR t39 t36 t38
+AND a12 t36 t37
+AND a13 t19 t38
+AND a14 t20 t38
+XNOR t40 t33 a12
+AND a15 t39 t40
+AND a16 t13 t40
+AND a17 t11 t40
+XOR t41 t31 a15
+XOR t42 t38 t41
+XOR t43 t40 t41
+AND a18 t38 t41
+AND a19 t5 t41
+AND a20 t15 t41
+XNOR t44 t36 a18
+AND a21 t18 t42
+AND a22 t2 t43
+AND a23 t9 t42
+AND a24 x0 t43
+XOR t45 a16 a20
+XOR t46 t42 t44
+XOR t47 t40 t44
+XOR t48 a17 a22
+XOR t49 a13 a23
+XOR t50 a16 a24
+XOR t51 a13 t45
+AND a25 t14 t44
+AND a26 t12 t44
+XOR t52 a19 a22
+XOR t53 t43 t46
+AND a27 t7 t46
+AND a28 t6 t47
+AND a29 t8 t46
+XOR t54 a14 a25
+AND a30 t16 t47
+XOR t55 t45 a26
+XOR t56 t49 a25
+XOR t57 a26 t52
+AND a31 t3 t53
+AND a32 t4 t53
+XOR t58 t50 a30
+XOR t59 t51 a28
+XOR t60 t54 t55
+XOR t61 a27 a29
+XOR t62 a21 a29
+XOR t63 a29 t57
+XOR t64 t56 t57
+XOR t65 a28 t58
+XOR t66 t60 t61
+XOR t67 t58 t62
+XOR t68 a31 t59
+XOR t69 a23 t62
+XNOR y0 a32 t64
+XOR y3 a32 t65
+XOR y7 t60 t67
+XNOR y1 a30 t66
+XOR y4 t59 t66
+XOR y5 t68 t69
+XNOR y2 t48 t69
+XNOR y6 t68 t63
+end SLP
+end circuit

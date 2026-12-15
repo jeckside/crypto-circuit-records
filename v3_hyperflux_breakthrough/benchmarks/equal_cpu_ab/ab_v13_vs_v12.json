@@ -1,0 +1,170 @@
+[
+  {
+    "map": "khazad",
+    "cap": 5,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.079,
+      "cpu_sec": 17.797,
+      "props": 721144,
+      "props_per_cpu_s": 40520.8,
+      "best_g": 662,
+      "best_d": 5,
+      "tail": "[HYPERFLUX t= 11.41s w=00 dual=false] NEW BEST 663@5 (r1w=135 r2w=0 lnsw=0 sdw=10 slk=5)\n[HYPERFLUX t= 11.67s w=00 dual=false] NEW BEST 662@5 (r1w=136 r2w=0 lnsw=0 sdw=10 slk=5)\n[HYPERFLUX v11 DONE] elapsed=20.01s threads=1 total_props=721144 (36038.1 props/s/core) | r1=713965/71439/152 r2=2850/9/0 lns=2857/1829/0 sdual=1326/330/14 exp=146/28 slack=5 relink_w=0\nFINAL VERIFIED: 662@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_khazad_d5.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.079,
+      "cpu_sec": 18.172,
+      "props": 659199,
+      "props_per_cpu_s": 36275.8,
+      "best_g": 668,
+      "best_d": 5,
+      "tail": "[HYPERFLUX t= 14.13s w=00 dual=false] NEW BEST 669@5 (r1w=133 r2w=0 lnsw=0 sdw=2 slk=5)\n[HYPERFLUX t= 14.53s w=00 dual=false] NEW BEST 668@5 (r1w=134 r2w=0 lnsw=0 sdw=3 slk=5)\n[HYPERFLUX v14 DONE] elapsed=20.01s threads=1 total_props=659199 (32949.3 props/s/core) | r1=652060/72542/144 r2=2571/7/0 lns=2675/1733/1 sdual=1047/306/4 mcut=696/616/0 ruin=44/2 exp=106/15 slack=5 relink_w=0\nFINAL VERIFIED: 668@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_khazad_d5.slp"
+    },
+    "speedup_v13_vs_v12": 0.895,
+    "delta_g": 6
+  },
+  {
+    "map": "fox-mu8",
+    "cap": 5,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.087,
+      "cpu_sec": 17.656,
+      "props": 638201,
+      "props_per_cpu_s": 36145.9,
+      "best_g": 683,
+      "best_d": 5,
+      "tail": "[HYPERFLUX t= 18.43s w=00 dual=false] NEW BEST 684@5 (r1w=124 r2w=1 lnsw=2 sdw=5 slk=6)\n[HYPERFLUX t= 19.19s w=00 dual=false] NEW BEST 683@5 (r1w=125 r2w=1 lnsw=2 sdw=6 slk=6)\n[HYPERFLUX v11 DONE] elapsed=20.02s threads=1 total_props=638201 (31876.5 props/s/core) | r1=631544/79416/125 r2=2580/2/1 lns=2707/1980/2 sdual=1223/387/6 exp=147/28 slack=6 relink_w=0\nFINAL VERIFIED: 683@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_fox-mu8_d5.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.075,
+      "cpu_sec": 17.156,
+      "props": 616959,
+      "props_per_cpu_s": 35961.2,
+      "best_g": 682,
+      "best_d": 5,
+      "tail": "[HYPERFLUX t= 17.50s w=00 dual=false] NEW BEST 683@5 (r1w=116 r2w=0 lnsw=1 sdw=9 slk=6)\n[HYPERFLUX t= 18.54s w=00 dual=false] NEW BEST 682@5 (r1w=117 r2w=0 lnsw=1 sdw=9 slk=6)\n[HYPERFLUX v14 DONE] elapsed=20.02s threads=1 total_props=616959 (30820.0 props/s/core) | r1=610218/69457/119 r2=2449/8/0 lns=2508/1564/1 sdual=999/268/9 mcut=637/557/0 ruin=45/1 exp=103/17 slack=6 relink_w=0\nFINAL VERIFIED: 682@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_fox-mu8_d5.slp"
+    },
+    "speedup_v13_vs_v12": 0.995,
+    "delta_g": -1
+  },
+  {
+    "map": "bkl16-8x8-gf256",
+    "cap": 4,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.077,
+      "cpu_sec": 17.016,
+      "props": 1018615,
+      "props_per_cpu_s": 59863.5,
+      "best_g": 546,
+      "best_d": 4,
+      "tail": "[HYPERFLUX t= 13.76s w=00 dual=false] NEW BEST 547@4 (r1w=83 r2w=0 lnsw=1 sdw=20 slk=1)\n[HYPERFLUX t= 15.09s w=00 dual=false] NEW BEST 546@4 (r1w=88 r2w=0 lnsw=1 sdw=20 slk=1)\n[HYPERFLUX v11 DONE] elapsed=20.01s threads=1 total_props=1018615 (50916.1 props/s/core) | r1=1007573/91643/111 r2=4207/16/0 lns=4542/2832/2 sdual=2029/515/30 exp=264/49 slack=2 relink_w=0\nFINAL VERIFIED: 546@4 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_bkl16-8x8-gf256_d4.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.088,
+      "cpu_sec": 18.438,
+      "props": 1094398,
+      "props_per_cpu_s": 59357.2,
+      "best_g": 558,
+      "best_d": 4,
+      "tail": "[HYPERFLUX t= 10.83s w=00 dual=false] NEW BEST 559@4 (r1w=87 r2w=0 lnsw=0 sdw=16 slk=1)\n[HYPERFLUX t= 10.99s w=00 dual=false] NEW BEST 558@4 (r1w=87 r2w=0 lnsw=0 sdw=17 slk=1)\n[HYPERFLUX v14 DONE] elapsed=20.01s threads=1 total_props=1094398 (54693.9 props/s/core) | r1=1082578/106623/112 r2=4358/19/0 lns=4351/2737/1 sdual=1676/444/33 mcut=1177/1005/0 ruin=79/5 exp=179/46 slack=1 relink_w=0\nFINAL VERIFIED: 558@4 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_bkl16-8x8-gf256_d4.slp"
+    },
+    "speedup_v13_vs_v12": 0.992,
+    "delta_g": 12
+  },
+  {
+    "map": "aes-mc-invmc-combined",
+    "cap": 6,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.058,
+      "cpu_sec": 17.0,
+      "props": 692352,
+      "props_per_cpu_s": 40726.6,
+      "best_g": 158,
+      "best_d": 6,
+      "tail": "[HYPERFLUX t= 11.14s w=00 dual=false] NEW BEST 159@6 (r1w=228 r2w=0 lnsw=4 sdw=9 slk=4)\n[HYPERFLUX t= 11.39s w=00 dual=false] NEW BEST 158@6 (r1w=229 r2w=0 lnsw=4 sdw=9 slk=4)\n[HYPERFLUX v11 DONE] elapsed=20.01s threads=1 total_props=692352 (34608.0 props/s/core) | r1=683436/108553/391 r2=3212/62/1 lns=3703/2652/8 sdual=1592/447/12 exp=409/245 slack=4 relink_w=0\nFINAL VERIFIED: 158@6 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_aes-mc-invmc-combined_d6.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.074,
+      "cpu_sec": 17.438,
+      "props": 689338,
+      "props_per_cpu_s": 39531.9,
+      "best_g": 144,
+      "best_d": 6,
+      "tail": "[HYPERFLUX t=  4.85s w=00 dual=false] NEW BEST 145@6 (r1w=162 r2w=1 lnsw=0 sdw=4 slk=7)\n[HYPERFLUX t= 11.68s w=00 dual=false] NEW BEST 144@6 (r1w=269 r2w=1 lnsw=2 sdw=6 slk=8)\n[HYPERFLUX v14 DONE] elapsed=20.01s threads=1 total_props=689338 (34447.3 props/s/core) | r1=679839/113162/390 r2=3082/84/2 lns=3535/2437/7 sdual=1272/360/6 mcut=1146/810/1 ruin=236/29 exp=228/166 slack=11 relink_w=0\nFINAL VERIFIED: 144@6 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_aes-mc-invmc-combined_d6.slp"
+    },
+    "speedup_v13_vs_v12": 0.971,
+    "delta_g": -14
+  },
+  {
+    "map": "grostl",
+    "cap": 5,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.087,
+      "cpu_sec": 18.781,
+      "props": 894205,
+      "props_per_cpu_s": 47611.6,
+      "best_g": 451,
+      "best_d": 5,
+      "tail": "[SEED] C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\records\\linear\\grostl\\grostl-xor451-depth5.slp -> 451@5\n[HYPERFLUX v11 DONE] elapsed=20.01s threads=1 total_props=894205 (44697.7 props/s/core) | r1=882479/107805/46 r2=4301/16/0 lns=4935/4152/2 sdual=2128/518/0 exp=362/83 slack=0 relink_w=0\nFINAL VERIFIED: 451@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_grostl_d5.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.163,
+      "cpu_sec": 18.609,
+      "props": 841215,
+      "props_per_cpu_s": 45203.8,
+      "best_g": 450,
+      "best_d": 5,
+      "tail": "[SEED] C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\records\\linear\\grostl\\grostl-xor451-depth5.slp -> 451@5\n[HYPERFLUX t=  5.02s w=00 dual=false] NEW BEST 450@5 (r1w=5 r2w=0 lnsw=0 sdw=0 slk=0)\n[HYPERFLUX v14 DONE] elapsed=20.06s threads=1 total_props=841215 (41925.6 props/s/core) | r1=829887/100680/31 r2=3866/12/0 lns=4178/3522/0 sdual=1530/356/0 mcut=1426/1365/0 ruin=145/19 exp=183/37 slack=0 relink_w=0\nFINAL VERIFIED: 450@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_grostl_d5.slp"
+    },
+    "speedup_v13_vs_v12": 0.949,
+    "delta_g": -1
+  },
+  {
+    "map": "whirlpool-maelstrom",
+    "cap": 5,
+    "v12": {
+      "engine": "HyperFlux_v12",
+      "rc": 0,
+      "wall_sec": 20.053,
+      "cpu_sec": 17.859,
+      "props": 922098,
+      "props_per_cpu_s": 51631.0,
+      "best_g": 411,
+      "best_d": 5,
+      "tail": "[SEED] C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\records\\linear\\whirlpool-maelstrom\\whirlpool-maelstrom-xor411-depth5.slp -> 411@5\n[HYPERFLUX v11 DONE] elapsed=20.00s threads=1 total_props=922098 (46101.1 props/s/core) | r1=909904/153304/62 r2=4519/17/0 lns=5153/4757/3 sdual=2153/935/1 exp=369/112 slack=0 relink_w=0\nFINAL VERIFIED: 411@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v12_whirlpool-maelstrom_d5.slp"
+    },
+    "v13": {
+      "engine": "HyperFlux_v13",
+      "rc": 0,
+      "wall_sec": 20.07,
+      "cpu_sec": 17.719,
+      "props": 862969,
+      "props_per_cpu_s": 48703.7,
+      "best_g": 411,
+      "best_d": 5,
+      "tail": "[SEED] C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\records\\linear\\whirlpool-maelstrom\\whirlpool-maelstrom-xor411-depth5.slp -> 411@5\n[HYPERFLUX v14 DONE] elapsed=20.01s threads=1 total_props=862969 (43122.1 props/s/core) | r1=851263/143623/28 r2=4059/16/0 lns=4268/3910/0 sdual=1535/648/0 mcut=1492/1458/0 ruin=174/16 exp=178/52 slack=0 relink_w=0\nFINAL VERIFIED: 411@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v13\\v13_whirlpool-maelstrom_d5.slp"
+    },
+    "speedup_v13_vs_v12": 0.943,
+    "delta_g": 0
+  }
+]

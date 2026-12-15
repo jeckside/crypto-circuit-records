@@ -1,0 +1,307 @@
+{
+  "A_strict100": {
+    "arm": "A_strict100",
+    "wall_s": 608.73,
+    "bests": {
+      "khazad": {
+        "gates": 466,
+        "depth": 5,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armA_strict100\\workers\\khazad-strict-02\\records\\g466-d5-05ef3b7bab05ba3d.json",
+        "worker": "khazad-strict-02"
+      },
+      "fox-mu8": {
+        "gates": 536,
+        "depth": 6,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armA_strict100\\workers\\fox-mu8-strict-04\\records\\g536-d6-0615561be9664bd1.json",
+        "worker": "fox-mu8-strict-04"
+      },
+      "whirlpool-maelstrom": {
+        "gates": 418,
+        "depth": 5,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armA_strict100\\workers\\whirlpool-maelstrom-strict-00\\records\\g418-d5-01cdb9495414e062.json",
+        "worker": "whirlpool-maelstrom-strict-00"
+      },
+      "bkl16-8x8-gf256": {
+        "gates": 508,
+        "depth": 4,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armA_strict100\\workers\\bkl16-8x8-gf256-strict-00\\records\\g508-d4-0d10ed10eda672a8.json",
+        "worker": "bkl16-8x8-gf256-strict-00"
+      }
+    },
+    "telemetry": {
+      "bkl16-8x8-gf256": {
+        "cap": 4,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "fox-mu8": {
+        "cap": 6,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "khazad": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "whirlpool-maelstrom": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      }
+    }
+  },
+  "B_repair80_20": {
+    "arm": "B_repair80_20",
+    "wall_s": 608.91,
+    "bests": {
+      "khazad": {
+        "gates": 465,
+        "depth": 5,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armB_repair80_20\\workers\\khazad-strict-00\\records\\g465-d5-00ae43a7982505be.json",
+        "worker": "khazad-strict-00"
+      },
+      "fox-mu8": {
+        "gates": 535,
+        "depth": 6,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armB_repair80_20\\workers\\fox-mu8-strict-02\\records\\g535-d6-0539964d3119e9f4.json",
+        "worker": "fox-mu8-strict-02"
+      },
+      "whirlpool-maelstrom": {
+        "gates": 416,
+        "depth": 5,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armB_repair80_20\\workers\\whirlpool-maelstrom-strict-00\\records\\g416-d5-0a6b8c7a933c9d2b.json",
+        "worker": "whirlpool-maelstrom-strict-00"
+      },
+      "bkl16-8x8-gf256": {
+        "gates": 506,
+        "depth": 4,
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armB_repair80_20\\workers\\bkl16-8x8-gf256-strict-02\\records\\g506-d4-0d0c358e9b94ca24.json",
+        "worker": "bkl16-8x8-gf256-strict-02"
+      }
+    },
+    "telemetry": {
+      "bkl16-8x8-gf256": {
+        "cap": 4,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "fox-mu8": {
+        "cap": 6,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "khazad": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "whirlpool-maelstrom": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      }
+    }
+  },
+  "C_pingpong": {
+    "arm": "C_pingpong",
+    "wall_s": 651.38,
+    "bests": {
+      "khazad": {
+        "gates": 463,
+        "depth": 5,
+        "json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_khazad_r3_g463_d5.json",
+        "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_khazad_r3_g463_d5.slp",
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_round3_v9\\workers\\khazad-strict-00\\records\\g463-d5-00fc25a14d409cf3.json",
+        "worker": "khazad-strict-00"
+      },
+      "fox-mu8": {
+        "gates": 534,
+        "depth": 6,
+        "json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_fox-mu8_r3_g534_d6.json",
+        "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_fox-mu8_r3_g534_d6.slp",
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_round3_v9\\workers\\fox-mu8-strict-01\\records\\g534-d6-007242aa7af74e7f.json",
+        "worker": "fox-mu8-strict-01"
+      },
+      "whirlpool-maelstrom": {
+        "gates": 415,
+        "depth": 5,
+        "json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_round2_kick\\whirlpool-maelstrom\\whirlpool-maelstrom-g415-d5-hunter_dual_lns-440020d5.json",
+        "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_round2_kick\\whirlpool-maelstrom\\whirlpool-maelstrom-g415-d5-hunter_dual_lns-440020d5.slp"
+      },
+      "bkl16-8x8-gf256": {
+        "gates": 505,
+        "depth": 4,
+        "json": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_bkl16-8x8-gf256_r3_g505_d4.json",
+        "slp": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_best_bkl16-8x8-gf256_r3_g505_d4.slp",
+        "record": "C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\ablation\\armC_round3_v9\\workers\\bkl16-8x8-gf256-strict-02\\records\\g505-d4-08d2005772e88443.json",
+        "worker": "bkl16-8x8-gf256-strict-02"
+      }
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "kick_s": 30,
+        "v9_s": 170,
+        "bests": {
+          "khazad": [
+            466,
+            5
+          ],
+          "fox-mu8": [
+            539,
+            6
+          ],
+          "whirlpool-maelstrom": [
+            417,
+            5
+          ],
+          "bkl16-8x8-gf256": [
+            507,
+            4
+          ]
+        }
+      },
+      {
+        "round": 2,
+        "kick_s": 30,
+        "v9_s": 170,
+        "bests": {
+          "khazad": [
+            464,
+            5
+          ],
+          "fox-mu8": [
+            535,
+            6
+          ],
+          "whirlpool-maelstrom": [
+            415,
+            5
+          ],
+          "bkl16-8x8-gf256": [
+            506,
+            4
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "kick_s": 30,
+        "v9_s": 170,
+        "bests": {
+          "khazad": [
+            463,
+            5
+          ],
+          "fox-mu8": [
+            534,
+            6
+          ],
+          "whirlpool-maelstrom": [
+            415,
+            5
+          ],
+          "bkl16-8x8-gf256": [
+            505,
+            4
+          ]
+        }
+      }
+    ],
+    "telemetry": {
+      "bkl16-8x8-gf256": {
+        "cap": 4,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "fox-mu8": {
+        "cap": 6,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "khazad": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      },
+      "whirlpool-maelstrom": {
+        "cap": 5,
+        "improvements": [],
+        "move_counts": {},
+        "worker_role_imps": {
+          "strict": 0,
+          "repair": 0
+        },
+        "total_proposals": 0,
+        "total_cpu_s": 0.0
+      }
+    }
+  }
+}

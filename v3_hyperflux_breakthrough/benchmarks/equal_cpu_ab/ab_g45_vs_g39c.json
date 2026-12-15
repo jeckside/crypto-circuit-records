@@ -1,0 +1,317 @@
+{
+  "wins_g45": 0,
+  "wins_g39": 1,
+  "ties": 4,
+  "results": [
+    {
+      "case": "camellia_ad3",
+      "sbox": "camellia-s1",
+      "seed": "camellia-s1-a35-ad3-g140-gd29-xx105-27.circ.txt",
+      "start": {
+        "A": 35,
+        "AD": 3,
+        "G": 140,
+        "GD": 29,
+        "XOR": 78,
+        "XNOR": 27,
+        "NOT": 0,
+        "dead": 0
+      },
+      "g39": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 140,
+          "GD": 29,
+          "XOR": 78,
+          "XNOR": 27,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 1251,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 1251,
+          "wall_s": 25.02,
+          "cpu_s": 24.59
+        }
+      },
+      "g45": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 140,
+          "GD": 29,
+          "XOR": 78,
+          "XNOR": 27,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 618,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 618,
+          "wall_s": 25.01,
+          "cpu_s": 24.55
+        }
+      },
+      "verdict": "TIE"
+    },
+    {
+      "case": "camellia_28and",
+      "sbox": "camellia-s1",
+      "seed": "camellia-s1-a28-ad5-g128-gd35-xx100-39.circ.txt",
+      "start": {
+        "A": 28,
+        "AD": 5,
+        "G": 128,
+        "GD": 35,
+        "XOR": 61,
+        "XNOR": 39,
+        "NOT": 0,
+        "dead": 0
+      },
+      "g39": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 128,
+          "GD": 35,
+          "XOR": 61,
+          "XNOR": 39,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 1419,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 1419,
+          "wall_s": 25.01,
+          "cpu_s": 24.41
+        }
+      },
+      "g45": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 128,
+          "GD": 35,
+          "XOR": 61,
+          "XNOR": 39,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 692,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 692,
+          "wall_s": 25.04,
+          "cpu_s": 24.53
+        }
+      },
+      "verdict": "TIE"
+    },
+    {
+      "case": "sm4_28and",
+      "sbox": "sm4-sbox",
+      "seed": "sm4-sbox-a28-ad5-g128-gd29-xx100-25.circ.txt",
+      "start": {
+        "A": 28,
+        "AD": 5,
+        "G": 128,
+        "GD": 29,
+        "XOR": 75,
+        "XNOR": 25,
+        "NOT": 0,
+        "dead": 0
+      },
+      "g39": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 128,
+          "GD": 29,
+          "XOR": 75,
+          "XNOR": 25,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 1460,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 1460,
+          "wall_s": 25.01,
+          "cpu_s": 24.67
+        }
+      },
+      "g45": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 128,
+          "GD": 29,
+          "XOR": 75,
+          "XNOR": 25,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 743,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 743,
+          "wall_s": 25.01,
+          "cpu_s": 24.7
+        }
+      },
+      "verdict": "TIE"
+    },
+    {
+      "case": "aria_s2_ad3",
+      "sbox": "aria-s2",
+      "seed": "aria-s2-a35-ad3-g142-gd25-xx107-28.circ.txt",
+      "start": {
+        "A": 35,
+        "AD": 3,
+        "G": 142,
+        "GD": 25,
+        "XOR": 79,
+        "XNOR": 28,
+        "NOT": 0,
+        "dead": 0
+      },
+      "g39": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 142,
+          "GD": 25,
+          "XOR": 79,
+          "XNOR": 28,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 1227,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 1227,
+          "wall_s": 25.02,
+          "cpu_s": 24.5
+        }
+      },
+      "g45": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 142,
+          "GD": 25,
+          "XOR": 79,
+          "XNOR": 28,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 609,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 0,
+          "tunnels": 609,
+          "wall_s": 25.04,
+          "cpu_s": 24.7
+        }
+      },
+      "verdict": "TIE"
+    },
+    {
+      "case": "whirlpool_26and",
+      "sbox": "whirlpool-sbox",
+      "seed": "whirlpool-sbox-a26-ad8-g114-gd30-xx88-37.circ.txt",
+      "start": {
+        "A": 26,
+        "AD": 8,
+        "G": 114,
+        "GD": 30,
+        "XOR": 51,
+        "XNOR": 37,
+        "NOT": 0,
+        "dead": 0
+      },
+      "g39": {
+        "m": {
+          "A": 26,
+          "AD": 8,
+          "G": 111,
+          "GD": 37,
+          "XOR": 51,
+          "XNOR": 34,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 1484,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 3,
+          "tunnels": 1481,
+          "wall_s": 25.01,
+          "cpu_s": 24.69
+        }
+      },
+      "g45": {
+        "m": {
+          "A": 26,
+          "AD": 8,
+          "G": 113,
+          "GD": 36,
+          "XOR": 57,
+          "XNOR": 30,
+          "NOT": 0,
+          "dead": 0
+        },
+        "stats": {
+          "iters": 700,
+          "g45_m0": 0,
+          "g45_andin": 0,
+          "g45_jfuse": 0,
+          "g45_col": 0,
+          "g39_wins": 1,
+          "tunnels": 699,
+          "wall_s": 25.03,
+          "cpu_s": 24.48
+        }
+      },
+      "verdict": "G39 WIN"
+    }
+  ]
+}

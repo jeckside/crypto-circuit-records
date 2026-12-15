@@ -1,0 +1,104 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G44-HFv23b-GlobalCollide
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % klsw17-m-4x4-gf256-inv-xor74-depth5 32 32   % klsw17-m-4x4-gf256-inv; 32x32 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit klsw17-m-4x4-gf256-inv-xor74-depth5
+
+  % Description: y = A.x with A in klsw17-m-4x4-gf256-inv.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (106): 32 inputs; 32 outputs; 42 intermediates
+  % Tally of gates (74): 74 XOR
+  % Gate depth 5
+  % Gates per gate level: 15 16 23 13 7
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t42
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x11 x27
+XOR t2 x21 x31
+XOR t3 x15 x31
+XOR t4 x3 x26
+XOR t5 x17 x27
+XOR t6 x7 x30
+XOR t7 x0 x9
+XOR t8 x3 x9
+XOR t9 x10 x26
+XOR t10 x6 x12
+XOR t11 x2 x18
+XOR t12 x23 x29
+XOR t13 x18 x24
+XOR t14 x7 x13
+XOR t15 x21 x28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t16 x4 t2
+XOR t17 x19 t8
+XOR t18 x1 t1
+XOR t19 x22 t3
+XOR t20 x23 t14
+XOR t21 x14 t2
+XOR t22 x5 t3
+XOR t23 x16 t4
+XOR t24 x20 t6
+XOR t25 x6 t12
+XOR t26 t5 t9
+XOR t27 t7 t9
+XOR t28 x13 t6
+XOR t29 x8 t11
+XOR t30 x11 t13
+XOR t31 x25 t8
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y0 x0 t30
+XOR y3 t4 t26
+XOR y7 x7 t21
+XOR y8 x8 t23
+XOR y12 x12 t24
+XOR y13 t16 t28
+XOR y15 x15 t25
+XOR y16 x16 t18
+XOR y18 t11 t31
+XOR y19 t17 t27
+XOR y20 x20 t22
+XOR y24 x24 t17
+XOR y26 t18 t26
+XOR y27 t1 t29
+XOR y28 x28 t20
+XOR y31 t10 t19
+XOR t32 x2 t17
+XOR t33 t20 t25
+XOR t34 t15 t19
+XOR t35 t21 t22
+XOR t36 t12 t24
+XOR t37 t18 t30
+XOR t38 t23 t31
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR y2 t23 t32
+XOR y4 t16 t34
+XOR y6 t33 t36
+XOR y9 t27 y3
+XOR y10 x10 t37
+XOR y14 t34 t35
+XOR y22 x22 t33
+XOR y25 y19 t38
+XOR y30 x30 t35
+XOR t39 t22 y31
+XOR t40 y7 y13
+XOR t41 y18 y24
+XOR t42 y27 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR y1 t41 t42
+XOR y5 y15 t39
+XOR y11 t30 t41
+XOR y17 t5 t42
+XOR y21 t34 t39
+XOR y23 t20 t40
+XOR y29 t36 t40
+end SLP
+end circuit

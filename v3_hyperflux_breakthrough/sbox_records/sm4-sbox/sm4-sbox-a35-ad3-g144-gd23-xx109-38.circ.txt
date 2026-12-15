@@ -1,0 +1,191 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G24-ODC(aes-sbox-a35-ad3-g138-gd23-xx103-46.circ.txt#a898)
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % sm4-sbox-a35-ad3-g144-gd23-xx109-38 8 8   % sm4-sbox; 8-bit S-box; zero-NOT {AND, XOR, XNOR}
+
+## Circuit
+begin circuit sm4-sbox-a35-ad3-g144-gd23-xx109-38
+
+  % Tally of gates (144): 35 AND; 71 XOR; 38 XNOR; 0 NOT
+  % Multiplicative depth 3
+  % Gate depth 23
+  % Gates per gate level: 6 5 7 8 7 4 5 6 6 10 10 8 9 5 6 6 8 10 7 5 2 2 2
+
+Inputs: U0:U7
+Outputs: S0:S7
+Internal: t1:t136
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XNOR t1 U1 U3
+XOR t2 U2 U4
+XNOR t3 U3 U4
+XOR t4 U0 U6
+XOR t5 U3 U6
+XOR t6 U6 U7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t7 U0 t1
+XNOR t8 t1 t2
+XOR t9 U5 t1
+XNOR t10 U5 t5
+AND t11 U0 t3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t12 t5 t8
+XNOR t13 U2 t10
+XNOR t14 t2 t10
+XOR t15 U7 t8
+XNOR t16 U7 t9
+AND t17 t1 t9
+AND t18 t4 t10
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XNOR t19 t4 t14
+XOR t20 t3 t12
+XNOR t21 t3 t13
+XOR t22 t7 t14
+XNOR t23 t14 t15
+XOR t24 U2 t15
+XOR t25 t15 t18
+AND t26 t3 t13
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t27 t20 t22
+XNOR t28 U2 t23
+AND t29 t5 t19
+AND t30 U0 t19
+AND t31 t7 t23
+AND t32 t15 t24
+AND t33 t16 t20
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XOR t34 t8 t28
+XOR t35 t26 t30
+AND t36 t22 t28
+XOR t37 t17 t33
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR t38 t11 t35
+XOR t39 t29 t36
+AND t40 t12 t34
+XOR t41 t25 t37
+XOR t42 t26 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XOR t43 t8 t38
+XOR t44 t32 t39
+XOR t45 t36 t41
+XNOR t46 t40 t41
+XNOR t47 t27 t42
+XOR t48 t17 t39
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t49 t37 t43
+XOR t50 t31 t45
+XOR t51 t28 t46
+XOR t52 t3 t46
+XOR t53 t42 t44
+XNOR t54 t44 t47
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR t55 t21 t51
+XOR t56 t4 t51
+XOR t57 t9 t51
+XOR t58 t27 t52
+XOR t59 t44 t50
+XNOR t60 t23 t54
+XOR t61 t51 t54
+XOR t62 U7 t54
+XNOR t63 t52 t54
+AND t64 t49 t53
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XNOR t65 t18 t55
+XOR t66 t20 t60
+XOR t67 U0 t60
+XOR t68 t19 t61
+XNOR t69 t6 t61
+XNOR t70 t34 t60
+XNOR t71 U1 t61
+XOR t72 t48 t63
+AND t73 t46 t61
+AND t74 t51 t60
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XNOR t75 t50 t65
+XNOR t76 t7 t69
+XOR t77 t21 t69
+XNOR t78 t2 t70
+AND t79 t57 t66
+AND t80 t62 t69
+AND t81 t55 t67
+AND t82 t52 t68
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XNOR t83 t49 t75
+XOR t84 t59 t79
+XOR t85 t35 t80
+XOR t86 t59 t80
+AND t87 t71 t78
+AND t88 t56 t77
+AND t89 t70 t76
+XOR t90 t72 t82
+AND t91 t63 t75
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+AND t92 t58 t83
+XOR t93 t74 t86
+XOR t94 t73 t88
+XOR t95 t84 t90
+XOR t96 t82 t88
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XNOR t97 t75 t92
+XOR t98 t38 t94
+XNOR t99 t91 t92
+XOR t100 t87 t96
+XNOR t101 t93 t95
+XNOR t102 t81 t95
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XNOR t103 t64 t97
+XOR t104 t45 t98
+XOR t105 t84 t100
+XOR t106 t89 t100
+XOR t107 t74 t102
+XOR t108 t94 t102
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XOR t109 t99 t103
+XNOR t110 t101 t105
+XOR t111 t93 t106
+XNOR t112 t100 t108
+XNOR t113 t96 t107
+XNOR t114 t85 t108
+AND t115 t99 t105
+AND t116 t103 t106
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XOR t117 t113 t114
+XOR t118 t104 t112
+AND t119 t95 t109
+AND t120 t104 t109
+AND t121 t93 t109
+AND t122 t99 t111
+AND t123 t103 t110
+AND t124 t103 t114
+AND t125 t99 t113
+AND t126 t99 t112
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR S4 t116 t121
+XNOR S0 t115 t123
+XOR t127 t116 t123
+XOR t128 t124 t125
+XOR t129 t120 t126
+AND t130 t103 t118
+AND t131 t109 t117
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XOR t132 t119 t127
+XOR S1 S0 t129
+XOR t133 t126 t130
+XOR t134 t124 t131
+XOR S2 S4 t128
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 21
+XNOR t135 S0 t133
+XNOR S3 t129 t134
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 22
+XOR t136 t116 t135
+XOR S6 t132 S3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 23
+XNOR S7 t122 t136
+XNOR S5 t135 S6
+end SLP
+end circuit sm4-sbox-a35-ad3-g144-gd23-xx109-38

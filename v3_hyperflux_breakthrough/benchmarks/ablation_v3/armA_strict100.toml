@@ -1,0 +1,73 @@
+[campaign]
+name = "ablation_armA_strict100"
+seed = 202612141
+duration = "600s"
+profiles = ["default", "v9"]
+sharing = "pull"
+
+[set]
+"engine.backend" = "native"
+"engine.skip_futile" = true
+"engine.seed_repair_rounds" = 4
+"engine.charge_bookkeeping" = false
+"engine.fresh_repair_clears_expiry" = true
+"worker.record_writes" = "background"
+"restart.repair_loop" = 50
+"campaign.collect_on_change" = true
+"sharing.scope" = "group"
+
+[[workers]]
+name = "khazad-strict"
+target = "khazad"
+count = 5
+objective = "gates"
+depth_cap = 5
+seeds = ["C:/SCIENCE/crypto_circuit_record/joe_collab/v3_pingpong_goal/seeds_baseline/khazad/khazad-xor467-depth5.json"]
+[workers.set]
+"scheduler.reference" = [[467, 5]]
+"construct.mix.bp" = 0.0
+"moves.walk.remove1.tries" = 4
+"scheduler.exhausted_proposals" = 100000
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "fox-mu8-strict"
+target = "fox-mu8"
+count = 5
+objective = "gates"
+depth_cap = 6
+seeds = ["C:/SCIENCE/crypto_circuit_record/joe_collab/v3_pingpong_goal/seeds_baseline/fox-mu8/fox-mu8-xor542-depth6.json"]
+[workers.set]
+"scheduler.reference" = [[542, 6]]
+"construct.mix.bp" = 0.0
+"moves.walk.remove1.tries" = 4
+"scheduler.exhausted_proposals" = 100000
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "whirlpool-maelstrom-strict"
+target = "whirlpool-maelstrom"
+count = 5
+objective = "gates"
+depth_cap = 5
+seeds = ["C:/SCIENCE/crypto_circuit_record/joe_collab/v3_pingpong_goal/seeds_baseline/whirlpool-maelstrom/whirlpool-maelstrom-xor418-depth5.json"]
+[workers.set]
+"scheduler.reference" = [[418, 5]]
+"construct.mix.bp" = 0.0
+"moves.walk.remove1.tries" = 4
+"scheduler.exhausted_proposals" = 100000
+"objective.soft_depth_slack" = 0
+
+[[workers]]
+name = "bkl16-8x8-gf256-strict"
+target = "bkl16-8x8-gf256"
+count = 5
+objective = "gates"
+depth_cap = 4
+seeds = ["C:/SCIENCE/crypto_circuit_record/joe_collab/v3_pingpong_goal/seeds_baseline/bkl16-8x8-gf256/bkl16-8x8-gf256-xor508-depth4.json"]
+[workers.set]
+"scheduler.reference" = [[508, 4]]
+"construct.mix.bp" = 0.0
+"moves.walk.remove1.tries" = 4
+"scheduler.exhausted_proposals" = 100000
+"objective.soft_depth_slack" = 0

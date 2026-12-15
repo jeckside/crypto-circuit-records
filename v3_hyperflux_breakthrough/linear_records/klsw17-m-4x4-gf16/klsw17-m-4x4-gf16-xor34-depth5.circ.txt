@@ -1,0 +1,64 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G10v2-HyperFlux-v15-W0
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % klsw17-m-4x4-gf16-xor34-depth5 16 16   % klsw17-m-4x4-gf16; 16x16 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit klsw17-m-4x4-gf16-xor34-depth5
+
+  % Description: y = A.x with A in klsw17-m-4x4-gf16.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (50): 16 inputs; 16 outputs; 18 intermediates
+  % Tally of gates (34): 34 XOR
+  % Gate depth 5
+  % Gates per gate level: 6 6 8 4 10
+
+Inputs: x0:x15
+Outputs: y0:y15
+Internal: t1:t18
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x3 x5
+XOR t2 x7 x8
+XOR t3 x3 x12
+XOR t4 x0 x15
+XOR t5 x1 x7
+XOR t6 x4 x11
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t7 x4 t3
+XOR t8 x5 t4
+XOR t9 x0 t2
+XOR t10 x9 t3
+XOR t11 x13 t2
+XOR t12 x1 t6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y3 x10 t8
+XOR y7 x14 t12
+XOR y11 x2 t11
+XOR y15 x6 t10
+XOR t13 x15 t10
+XOR t14 x12 t8
+XOR t15 x11 t11
+XOR t16 x8 t12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR y0 y15 t15
+XOR y4 y11 t13
+XOR t17 t1 y7
+XOR t18 t5 y3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR y1 t7 y4
+XOR y2 t13 t17
+XOR y5 t9 y0
+XOR y6 t15 t18
+XOR y8 t4 t17
+XOR y9 x12 t18
+XOR y10 t16 y0
+XOR y12 t6 t18
+XOR y13 x8 t17
+XOR y14 t14 y4
+end SLP
+end circuit

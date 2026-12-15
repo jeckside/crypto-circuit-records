@@ -1,0 +1,133 @@
+{
+  "wins_v18": 0,
+  "wins_v17b": 0,
+  "ties": 6,
+  "cases": [
+    {
+      "case": "whirlpool@24",
+      "map": "whirlpool-maelstrom",
+      "cap": 24,
+      "start_g": 376,
+      "start_d": 8,
+      "v17b": {
+        "g": 376,
+        "d": 8,
+        "wall_s": 15.05,
+        "cpu_s": 29.67,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.01s threads=2 total_props=886885 (29542.7 props/s/core) | r1=859742/372313/76 quad=6590/1228/2 piv=4174/604/1 sub=4109/1852/3 bnb=2164/263/0 r2=3279/24/0 lns=3617/3503/1 sdual=1354/1088/1 mcut=1461/120/0 pp=202/202/0 ruin=85/19 exp=108/97 slack=820 relink_w=0"
+      },
+      "v18": {
+        "g": 376,
+        "d": 8,
+        "wall_s": 15.11,
+        "cpu_s": 29.3,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.01s threads=2 total_props=895632 (29842.4 props/s/core) | r1=869234/377044/85 quad=6554/1245/0 piv=3984/567/0 sub=3875/1746/1 bnb=1946/241/0 r2=3243/23/0 lns=3630/3507/1 sdual=1343/1061/1 mcut=1444/161/0 pp=190/190/0 ruin=84/9 exp=105/98 slack=801 relink_w=0"
+      }
+    },
+    {
+      "case": "fox-mu8@24",
+      "map": "fox-mu8",
+      "cap": 24,
+      "start_g": 489,
+      "start_d": 8,
+      "v17b": {
+        "g": 489,
+        "d": 8,
+        "wall_s": 15.08,
+        "cpu_s": 29.8,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.05s threads=2 total_props=720871 (23956.6 props/s/core) | r1=700235/304743/60 quad=5229/817/2 piv=3179/420/0 sub=2865/1324/2 bnb=1515/166/1 r2=2538/8/0 lns=2760/2642/1 sdual=1134/871/1 mcut=1122/88/0 pp=148/148/0 ruin=67/8 exp=79/73 slack=507 relink_w=0"
+      },
+      "v18": {
+        "g": 489,
+        "d": 8,
+        "wall_s": 15.06,
+        "cpu_s": 29.62,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.03s threads=2 total_props=626430 (20839.8 props/s/core) | r1=608436/264882/52 quad=4633/734/1 piv=2782/328/1 sub=2496/1113/0 bnb=1286/145/0 r2=2187/4/0 lns=2403/2282/1 sdual=919/722/1 mcut=1034/69/0 pp=131/131/0 ruin=57/10 exp=66/62 slack=479 relink_w=0"
+      }
+    },
+    {
+      "case": "bkl16@24",
+      "map": "bkl16-8x8-gf256",
+      "cap": 24,
+      "start_g": 433,
+      "start_d": 8,
+      "v17b": {
+        "g": 433,
+        "d": 8,
+        "wall_s": 15.04,
+        "cpu_s": 29.83,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.01s threads=2 total_props=654064 (21788.9 props/s/core) | r1=634530/287706/56 quad=4829/726/1 piv=2922/364/0 sub=2904/1332/0 bnb=1527/165/0 r2=2498/7/0 lns=2617/2526/2 sdual=946/769/0 mcut=1018/38/0 pp=131/131/0 ruin=68/5 exp=74/65 slack=598 relink_w=0"
+      },
+      "v18": {
+        "g": 433,
+        "d": 8,
+        "wall_s": 15.07,
+        "cpu_s": 29.89,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.04s threads=2 total_props=622201 (20683.8 props/s/core) | r1=603504/274473/41 quad=4667/720/1 piv=2874/340/2 sub=2787/1269/0 bnb=1410/158/0 r2=2250/2/0 lns=2490/2393/2 sdual=953/782/2 mcut=987/19/0 pp=145/145/0 ruin=66/7 exp=68/58 slack=563 relink_w=0"
+      }
+    },
+    {
+      "case": "ls16@24",
+      "map": "ls16-8x8-gf256",
+      "cap": 24,
+      "start_g": 396,
+      "start_d": 7,
+      "v17b": {
+        "g": 396,
+        "d": 7,
+        "wall_s": 15.04,
+        "cpu_s": 29.22,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.01s threads=2 total_props=854552 (28469.5 props/s/core) | r1=828279/370481/66 quad=6450/922/0 piv=4001/541/0 sub=4038/1975/4 bnb=2080/262/0 r2=3199/18/0 lns=3347/3190/1 sdual=1358/1147/1 mcut=1409/3/0 pp=190/189/0 ruin=112/18 exp=89/79 slack=779 relink_w=0"
+      },
+      "v18": {
+        "g": 396,
+        "d": 7,
+        "wall_s": 15.04,
+        "cpu_s": 27.44,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.00s threads=2 total_props=843481 (28108.5 props/s/core) | r1=817912/365801/76 quad=6306/922/2 piv=3805/524/1 sub=3956/1825/0 bnb=2023/244/0 r2=3092/19/0 lns=3370/3186/1 sdual=1329/1113/1 mcut=1304/0/0 pp=199/199/0 ruin=86/10 exp=99/96 slack=667 relink_w=0"
+      }
+    },
+    {
+      "case": "grostl@24",
+      "map": "grostl",
+      "cap": 24,
+      "start_g": 339,
+      "start_d": 13,
+      "v17b": {
+        "g": 339,
+        "d": 13,
+        "wall_s": 15.05,
+        "cpu_s": 28.66,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.01s threads=2 total_props=647121 (21553.6 props/s/core) | r1=626573/221189/49 quad=4910/770/1 piv=2969/424/1 sub=3372/1118/2 bnb=1752/189/0 r2=2389/23/0 lns=2684/2596/1 sdual=1007/674/1 mcut=1129/1060/1 pp=174/174/0 ruin=95/9 exp=67/63 slack=905 relink_w=0"
+      },
+      "v18": {
+        "g": 339,
+        "d": 13,
+        "wall_s": 15.05,
+        "cpu_s": 28.69,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.03s threads=2 total_props=639949 (21293.0 props/s/core) | r1=619471/219860/57 quad=4835/831/2 piv=2957/426/2 sub=3350/1150/1 bnb=1747/201/0 r2=2387/19/1 lns=2705/2619/2 sdual=1027/674/0 mcut=1145/1062/1 pp=173/173/0 ruin=85/16 exp=67/62 slack=870 relink_w=0"
+      }
+    },
+    {
+      "case": "khazad@24",
+      "map": "khazad",
+      "cap": 24,
+      "start_g": 332,
+      "start_d": 15,
+      "v17b": {
+        "g": 332,
+        "d": 15,
+        "wall_s": 15.05,
+        "cpu_s": 29.02,
+        "stat": "[HYPERFLUX v17 DONE] elapsed=15.01s threads=2 total_props=507417 (16899.7 props/s/core) | r1=491587/145382/50 quad=3773/388/0 piv=2361/240/1 sub=2583/757/1 bnb=1314/97/0 r2=1848/4/0 lns=2042/1971/2 sdual=798/430/0 mcut=874/812/0 pp=118/117/0 ruin=53/8 exp=66/60 slack=765 relink_w=0"
+      },
+      "v18": {
+        "g": 332,
+        "d": 15,
+        "wall_s": 15.04,
+        "cpu_s": 29.55,
+        "stat": "[HYPERFLUX v18 DONE] elapsed=15.01s threads=2 total_props=529301 (17629.3 props/s/core) | r1=513753/152175/50 quad=3872/467/1 piv=2277/248/0 sub=2257/665/0 bnb=1181/103/0 r2=1922/11/0 lns=2157/2098/1 sdual=821/472/1 mcut=843/789/0 pp=105/105/0 ruin=58/9 exp=55/50 slack=751 relink_w=0"
+      }
+    }
+  ]
+}

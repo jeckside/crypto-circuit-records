@@ -1,0 +1,188 @@
+[
+  {
+    "mode": "tree",
+    "map": "khazad",
+    "cap": 5,
+    "start_g": 906,
+    "start_d": 5,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.716,
+      "cpu_sec": 19.297,
+      "props": 112457,
+      "props_per_cpu_s": 5827.7,
+      "best_g": 697,
+      "best_d": 5,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\khazad\\khazad.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_khazad_d5  (Ctrl-C stops)\nstopped: 112457 steps, best 697@5\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_khazad_d5\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_khazad_d5"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 18.636,
+      "cpu_sec": 17.219,
+      "props": 700408,
+      "props_per_cpu_s": 40677.1,
+      "best_g": 669,
+      "best_d": 5,
+      "out_tail": "[HYPERFLUX t= 13.12s w=00 dual=false] NEW BEST 671@5 (r1w=118 r2w=0 lnsw=0 sdw=10 slk=13)\n[HYPERFLUX t= 15.40s w=00 dual=false] NEW BEST 670@5 (r1w=123 r2w=0 lnsw=0 sdw=10 slk=13)\n[HYPERFLUX t= 17.19s w=00 dual=false] NEW BEST 669@5 (r1w=125 r2w=0 lnsw=0 sdw=10 slk=13)\n[HYPERFLUX v5 DONE] elapsed=18.53s threads=1 total_props=700408 (37796.2 props/s/core) | r1=692743/70078/127 r2=2862/6/0 lns=3247/2359/0 sdual=1367/344/10 exp=189/50 slack=13 relink_w=0\nFINAL VERIFIED: 669@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_khazad_d5.slp"
+    },
+    "speedup_x": 6.98,
+    "delta_g": -28
+  },
+  {
+    "mode": "tree",
+    "map": "fox-mu8",
+    "cap": 5,
+    "start_g": 875,
+    "start_d": 5,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.743,
+      "cpu_sec": 19.734,
+      "props": 112272,
+      "props_per_cpu_s": 5689.2,
+      "best_g": 714,
+      "best_d": 5,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\fox-mu8\\fox-mu8.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_fox-mu8_d5  (Ctrl-C stops)\nstopped: 112272 steps, best 714@5\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_fox-mu8_d5\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_fox-mu8_d5"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 19.05,
+      "cpu_sec": 17.391,
+      "props": 666616,
+      "props_per_cpu_s": 38331.9,
+      "best_g": 690,
+      "best_d": 5,
+      "out_tail": "[HYPERFLUX t=  7.30s w=00 dual=false] NEW BEST 692@5 (r1w=107 r2w=0 lnsw=0 sdw=7 slk=5)\n[HYPERFLUX t=  7.65s w=00 dual=false] NEW BEST 691@5 (r1w=108 r2w=0 lnsw=0 sdw=7 slk=5)\n[HYPERFLUX t= 17.53s w=00 dual=false] NEW BEST 690@5 (r1w=146 r2w=0 lnsw=0 sdw=7 slk=5)\n[HYPERFLUX v5 DONE] elapsed=18.95s threads=1 total_props=666616 (35186.2 props/s/core) | r1=659981/83713/150 r2=2591/5/0 lns=2705/1798/0 sdual=1202/410/7 exp=137/28 slack=5 relink_w=0\nFINAL VERIFIED: 690@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_fox-mu8_d5.slp"
+    },
+    "speedup_x": 6.74,
+    "delta_g": -24
+  },
+  {
+    "mode": "tree",
+    "map": "grostl",
+    "cap": 5,
+    "start_g": 797,
+    "start_d": 5,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.554,
+      "cpu_sec": 19.672,
+      "props": 109924,
+      "props_per_cpu_s": 5587.9,
+      "best_g": 612,
+      "best_d": 5,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\grostl\\grostl.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_grostl_d5  (Ctrl-C stops)\nstopped: 109924 steps, best 612@5\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_grostl_d5\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_grostl_d5"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 18.985,
+      "cpu_sec": 17.625,
+      "props": 796409,
+      "props_per_cpu_s": 45186.3,
+      "best_g": 586,
+      "best_d": 5,
+      "out_tail": "[HYPERFLUX t= 11.75s w=00 dual=false] NEW BEST 588@5 (r1w=143 r2w=1 lnsw=0 sdw=4 slk=7)\n[HYPERFLUX t= 12.11s w=00 dual=false] NEW BEST 587@5 (r1w=144 r2w=1 lnsw=0 sdw=4 slk=7)\n[HYPERFLUX t= 12.21s w=00 dual=false] NEW BEST 586@5 (r1w=145 r2w=1 lnsw=0 sdw=4 slk=7)\n[HYPERFLUX v5 DONE] elapsed=18.89s threads=1 total_props=796409 (42149.3 props/s/core) | r1=788634/99659/190 r2=3028/16/1 lns=3178/2137/1 sdual=1423/464/9 exp=146/46 slack=8 relink_w=0\nFINAL VERIFIED: 586@5 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_grostl_d5.slp"
+    },
+    "speedup_x": 8.09,
+    "delta_g": -26
+  },
+  {
+    "mode": "tree",
+    "map": "bkl16-8x8-gf256",
+    "cap": 4,
+    "start_g": 683,
+    "start_d": 4,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.825,
+      "cpu_sec": 19.625,
+      "props": 167644,
+      "props_per_cpu_s": 8542.4,
+      "best_g": 584,
+      "best_d": 4,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\bkl16-8x8-gf256\\bkl16-8x8-gf256.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_bkl16-8x8-gf256_d4  (Ctrl-C stops)\nstopped: 167644 steps, best 584@4\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_bkl16-8x8-gf256_d4\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_bkl16-8x8-gf256_d4"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 18.93,
+      "cpu_sec": 17.125,
+      "props": 1162745,
+      "props_per_cpu_s": 67897.5,
+      "best_g": 547,
+      "best_d": 4,
+      "out_tail": "[HYPERFLUX t= 15.53s w=00 dual=false] NEW BEST 549@4 (r1w=83 r2w=0 lnsw=0 sdw=24 slk=1)\n[HYPERFLUX t= 16.61s w=00 dual=false] NEW BEST 548@4 (r1w=84 r2w=0 lnsw=0 sdw=25 slk=1)\n[HYPERFLUX t= 16.79s w=00 dual=false] NEW BEST 547@4 (r1w=85 r2w=0 lnsw=0 sdw=25 slk=1)\n[HYPERFLUX v5 DONE] elapsed=18.86s threads=1 total_props=1162745 (61650.7 props/s/core) | r1=1149896/87753/86 r2=4844/7/0 lns=5312/3332/0 sdual=2370/471/25 exp=323/43 slack=1 relink_w=0\nFINAL VERIFIED: 547@4 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_bkl16-8x8-gf256_d4.slp"
+    },
+    "speedup_x": 7.95,
+    "delta_g": -37
+  },
+  {
+    "mode": "tree",
+    "map": "kuznyechik-l-step",
+    "cap": 7,
+    "start_g": 366,
+    "start_d": 7,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.69,
+      "cpu_sec": 16.641,
+      "props": 180402,
+      "props_per_cpu_s": 10841.1,
+      "best_g": 288,
+      "best_d": 7,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\kuznyechik-l-step\\kuznyechik-l-step.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_kuznyechik-l-step_d7  (Ctrl-C stops)\nstopped: 180402 steps, best 288@7\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_kuznyechik-l-step_d7\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_kuznyechik-l-step_d7"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 16.043,
+      "cpu_sec": 15.219,
+      "props": 891896,
+      "props_per_cpu_s": 58605.1,
+      "best_g": 261,
+      "best_d": 7,
+      "out_tail": "[HYPERFLUX t= 10.55s w=00 dual=false] NEW BEST 263@7 (r1w=99 r2w=0 lnsw=0 sdw=10 slk=0)\n[HYPERFLUX t= 10.63s w=00 dual=false] NEW BEST 262@7 (r1w=101 r2w=0 lnsw=0 sdw=10 slk=0)\n[HYPERFLUX t= 11.27s w=00 dual=false] NEW BEST 261@7 (r1w=102 r2w=0 lnsw=0 sdw=10 slk=0)\n[HYPERFLUX v5 DONE] elapsed=15.99s threads=1 total_props=891896 (55793.8 props/s/core) | r1=881519/256933/121 r2=3938/12/0 lns=4288/3409/0 sdual=1860/1016/10 exp=291/56 slack=0 relink_w=0\nFINAL VERIFIED: 261@7 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_kuznyechik-l-step_d7.slp"
+    },
+    "speedup_x": 5.41,
+    "delta_g": -27
+  },
+  {
+    "mode": "tree",
+    "map": "aes-mc-invmc-combined",
+    "cap": 6,
+    "start_g": 425,
+    "start_d": 5,
+    "v9": {
+      "engine": "XORFlux_v9_native",
+      "rc": 0,
+      "wall_sec": 25.884,
+      "cpu_sec": 20.703,
+      "props": 124551,
+      "props_per_cpu_s": 6016.0,
+      "best_g": 152,
+      "best_d": 6,
+      "out_tail": "quick run of C:\\SCIENCE\\crypto_circuit_record\\joe_collab\\v3_pingpong_goal\\xor-circuit-research-v9\\circuits\\aes-mc-invmc-combined\\aes-mc-invmc-combined.mat.txt for 0:00:25 into C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_aes-mc-invmc-combined_d6  (Ctrl-C stops)\nstopped: 124551 steps, best 152@6\nrecords: C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_aes-mc-invmc-combined_d6\\workers\\quick-00\\records\nreport:  python3 search\\linear\\xorflux9 report C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\v9_tree_aes-mc-invmc-combined_d6"
+    },
+    "hf": {
+      "engine": "HyperFlux_v5_Rust",
+      "rc": 0,
+      "wall_sec": 19.968,
+      "cpu_sec": 18.078,
+      "props": 837260,
+      "props_per_cpu_s": 46313.4,
+      "best_g": 155,
+      "best_d": 6,
+      "out_tail": "[HYPERFLUX t=  9.59s w=00 dual=false] NEW BEST 157@6 (r1w=305 r2w=0 lnsw=8 sdw=8 slk=8)\n[HYPERFLUX t=  9.61s w=00 dual=false] NEW BEST 156@6 (r1w=306 r2w=0 lnsw=8 sdw=8 slk=8)\n[HYPERFLUX t=  9.84s w=00 dual=false] NEW BEST 155@6 (r1w=310 r2w=0 lnsw=8 sdw=8 slk=8)\n[HYPERFLUX v5 DONE] elapsed=19.88s threads=1 total_props=837260 (42123.4 props/s/core) | r1=826540/132654/557 r2=3834/69/1 lns=4452/3398/15 sdual=1914/557/13 exp=520/413 slack=10 relink_w=0\nFINAL VERIFIED: 155@6 -> C:\\SCIENCE\\crypto_circuit_record\\algo_breakthrough_lab\\bench\\ab_v9\\hf_tree_aes-mc-invmc-combined_d6.slp"
+    },
+    "speedup_x": 7.7,
+    "delta_g": 3
+  }
+]

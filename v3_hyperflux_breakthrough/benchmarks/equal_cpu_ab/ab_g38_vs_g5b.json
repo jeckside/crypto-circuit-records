@@ -1,0 +1,74 @@
+[
+  {
+    "sbox": "aes-sbox",
+    "seed": "aes-sbox-a32-ad5-g108-gd23-xx76-14.circ.txt",
+    "start": "108@23",
+    "v1_g": 107,
+    "v1_gd": 24,
+    "v1_s": 13.32,
+    "v2_g": 107,
+    "v2_gd": 24,
+    "v2_s": 13.28,
+    "tag": "TIE"
+  },
+  {
+    "sbox": "aes-invsbox",
+    "seed": "aes-invsbox-a28-ad5-g126-gd27-xx98-30.circ.txt",
+    "start": "126@27",
+    "v1_g": 126,
+    "v1_gd": 27,
+    "v1_s": 12.95,
+    "v2_g": 126,
+    "v2_gd": 27,
+    "v2_s": 12.83,
+    "tag": "TIE"
+  },
+  {
+    "sbox": "clefia-s1",
+    "seed": "clefia-s1-a32-ad7-g104-gd26-xx72-20.circ.txt",
+    "start": "104@26",
+    "v1_g": 104,
+    "v1_gd": 26,
+    "v1_s": 12.76,
+    "v2_g": 104,
+    "v2_gd": 26,
+    "v2_s": 3.01,
+    "tag": "TIE"
+  },
+  {
+    "sbox": "sm4-sbox",
+    "seed": "sm4-sbox-a28-ad5-g130-gd25-xx102-38.circ.txt",
+    "start": "130@25",
+    "v1_g": 130,
+    "v1_gd": 25,
+    "v1_s": 12.84,
+    "v2_g": 130,
+    "v2_gd": 25,
+    "v2_s": 12.58,
+    "tag": "TIE"
+  },
+  {
+    "sbox": "aria-s2",
+    "seed": "aria-s2-a29-ad4-g132-gd25-xx103-26.circ.txt",
+    "start": "132@25",
+    "v1_g": 132,
+    "v1_gd": 25,
+    "v1_s": 12.96,
+    "v2_g": 132,
+    "v2_gd": 25,
+    "v2_s": 12.55,
+    "tag": "TIE"
+  },
+  {
+    "sbox": "aes-invsbox",
+    "seed": "aes-invsbox-a28-ad5-g126-gd27-xx98-30.circ.txt",
+    "start": "126@27",
+    "v1_g": 126,
+    "v1_gd": 27,
+    "v1_s": 12.85,
+    "v2_g": 126,
+    "v2_gd": 27,
+    "v2_s": 12.65,
+    "tag": "TIE"
+  }
+]

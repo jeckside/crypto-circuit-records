@@ -2,6 +2,26 @@
 
 **Author:** Eugene Volokitin (`volokitineugene@gmail.com`), Saint Petersburg State University of Aerospace Instrumentation (SUAI)
 
+## Update `v3.0.0` (2026-12-15) — HyperFlux AVX2, Exact 256-Bit ODC S-Box Synthesis, & 346 Unified World Records (141/141 Lean 4 `XorCert` Certified!)
+
+Added [`v3_hyperflux_breakthrough/`](v3_hyperflux_breakthrough/README.md) and [`solvers/hyperflux_v3/`](solvers/hyperflux_v3/README.md), unifying our **V3 Ping-Pong + Orthogonal Transposition-Dual** campaign and **HyperFlux `v23b` + Exact 256-Bit ODC Breakthrough Lab** into **346 strictly non-dominated world records** (explicitly attributing **Joe Bachir**'s [`Joe-b-20/xor-circuit-research`](https://github.com/Joe-b-20/xor-circuit-research) @ `b1583caa`, `XORFlux v9`, `BoolFlux`, and Lean 4 `XorCert`, leaving all `v1.0.0` and `v2.0.0` files untouched):
+
+- **`141` Strictly Non-Dominated Linear `GF(2)` Records Across `40` Standardized Ciphers (`141/141` Lean 4 `XorCert` kernel-certified, `decide +kernel`, `0` `sorry`, `0` dead gates):**
+  - **`41` strict global `g-XOR` world-record beats across `22` ciphers:** `Khazad 332@15` (`-6` global, `-34` vs NIST), `FOX MU8 489@8` (`-7` global, `-51` vs NIST), `Grøstl 339@13` (`-8` global, `-71` vs NIST), `Whirlpool 376@8` (`-7` global @ `-1d`, `-49` vs NIST), `ARIA (128×128) 368@11` (`-14` global, `-19` vs NIST), `KLSW17-M-Inv 308@13` (`-16` global @ `-8d`, `-60` vs NIST), `KLSW17-M 311@13` (`-10` global), `JPST17-Inv 484@10` (`-8` global), `BKL16 433@8` (`-6` global), `LS16 396@7` (`-7` global), `SS17 382@7` (`-7` global), `SKOP15-Inv 314@12` (`-4` global), `CLEFIA M1 98@13` (`-1` global), and **GOST Kuznyechik `l`-step `168@7, 167@8, 166@9, 165@20`** (exact 255-universe Rectangular Tellegen dual Pareto!).
+  - **Massive low-depth `64×64` breakthroughs vs Joe `HEAD b1583caa`:** `JPST17-Inv 525@5` (`-48`), `FOX MU8 572@5` (`-40`), `BKL16 485@4` (`-23`), `SS17 415@4` (`-22`), `Grøstl 439@5` (`-21`) & `368@7` (`-92`!), `LS16 429@4` (`-15`), `Whirlpool 403@5` (`-15`), `Khazad 460@5` (`-7`) & `362@8` (`-72`!), plus first-ever exact `D_min=5` **Combined AES `[MC; InvMC]` `149@5`**.
+- **`205` Strictly Non-Dominated Zero-`NOT` 8-Bit S-Box Records Across `13` Standards (`{AND, XOR, XNOR}`, `#NOT = 0`, `256/256` verified):**
+  - **`CLEFIA S1`:** **`32/7/103/27`** (breaking previous `105` SOTA by `-2` gates!), `35/3/138/29`, `32/4/112/23`, `29/4/128/29`.
+  - **`AES S-Box`:** **`28/5/124/27`** (breaking all-time `28-AND` `125` gate minimum!), `33/4/105/25`, `31/5/110/31`, `32/5/104/28`.
+  - **`SM4 S-Box`:** **`32/7/106/28`** (`-2`), **`28/5/127/28`** (`-3` vs `130`), `28/5/130/22`, `35/3/140/31`.
+  - **`Camellia S1–S4`:** **`32/5/108/26`** (`-2` ×4 via exact bit-rotation), `28/5/128/35`, `35/3/140/26`.
+  - **`Whirlpool S-Box`:** **`25/9/105/30`** (`-10` gates!), `26/8/111/37` (`-5`), `29/7/118/29` (`-8`), `82/4/422/15`, `94/3/434/18`.
+  - **`GOST Kuznyechik Pi` & `SKINNY-8`:** `kuznyechik-pi` `82/4/437/16`, `95/3/448/15`, `123/4/561/12` (depth-12); `skinny8` `8/4/28/10`, `8/4/29/9`.
+- **New Open-Source Engines ([`solvers/hyperflux_v3/`](solvers/hyperflux_v3/README.md)) & Controlled Equal-CPU A/B Suite:**
+  - Pure-Rust AVX2 **`HyperFlux v23b`** (`5.7×–16.7×` faster than `XORFlux v9` C++17, `6W–0L` at equal CPU-s) with `G35` Global Associative Pivot-Hoisting and `G43` Exact `R(u₁) ∩ R(u₂)` Collision Engine; **`G34v2` Two-Sided `SL(n, F₂) × SL(n, F₂)` Beam** (`8W–0L` vs Xiang); **`G32-v3` `Aut(M)` Orbit-Quotient Solver**; **`G38-v2` Zero-AD-Constraint CP-SAT** (`4.5×` speedup); and **`G39/G45-v2` Exact 256-Bit ODC Wire-Fusion Engine**, plus V3's **3-arm equal-CPU strict/repair/Ping-Pong ablation** (with SVG plots).
+- **One-command `v3.0.0` verifier (Python 3 stdlib only):** `python v3_hyperflux_breakthrough/verify_v3.py` (verifies `917/917` SHA-256 digests + `141/141` linear circuits + `205/205` S-box circuits + `141/141` Lean 4 certs).
+
+---
+
 ## Update `v2.0.0` (2026-12-13) — XORFlux Collaboration & Extended Pareto Frontiers
 
 Added [`v2_xorflux_collab/`](v2_xorflux_collab/README.md) with explicit attribution to **Joe Bachir** ([`Joe-b-20/xor-circuit-research`](https://github.com/Joe-b-20/xor-circuit-research)) for the `XORFlux` v8 linear search engine, `circuits/check.py`, `BoolFlux` verifier, `hardware/research/features.py` delay model, and the `bfe51b5` 28-AND AES S-box cores (leaving all `v1.0.0` files untouched):

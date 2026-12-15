@@ -1,0 +1,122 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: G10v2-HyperFlux-v15-W0
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % anubis-clefia-m0-xor92-depth5 32 32   % anubis-clefia-m0; 32x32 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit anubis-clefia-m0-xor92-depth5
+
+  % Description: y = A.x with A in anubis-clefia-m0.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (124): 32 inputs; 32 outputs; 60 intermediates
+  % Tally of gates (92): 92 XOR
+  % Gate depth 5
+  % Gates per gate level: 19 17 25 16 15
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t60
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x23 x31
+XOR t2 x6 x15
+XOR t3 x14 x23
+XOR t4 x7 x15
+XOR t5 x7 x30
+XOR t6 x22 x31
+XOR t7 x12 x21
+XOR t8 x5 x28
+XOR t9 x20 x29
+XOR t10 x21 x29
+XOR t11 x5 x13
+XOR t12 x17 x25
+XOR t13 x8 x17
+XOR t14 x4 x13
+XOR t15 x1 x9
+XOR t16 x0 x9
+XOR t17 x3 x26
+XOR t18 x16 x25
+XOR t19 x10 x19
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t20 t2 t3
+XOR t21 t5 t6
+XOR t22 t1 t4
+XOR t23 x27 t1
+XOR t24 x24 t4
+XOR t25 x11 t4
+XOR t26 t1 t16
+XOR t27 t7 t14
+XOR t28 x6 t11
+XOR t29 x14 t10
+XOR t30 x22 t10
+XOR t31 x30 t11
+XOR t32 t8 t9
+XOR t33 x18 t12
+XOR t34 x2 t15
+XOR t35 x10 t12
+XOR t36 x26 t15
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR t37 x18 t23
+XOR t38 x19 t23
+XOR t39 x3 t25
+XOR t40 x2 t25
+XOR t41 t4 t21
+XOR t42 t17 t21
+XOR t43 x1 t24
+XOR t44 t18 t21
+XOR t45 t19 t20
+XOR t46 t1 t20
+XOR t47 x8 t22
+XOR t48 t22 t35
+XOR t49 t22 t36
+XOR t50 t13 t20
+XOR y6 t28 t32
+XOR y7 t5 t29
+XOR y9 x16 t26
+XOR y14 t29 t32
+XOR y15 t2 t30
+XOR y17 t13 t24
+XOR y22 t27 t30
+XOR y23 t3 t31
+XOR y24 t20 t24
+XOR y30 t27 t31
+XOR y31 t6 t28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR y0 x0 t41
+XOR t51 x4 t39
+XOR t52 x28 t39
+XOR t53 x12 t38
+XOR t54 x20 t38
+XOR t55 t26 t50
+XOR t56 t37 t42
+XOR t57 t43 t44
+XOR t58 t40 t45
+XOR y1 t43 t47
+XOR y3 t42 t48
+XOR y8 t41 t47
+XOR t59 t33 t40
+XOR y16 x16 t46
+XOR y19 t45 t49
+XOR t60 t34 t37
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR y2 t34 t57
+XOR y4 t51 t56
+XOR y5 t8 t53
+XOR y10 t48 t57
+XOR y11 t41 t59
+XOR y12 t53 t56
+XOR y13 t14 t54
+XOR y18 t33 t55
+XOR y20 t54 t58
+XOR y21 t7 t52
+XOR y25 t44 y0
+XOR y26 t49 t55
+XOR y27 t46 t60
+XOR y28 t52 t58
+XOR y29 t9 t51
+end SLP
+end circuit
