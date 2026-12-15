@@ -7,35 +7,35 @@
 
 ---
 
-## 1. Headline Breakthrough Summary (Audited Live December 11, 2026)
+## 1. Summary of v1.0.0 Results (December 11, 2026)
 
 We discover, independently triple-verify, and package **91 headline world-record Boolean and XOR circuits** in `records/FINAL/` (plus a complete **163-circuit** strict Pareto archive for five ISO/IEC standardized S-boxes in `records/r2_iso_super/` and `github_repo/circuits/iso_sboxes_full/`), rigorously audited against live December 11, 2026 baselines (`usnistgov/Circuits`, `Joe-b-20/xor-circuit-research`, `mizopl/we-star`, IACR ePrint 2019–2026, TCHES 2025, `proofminer.org`, `hypersolve.fun`):
 
-### Breakthrough I — Head-to-Head Massacre of Official `usnistgov/Circuits` & `Joe-b-20` Low-Depth Benchmarks (`-3,328` XOR Gates Saved + `8` New `D_min` Depth Records!)
-Using our novel **Layer-by-Layer Shared-Pair Balanced-Tree Constructor** followed by 24-thread Rust **Surgical Pincer** and **DAG-Adjacent Value-Set Optimization**, we simultaneously smash **14 official NIST `64×64` and `32×32` low-depth benchmarks** by **−9 to −564 XOR gates each** (total **−3,328 XOR gates saved** head-to-head against live Dec-11-2026 `Joe-b-20/xor-circuit-research` & `usnistgov/Circuits`), including **3 depth-5 circuits that strictly dominate Joe-b-20's depth-6 records at strictly smaller depth (`5 < 6`)**:
-- **`Khazad` (`64×64`, `d=5`)**: `1055@5 → 491@5` (**−564 XOR gates / −53.5%!**) and `d=6`: `478@6 → 463@6` (**−15 gates**)
-- **`FOX MU8` (`64×64`, `d=5`)**: `1078@5 → 640@5` (**−438 XOR gates / −40.6%!**)
+### Part I — Low-Depth Linear Layer Improvements (-3,328 XOR Gates, 8 New `D_min` Realizations)
+Using our novel **Layer-by-Layer Shared-Pair Balanced-Tree Constructor** followed by 24-thread Rust **Surgical Pincer** and **DAG-Adjacent Value-Set Optimization**, we improve **14 official NIST `64×64` and `32×32` low-depth benchmarks** by **−9 to −564 XOR gates each** (total **−3,328 XOR gates saved** head-to-head against live Dec-11-2026 `Joe-b-20/xor-circuit-research` & `usnistgov/Circuits`), including **3 depth-5 circuits that strictly dominate Joe-b-20's depth-6 records at strictly smaller depth (`5 < 6`)**:
+- **`Khazad` (`64×64`, `d=5`)**: `1055@5 → 491@5` (**−564 XOR gates / −53.5%**) and `d=6`: `478@6 → 463@6` (**−15 gates**)
+- **`FOX MU8` (`64×64`, `d=5`)**: `1078@5 → 640@5` (**−438 XOR gates / −40.6%**)
 - **`klsw17-m-8x8-gf256-inv` (`64×64`)**: `868@5 → 441@5` (**−427 gates / −49.2%!** — dominates `490@6` by `−49g, −1d`!) and `490@6 → 423@6` (**−67 gates**)
 - **`jpst17-8x8-gf256-inv` (`64×64`)**: `1027@5 → 605@5` (**−422 gates / −41.1%!** — dominates `641@6` by `−36g, −1d`!) and `641@6 → 593@6` (**−48 gates**)
 - **`skop15-8x8-gf256-inv` (`64×64`, `d=5`)**: `726@5 → 405@5` (**−321 gates / −44.2%!** — dominates `408@6` by `−3g, −1d`!)
-- **`Whirlpool / Maelstrom` (`64×64`, `d=5`)**: `759@5 → 450@5` (**−309 gates / −40.7%!**)
-- **`skop15-8x8-gf256` (`64×64`, `d=5`)**: `712@5 → 466@5` (**−246 gates / −34.6%!**)
-- **`bkl16-8x8-gf256` (`64×64`, `d=4`)**: `725@4 → 518@4` (**−207 gates / −28.6%!**)
-- **`skop15-8x8-gf16` (`32×32`, `d=4`)**: `361@4 → 224@4` (**−137 gates / −38.0%!**)
-- **`ss17-8x8-gf16` (`32×32`, `d=4`)**: `335@4 → 217@4` (**−118 gates / −35.2%!**)
+- **`Whirlpool / Maelstrom` (`64×64`, `d=5`)**: `759@5 → 450@5` (**−309 gates / −40.7%**)
+- **`skop15-8x8-gf256` (`64×64`, `d=5`)**: `712@5 → 466@5` (**−246 gates / −34.6%**)
+- **`bkl16-8x8-gf256` (`64×64`, `d=4`)**: `725@4 → 518@4` (**−207 gates / −28.6%**)
+- **`skop15-8x8-gf16` (`32×32`, `d=4`)**: `361@4 → 224@4` (**−137 gates / −38.0%**)
+- **`ss17-8x8-gf16` (`32×32`, `d=4`)**: `335@4 → 217@4` (**−118 gates / −35.2%**)
 - **`Grøstl` (SHA-3 Finalist, `64×64`, `d=5`)**: `502@5 → 493@5` (**−9 gates**)
 - **8 Brand-New Minimum-Achievable-Depth (`D_min`) Realizations** (matching the exact mathematical lower bound `ceil(log2(max row weight))` where NEITHER `usnistgov/Circuits` NOR `Joe-b-20` had any circuit at that depth!): `ls16-8x8-gf256` (**`460@4`**, `D_min: 5→4`), `ss17-8x8-gf256` (**`456@4`**, `D_min: 5→4`), `klsw17-m-8x8-gf256` (**`394@5`**, `D_min: 6→5`), `klsw17-m-8x8-gf16` (**`194@5`**), `klsw17-m-8x8-gf16-inv` (**`219@5`**), `skop15-8x8-gf16-inv` (**`235@5`**), `Whirlwind M0` (**`206@5`**), `Whirlwind M1` (**`232@5`**).
 - **GOST R 34.12-2015 `Kuznyechik` single-step `l`-function (`8×128`)**: **`196@7`** (`−52.8%` vs 415 direct XORs at exact theoretical minimum depth `D_min = 7`).
 
-### Breakthrough II — Complete World-Record Boolean Circuit Families for FIVE Internationally Standardized ISO/IEC 18033-3 & ISO/IEC 29192-2 S-Boxes (`163` Strict Pareto Circuits, `#NOT = 0`, 256/256 Verified!)
-By proving exact $\mathrm{GF}(2^8)^{-1}$ affine equivalences against official IETF RFC specifications (`RFC 3713`, `RFC 5794`, `RFC 6114`, `RFC 8998`) and running **2,040-automorphism conjugation across 41 compact tower-field cores** followed by our **256-bit SIMD Polarity-Aware Rust S-Box Optimizer**, we establish unprecedented zero-`NOT` `{AND, XOR, XNOR}` frontiers — including **FIRST-EVER `28-AND` (minimum multiplicative complexity)** and **FIRST-EVER `AD = 3` (minimum multiplicative depth)** realizations for ALL FIVE international standards:
+### Part II — Zero-`NOT` Boolean Circuits for Five ISO/IEC Standardized S-Boxes (163 Pareto Circuits)
+By proving exact $\mathrm{GF}(2^8)^{-1}$ affine equivalences against official IETF RFC specifications (`RFC 3713`, `RFC 5794`, `RFC 6114`, `RFC 8998`) and running **2,040-automorphism conjugation across 41 compact tower-field cores** followed by our **256-bit SIMD Polarity-Aware Rust S-Box Optimizer**, we obtain zero-`NOT` `{AND, XOR, XNOR}` frontiers — including **FIRST-EVER `28-AND` (minimum multiplicative complexity)** and **FIRST-EVER `AD = 3` (minimum multiplicative depth)** realizations for ALL FIVE international standards:
 - **`CLEFIA S1` (`ISO/IEC 29192-2`, `RFC 6114`):** **`32/5/105/24`** (105 total gates, `#NOT=0` — within 2 gates of the all-time AES S-box record!), `33/4/107/23`, `33/4/108/19`, `34/4/120/14` (`GD=14`), **first-ever `28-AND`** (`128@26`, `131@23` at `AD=4`), **first-ever `AD=3`** (`142@27`, `154@16`).
 - **`ARIA S2⁻¹ / SB4` (`ISO/IEC 18033-3`, `RFC 5794`):** **`32/5/107/25`** (107 gates, `#NOT=0`), `33/4/109/21`, `33/4/113/16`, **first-ever `28-AND`** (`131@25`, `132@23` at `AD=4`), **first-ever `AD=3`** (`142@25`).
 - **`ARIA S2 / SB2` (`ISO/IEC 18033-3`, `RFC 5794`):** **`32/7/108/24`** & **`32/5/109/25`** (`#NOT=0`), `32/4/116/19`, **first-ever `28-AND`** (`129@27`, `134@24`), **first-ever `AD=3`** (`140@31`).
 - **`SM4 S-Box` (`ISO/IEC 18033-3`, `GB/T 32907`, `RFC 8998`):** **`32/7/108/27`** (**−7 gates vs published `32-AND` SM4 `115`**, matching Wei et al.'s `108` total gates while cutting `AND` count to `32` and using `0 NOT`!), `32/5/112/22`, `32/4/116/21`, `33/4/115/17`, **first-ever `28-AND`** (`130@26`, `134@20` at `AD=4`), **first-ever `AD=3`** (`143@27`).
 - **`Camellia S1, S2, S3, S4` (`ISO/IEC 18033-3`, `RFC 3713`):** **`32/5/110/23`** and **`33/4/110/22`** (`#NOT=0`), **first-ever `28-AND`** (`129@27`), **first-ever `AD=3`** (`143@25`) — with exact 1-bit wire rotations verified 256/256 giving **`S2, S3, S4` at 0 extra gates**.
 
-### Breakthrough III — Round-1 AES & Standardized Linear Layer Pareto Records (All 33 Retained & Re-Verified!)
+### Part III — AES InvS-Box, Combined AES Linear Layer, and Standardized `d-XOR` Pareto Circuits
 - **Tier-1 `AES InvS-Box` (strict zero-`NOT` `{AND, XOR, XNOR}`, `A=32, AD=5`):** **`110@19`**, **`111@17`**, **`112@16`** (`−4` gates vs `mizopl/we-star` PR `usnistgov/Circuits#2`; `−10` gates vs NIST `122@16`; eliminates the unary `NOT` gate of `Joe-b-20`'s `112@16`).
 - **Unified `AES [MixColumns; InvMixColumns]` (`64×32` simultaneous DAG):** **`132@14 .. 149@6`** (`−44` XOR gates / `−25.0%` vs `88+88=176`).
 - **24 `d-XOR` Pareto Records across 8 Standardized Ciphers:** `Whirlpool` (`392@7..390@9`), `Grøstl` (`354@12..349@14`), `Khazad` (`342@12..340@14`), `FOX MU8` (`506@8..500@10`), `Twofish` (`107@9`), `CLEFIA M1` (`100@8`), `Whirlwind M0` (`169@11..163@18`), `Whirlwind M1` (`180@11..170@18`).
@@ -44,7 +44,7 @@ By proving exact $\mathrm{GF}(2^8)^{-1}$ affine equivalences against official IE
 
 ## 2. Complete 91-Circuit Triple-Verified Record Catalog (`records/FINAL/`)
 
-### Part I-A: 14 Head-to-Head Official NIST/Joe-b-20 Low-Depth World Records (`-3,328` XOR Gates Saved!)
+### Part I-A: 14 Low-Depth Linear Improvements (-3,328 XOR Gates)
 | Primitive | Model | New Circuit | Live Dec-2026 SOTA | Exact Delta | `.slp` SHA-256 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Khazad (NESSIE, 64x64)** | `d-XOR(5)` | `491 XOR @ d=5 (64x64)` | 1055@5 (Joe-b-20 Nov 2026) / 366@18 (NIST) | -564 XOR gates (-53.5%) at depth 5 | `1b61efef6d6d97d2` |
@@ -75,7 +75,7 @@ By proving exact $\mathrm{GF}(2^8)^{-1}$ affine equivalences against official IE
 | **Whirlwind M1 (32x32)** | `d-XOR(5) [NEW D_min=5]` | `232 XOR @ d=5 (32x32)` | No d=5 circuit (published D_min=6: 200@6 Joe / 187@16 NIST) | NEW D_min=5 (theoretical minimum ceil(log2 19)=5) at 232 XOR | `dd502fd30ab177f3` |
 | **Kuznyechik l-step (GOST R 34.12-2015, 8x128)** | `d-XOR(7) [Exact D_min=7]` | `196 XOR @ d=7 (8x128)` | 415 direct XORs (GOST R 34.12-2015 single-step l-function) | -219 XOR gates (-52.8%) at exact theoretical minimum depth D_min=7 | `9d09c681793629c6` |
 
-### Part II: 34 Triple-Verified Crown-Jewel Circuits for ISO/IEC 18033-3 & ISO/IEC 29192-2 S-Boxes (`#NOT = 0`)
+### Part II: 34 Selected ISO/IEC 18033-3 & ISO/IEC 29192-2 S-Box Circuits (`#NOT = 0`)
 | Primitive | Model | New Circuit | Previous Published SOTA | Exact Delta | `.slp` SHA-256 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **CLEFIA S1 (ISO/IEC 29192-2, RFC 6114)** | `{AND, XOR, XNOR} (#NOT=0)` | `A=32, AD=5, G=105, GD=24 (XOR=58, XNOR=15, NOT=0)` | No published <=113-gate 32-AND #NOT=0 circuit (absent from NIST/Joe-b-20) | 105 total gates at 32 AND, AD=5, GD=24, #NOT=0 (within 2 gates of AES record!) | `6310578114640430` |

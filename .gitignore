@@ -1,7 +1,12 @@
 __pycache__/
 *.pyc
+target/
+.venv/
+*.exe
+*.pdb
 *.aux
 *.log
 *.bbl
 *.blg
 *.out
+.DS_Store
