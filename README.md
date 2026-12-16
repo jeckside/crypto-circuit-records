@@ -2,6 +2,8 @@
 
 **Author:** Eugene Volokitin (`volokitineugene@gmail.com`), Saint Petersburg State University of Aerospace Instrumentation (SUAI)
 
+**Preprint (15 pages, PDF + LaTeX source):** [`paper/main.pdf`](paper/main.pdf) — *HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-NOT S-Box Circuits* (December 16, 2026)
+
 This repository collects independently verified combinational circuits for standardized symmetric-key linear layers (`g-XOR` and depth-bounded `d-XOR`) and 8-bit S-boxes (`{AND, XOR, XNOR}`, `#NOT = 0`), together with formal Lean 4 proofs and open-source synthesis tools in Rust and Python.
 
 All circuits use NIST NCFF (`.circ.txt`) and straight-line program (`.slp`) formats and are checked against [`usnistgov/Circuits`](https://github.com/usnistgov/Circuits) (`12030e3`) and [`Joe-b-20/xor-circuit-research`](https://github.com/Joe-b-20/xor-circuit-research) (`b1583caa`).
@@ -94,7 +96,8 @@ See [`v3/README.md`](v3/README.md) and [`v3/METHODS.md`](v3/METHODS.md) for comp
 │   ├── mc90_hunter/           # v2 AES MixColumns 90@4 hardware-pair search
 │   ├── kraft_huffman_sat_engine/  # v2 depth-rebalancing + CaDiCaL SAT engine
 │   └── sbox_transfer_and_sat/ # v2 2,040-automorphism transfer & SAT-LNS scripts
-├── paper/                     # v1.0.0 LaTeX preprint and compiled PDF
+├── paper/                     # IACR ePrint manuscript (15p PDF, LaTeX, vector figures, eprint bundle)
+├── CITATION.cff               # GitHub / Zenodo citation metadata
 ├── REPORT.md                  # v1.0.0 technical report
 ├── verify_all.py              # v1.0.0 verifier
 └── verify_circuit_independent.py
@@ -121,9 +124,9 @@ Linear-circuit benchmarks, NCFF checkers (`circuits/check.py`, `circuits/crossch
 ```bibtex
 @misc{volokitin2026circuits,
   author       = {Eugene Volokitin},
-  title        = {Cryptographic Boolean and XOR Circuit Records (v4.0.0)},
+  title        = {{HyperFlux}, {BoolHyperFlux}, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-{NOT} {S}-Box Circuits},
   year         = {2026},
   howpublished = {\url{https://github.com/jeckside/crypto-circuit-records}},
-  note         = {MIT License}
+  note         = {Releases \texttt{v3.0.0} and \texttt{v4.0.0}, MIT License}
 }
 ```

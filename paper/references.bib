@@ -10,13 +10,29 @@
   title        = {{NIST} Circuit Complexity Project and \texttt{usnistgov/Circuits}},
   howpublished = {\url{https://csrc.nist.gov/projects/circuit-complexity}},
   year         = {2026},
-  note         = {Commit \texttt{3d807741} / \texttt{12030e3187}}
+  note         = {Repository commit \texttt{12030e3}}
+}
+
+@misc{joeb2026,
+  author       = {Joe Bachir},
+  title        = {\texttt{xor-circuit-research}: {XORFlux}, {BoolFlux}, and {Lean}~4 {XorCert} Circuit Records},
+  howpublished = {\url{https://github.com/Joe-b-20/xor-circuit-research}},
+  year         = {2026},
+  note         = {Repository commit \texttt{b1583caa}}
+}
+
+@misc{volokitin2026repo,
+  author       = {Eugene Volokitin},
+  title        = {\texttt{crypto-circuit-records}: Verified Linear Layers, Zero-{NOT} {S}-Boxes, {Lean}~4 Proofs, and Pure-{Rust} Solvers},
+  howpublished = {\url{https://github.com/jeckside/crypto-circuit-records}},
+  year         = {2026},
+  note         = {Tags \texttt{v3.0.0} and \texttt{v4.0.0}, MIT License}
 }
 
 @inproceedings{bp2010,
   author    = {Joan Boyar and Ren{\'e} Peralta},
   title     = {A New Combinational Logic Minimization Technique with Applications to Cryptology},
-  booktitle = {SEA 2010},
+  booktitle = {Experimental Algorithms (SEA 2010)},
   series    = {LNCS},
   volume    = {6049},
   pages     = {178--189},
@@ -27,12 +43,74 @@
 @inproceedings{bp2012,
   author    = {Joan Boyar and Ren{\'e} Peralta},
   title     = {A Small Depth-16 Circuit for the {AES} {S}-Box},
-  booktitle = {SEC 2012},
+  booktitle = {Information Security and Privacy Research (SEC 2012)},
   series    = {IFIP AICT},
   volume    = {376},
   pages     = {287--298},
   publisher = {Springer},
   year      = {2012}
+}
+
+@article{kranz2017,
+  author  = {Thorsten Kranz and Gregor Leander and Ko Stoffelen and Friedrich Wiemer},
+  title   = {Shorter Linear Straight-Line Programs for {MDS} Matrices},
+  journal = {IACR Transactions on Symmetric Cryptology},
+  volume  = {2017},
+  number  = {4},
+  pages   = {188--211},
+  year    = {2017}
+}
+
+@article{jean2017,
+  author  = {J{\'e}r{\'e}my Jean and Thomas Peyrin and Siang Meng Sim and Jade Tourteaux},
+  title   = {Optimizing Implementations of Lightweight Building Blocks},
+  journal = {IACR Transactions on Symmetric Cryptology},
+  volume  = {2017},
+  number  = {4},
+  pages   = {130--168},
+  year    = {2017}
+}
+
+@inproceedings{beierle2016,
+  author    = {Christof Beierle and Thorsten Kranz and Gregor Leander},
+  title     = {Lightweight Multiplication in $\mathrm{GF}(2^n)$ with Applications to {MDS} Matrices},
+  booktitle = {Advances in Cryptology -- CRYPTO 2016, Part I},
+  series    = {LNCS},
+  volume    = {9814},
+  pages     = {625--653},
+  publisher = {Springer},
+  year      = {2016}
+}
+
+@article{tan2020,
+  author  = {Quan Quan Tan and Thomas Peyrin},
+  title   = {Improved Heuristics for Short Linear Programs},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
+  volume  = {2020},
+  number  = {1},
+  pages   = {203--230},
+  year    = {2020}
+}
+
+@article{xiang2020,
+  author  = {Zejun Xiang and Xiangyong Zeng and Da Lin and Zhenzhen Bao and Shasha Zhang},
+  title   = {Optimizing Implementations of Linear Layers},
+  journal = {IACR Transactions on Symmetric Cryptology},
+  volume  = {2020},
+  number  = {2},
+  pages   = {120--145},
+  year    = {2020}
+}
+
+@inproceedings{lin2021,
+  author    = {Da Lin and Zejun Xiang and Xiangyong Zeng and Shasha Zhang},
+  title     = {A Framework to Optimize Implementations of Matrices},
+  booktitle = {Topics in Cryptology -- CT-RSA 2021},
+  series    = {LNCS},
+  volume    = {12704},
+  pages     = {609--632},
+  publisher = {Springer},
+  year      = {2021}
 }
 
 @misc{wei2019,
@@ -45,27 +123,17 @@
 @article{maximov2019,
   author  = {Alexander Maximov and Patrik Ekdahl},
   title   = {New Circuit Minimization Techniques for Smaller and Faster {AES} {SBoxes}},
-  journal = {IACR TCHES},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
   volume  = {2019},
   number  = {4},
   pages   = {91--125},
   year    = {2019}
 }
 
-@article{xiang2020,
-  author  = {Zejun Xiang and Xiangyong Zeng and Da Lin and Zhenzhen Bao and Shasha Zhang},
-  title   = {Optimizing Implementations of Linear Layers},
-  journal = {IACR ToSC},
-  volume  = {2020},
-  number  = {2},
-  pages   = {120--145},
-  year    = {2020}
-}
-
 @article{jeon2025,
   author  = {Yongjin Jeon and Seungjun Baek and Giyoon Kim and Jongsung Kim},
-  title   = {A Framework for Generating {S}-Box Circuits with Boyar--Peralta Algorithm-Based Heuristics, and Its Applications to {AES}, {SNOW3G}, and {Saturnin}},
-  journal = {IACR TCHES},
+  title   = {A Framework for Generating {S}-Box Circuits with {Boyar--Peralta} Algorithm-Based Heuristics, and Its Applications to {AES}, {SNOW3G}, and {Saturnin}},
+  journal = {IACR Transactions on Cryptographic Hardware and Embedded Systems},
   year    = {2025}
 }
 
@@ -76,19 +144,53 @@
   year         = {2026}
 }
 
-@misc{joeb2026,
-  author       = {{Joe-b-20}},
-  title        = {\texttt{xor-circuit-research}: {XORFlux} and {BoolFlux} Circuit Records},
-  howpublished = {\url{https://github.com/Joe-b-20/xor-circuit-research}},
-  year         = {2026},
-  note         = {Live audit December 11, 2026}
+@inproceedings{bpu2016,
+  author    = {Alex Biryukov and L{\'e}o Perrin and Aleksei Udovenko},
+  title     = {Reverse-Engineering the {S}-Box of {Streebog}, {Kuznyechik} and {STRIBOBr1}},
+  booktitle = {Advances in Cryptology -- EUROCRYPT 2016, Part I},
+  series    = {LNCS},
+  volume    = {9665},
+  pages     = {372--402},
+  publisher = {Springer},
+  year      = {2016}
 }
 
-@misc{mizopl2026,
-  author       = {{mizopl}},
-  title        = {{NIST} {AES} Straight-Line Circuits (\texttt{usnistgov/Circuits\#2})},
-  howpublished = {\url{https://github.com/mizopl/we-star}},
-  year         = {2026}
+@article{calik2018,
+  author  = {{\c{C}}a{\u{g}}da{\c{s}} {\c{C}}al{\i}k and Meltem S{\"o}nmez Turan and Ren{\'e} Peralta},
+  title   = {The Multiplicative Complexity of 6-Variable {Boolean} Functions},
+  journal = {Cryptography and Communications},
+  volume  = {11},
+  pages   = {93--107},
+  year    = {2019}
+}
+
+@inproceedings{kauers2023,
+  author    = {Manuel Kauers and Jakob Moosbauer},
+  title     = {Flip Graphs for Matrix Multiplication},
+  booktitle = {Proceedings of the 2023 International Symposium on Symbolic and Algebraic Computation (ISSAC 2023)},
+  pages     = {381--388},
+  publisher = {ACM},
+  year      = {2023}
+}
+
+@inproceedings{demoura2021,
+  author    = {Leonardo de Moura and Sebastian Ullrich},
+  title     = {The {Lean}~4 Theorem Prover and Programming Language},
+  booktitle = {Automated Deduction -- CADE 28},
+  series    = {LNCS},
+  volume    = {12699},
+  pages     = {625--635},
+  publisher = {Springer},
+  year      = {2021}
+}
+
+@book{bcs1997,
+  author    = {Peter B{\"u}rgisser and Michael Clausen and M. Amin Shokrollahi},
+  title     = {Algebraic Complexity Theory},
+  series    = {Grundlehren der mathematischen Wissenschaften},
+  volume    = {315},
+  publisher = {Springer},
+  year      = {1997}
 }
 
 @misc{rfc3713,
@@ -114,7 +216,7 @@
 
 @misc{rfc8998,
   author       = {Paul Yang},
-  title        = {{ShangMi} ({SM}) Cipher Suites for {TLS} 1.3 ({SM4} Specification)},
+  title        = {{ShangMi} ({SM}) Cipher Suites for {TLS}~1.3 ({SM4} Specification)},
   howpublished = {IETF RFC 8998 / ISO/IEC 18033-3 / GB/T 32907},
   year         = {2021}
 }

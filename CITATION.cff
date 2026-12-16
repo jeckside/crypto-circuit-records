@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use these circuits, Lean 4 proofs, or pure-Rust solvers, please cite this work."
+type: software
+title: "HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-NOT S-Box Circuits"
+version: "4.0.0"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/jeckside/crypto-circuit-records"
+url: "https://github.com/jeckside/crypto-circuit-records"
+authors:
+  - family-names: Volokitin
+    given-names: Eugene
+    email: volokitineugene@gmail.com
+    affiliation: "Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia"
+keywords:
+  - combinational circuit minimization
+  - linear straight-line programs
+  - d-XOR
+  - g-XOR
+  - observability don't-cares
+  - multiplicative complexity
+  - binary tensor rank
+  - flip graphs
+  - Lean 4 formal verification
+  - symmetric-key cryptography
+preferred-citation:
+  type: article
+  title: "HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-NOT S-Box Circuits"
+  authors:
+    - family-names: Volokitin
+      given-names: Eugene
+      email: volokitineugene@gmail.com
+      affiliation: "Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia"
+  year: 2026
+  month: 12
+  url: "https://github.com/jeckside/crypto-circuit-records/blob/main/paper/main.pdf"

@@ -1,23 +1,49 @@
-\documentclass[10.5pt,a4paper]{article}
-\usepackage[margin=0.85in]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.82in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
 \usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{listings}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{listings}
+\usepackage{hyperref}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-NOT S-Box Circuits},
+  pdfauthor={Eugene Volokitin}
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
 
 \lstset{
   basicstyle=\ttfamily\scriptsize,
   columns=fullflexible,
   frame=single,
-  breaklines=true
+  breaklines=true,
+  xleftmargin=2pt,
+  xrightmargin=2pt
 }
 
-\title{\textbf{Breaking Low-Depth Linear Layer and ISO/IEC S-Box Circuit Records via Layer-Wise Shared-Pair Trees, DAG-Adjacent Value-Set Search, and 2,040-Automorphism Tower-Field Transfer}}
+\definecolor{cOurs}{HTML}{1B4F72}
+\definecolor{cJoe}{HTML}{B9770E}
+\definecolor{cNist}{HTML}{922B21}
+\definecolor{cBarA}{HTML}{2E86C1}
+\definecolor{cBarB}{HTML}{148F77}
+
+\title{\textbf{HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization:\\[2pt]
+\large Machine-Checked Linear Layers and Zero-\texttt{NOT} S-Box Circuits}}
 
 \author{
   Eugene Volokitin\\
@@ -25,449 +51,519 @@
   \small \texttt{volokitineugene@gmail.com}
 }
 
-\date{December 11, 2026}
+\date{December 16, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present two algorithmic advances for combinational Boolean and XOR circuit synthesis and apply them across the official NIST Circuit Complexity linear benchmark suite and five internationally standardized ISO/IEC 18033-3 and ISO/IEC 29192-2 block-cipher S-boxes.
+We present a general-purpose suite of bit-parallel Rust/AVX2 synthesis engines and algebraic decomposition methods for combinational linear layers over $\mathbb{F}_2$ and 8-bit nonlinear S-boxes in the strict zero-\texttt{NOT} basis $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$, without any cipher-specific heuristics.
 
-First, for low-depth $2$-input \texttt{d-XOR} linear layers over $\mathbb{F}_2^n$, we introduce a \emph{Layer-by-Layer Shared-Pair Balanced-Tree Constructor} coupled with 24-thread Rust \emph{Surgical Pincer} (MFFC + shared-hub cone excision) and \emph{DAG-Adjacent Value-Set Optimization} ($2\!\to\!1$ and $3\!\to\!2$ helper collapses in primal and dual $M^\top$ spaces). Head-to-head against live December~11, 2026 records in \texttt{usnistgov/Circuits} and \texttt{Joe-b-20/xor-circuit-research}, our method achieves \textbf{14 direct low-depth world records saving a combined 3,328 XOR gates} (up to \textbf{$-564$ gates / $-53.5\%$} on Khazad at depth~5, \textbf{$-438$} on FOX MU8, \textbf{$-427$} on KLSW17-M inverse, \textbf{$-422$} on JPST17 inverse, \textbf{$-321$} on SKOP15 inverse, and \textbf{$-309$} on Whirlpool), with three depth-5 circuits strictly dominating published depth-6 records at strictly smaller depth ($5<6$). We additionally establish \textbf{8 brand-new minimum-achievable-depth ($D_{\min}$) realizations} matching the exact information-theoretic bound $\lceil \log_2(\max_i \mathrm{wt}(M_i))\rceil$ on official NIST $64\times 64$ and $32\times 32$ MDS matrices, plus a $196$-XOR depth-7 ($D_{\min}$) circuit for the GOST R 34.12-2015 Kuznyechik single-step $\ell$-function ($-52.8\%$ vs.\ direct evaluation).
+For $2$-input \texttt{g-XOR} and depth-bounded \texttt{d-XOR}($D$) linear circuits, we first diagnose a controlled three-arm ablation ($3.33$\,CPU-h per arm) on \texttt{XORFlux~v9}, showing that internal $+1$-depth \texttt{depth.repair} moves consume $5.3\%$ of fleet CPU across $2.46\times 10^6$ proposals with $0.00\%$ acceptance and $0/29$ target-depth wins, whereas fixed-depth external basin jumps achieve $2.6\times$ larger total savings. We then introduce \texttt{HyperFlux}, a cache-local Rust AVX2 incremental ValueSet engine featuring $O(G)$ global associative pivot hoisting, required-depth-filtered fanout-$1/2/3$ intersection collapse, interior layer-cut resynthesis ($M = R\cdot L$), online full-state primal/transpose flips ($M \leftrightarrow M^\top$), depth-bounded two-sided $\mathrm{SL}(m,\mathbb{F}_2)\times\mathrm{SL}(n,\mathbb{F}_2)$ beam search, and rectangular Tellegen transposition coupled with complete $255$-variable CP-SAT. Against the combined public frontier of \texttt{usnistgov/Circuits} (\texttt{12030e3}) and \texttt{Joe-b-20/xor-circuit-research} (\texttt{b1583caa}), our combined \texttt{v3.0.0}\,$\cup$\,\texttt{v4.0.0} archive yields \textbf{148 mutually non-dominated linear circuits across 43 ciphers} (\textbf{144 strictly improving on both repositories} across 42 ciphers, plus 4 improvements over \texttt{b1583caa} on AES InvMixColumns), lowering the unconstrained \texttt{g-XOR} minimum on \textbf{22 ciphers} (and lowering depth at the global minimum on 5 more), including Khazad $332@15$ and $460@5$, FOX~MU8 $489@8$ and $570@5$, Gr\o{}stl $339@13$ and $439@5$, Whirlpool $376@8$ and $401@5$, BKL16 $433@8$ and $485@4$, KLSW17-M-Inv $308@13$, ARIA $128\times 128$ $368@11$, Kuznyechik $\ell$-step $165@20$ ($168@7$ at $D_{\min}=7$), and QARMA-64/128 at depth~$2$. All \textbf{166 archived linear circuits} across \texttt{v3/} and \texttt{v4/} carry kernel-checked \textbf{Lean~4 \texttt{XorCert}} proofs (\texttt{decide +kernel}, zero \texttt{sorry}, zero \texttt{native\_decide}).
 
-Second, we prove exact $\mathbb{F}_{2^8}$-inversion affine equivalences for five internationally standardized S-boxes---\textbf{CLEFIA $S_1$}, \textbf{ARIA $S_2$ ($SB_2$)}, \textbf{ARIA $S_2^{-1}$ ($SB_4$)}, \textbf{SM4}, and \textbf{Camellia $S_1$--$S_4$}---and perform exhaustive 2,040-automorphism conjugation across 41 distinct compact tower-field cores followed by 256-bit SIMD polarity-aware zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ optimization. We establish \textbf{163 strictly non-dominated zero-\texttt{NOT} Pareto circuits} across all five standards, reaching \textbf{105 total gates} for CLEFIA $S_1$ ($A=32,\mathrm{AD}=5,\mathrm{GD}=24$), \textbf{107 gates} for ARIA $S_2^{-1}$, \textbf{108 gates} for ARIA $S_2$ and SM4 ($-7$ gates vs.\ published 32-AND SM4), and \textbf{110 gates} for Camellia $S_1$--$S_4$ (with 0-gate wire-rotation derivations for $S_2,S_3,S_4$), together with the \textbf{first-ever 28-AND} (minimum multiplicative complexity, $128$--$134$ gates) and \textbf{first-ever $\mathrm{AD}=3$} (minimum multiplicative depth, $140$--$143$ gates) circuits for all five international standards. Combined with our 33 retained AES Inverse S-Box (zero-\texttt{NOT}), unified AES $[\mathrm{MC};\mathrm{InvMC}]$, and standardized \texttt{d-XOR} Pareto records, all \textbf{91 headline circuits} pass zero-trust triple verification: Rust internal check, independent pure-Python verifier with 100\%-rejected negative tamper tests, and warning-free MSVC C99 (\texttt{/TC /W4 /WX /O2}) bitsliced execution.
+For 8-bit S-boxes ($\#\mathrm{NOT}=0$, $256/256$ exact), we introduce: (i) \texttt{BoolHyperFlux}, a pure-Rust 256-bit (\texttt{[u64; 4]}) observability don't-care (ODC) optimizer computing exact $\mathrm{care}[w]$ masks in $26$--$29\,\mu\text{s}$ on $103$-gate circuits and delivering a \textbf{$49.4\times$ geometric-mean iter/CPU-s speedup} ($3\text{W}$--$0\text{L}$--$3\text{T}$) over Python ODC search in equal-CPU A/B tests; (ii) exhaustive $2{,}040$-automorphism $\mathbb{F}_{2^8}^{-1}$ conjugation with zero-AD multi-zone CP-SAT; and (iii) a \textbf{hierarchical $(3+3+2)$ binary tensor-rank factorization} reducing any black-box 8-bit S-box at multiplicative depth $\mathrm{AD}\le 4$ to $\#\mathrm{AND} = 33 + R(T)$ for a $32\times 7\times 7$ binary tensor $T$. Using a Kauers--Moosbauer flip-graph with $O(1)$ \texttt{u128} 2-step triangle lookahead and Phase-2 sparsity annealing (\texttt{tensor\_flip\_v3}), we break the generic $82$-AND ($R\le 49$) depth-4 barrier on both \textbf{GOST Kuznyechik $\pi$ ($82\to 80$ ANDs)} and \textbf{ISO Whirlpool ($82\to 79$ ANDs)}. Across 13 standardized S-boxes we obtain \textbf{251 mutually non-dominated zero-\texttt{NOT} circuits} (\textbf{247 strictly undominated} by all zero-\texttt{NOT} baselines in both repositories), including CLEFIA $S_1$ $32/7/103/25$, SM4 $32/7/106/28$, ARIA $S_2$ $32/5/106/26$, Camellia $S_1$--$S_4$ $28/5/126/26$ and $32/5/108/22$ ($\times 4$), and Whirlpool $25/10/102/30$. All circuits, Lean~4 proofs, A/B JSON telemetry, and pure-Rust solvers are released under the MIT license, and we explicitly separate formally verified results from unresolved open conjectures.
 \end{abstract}
 
-\section{Introduction and Model Disambiguation}
-Minimizing combinational gate count and logic depth of standardized cryptographic S-boxes and MDS linear layers directly improves ASIC/FPGA latency, bitsliced throughput, and masked side-channel cost~\cite{bp2010,bp2012,wei2019,maximov2019,xiang2020,jeon2025,jean2026}. Throughout this paper we enforce strict model separation:
+\medskip
+\noindent\textbf{Keywords:} Combinational circuit minimization, linear straight-line programs, \texttt{d-XOR}/\texttt{g-XOR}, observability don't-cares, multiplicative complexity, binary tensor rank, flip graphs, Lean~4 formal verification.
+
+%==============================================================================
+\section{Introduction and Formal Circuit Models}
+\label{sec:intro}
+
+The combinational complexity of linear diffusion layers and 8-bit nonlinear S-boxes governs hardware area, critical-path latency, bitsliced software throughput, and side-channel masking cost across standardized symmetric-key primitives~\cite{bp2010,bp2012,kranz2017,jean2017,maximov2019,wei2019,tan2020,xiang2020,lin2021,jeon2025,jean2026}. Two long-standing practical obstacles have limited automated synthesis on large standardized primitives ($64\times 64$ and $128\times 128$ MDS matrices, as well as dense or algebraically unstructured 8-bit S-boxes):
+\begin{enumerate}
+  \item \textbf{Basin trapping and one-sided bias in linear DAG search:} Constructive heuristics such as Boyar--Peralta / RNBP~\cite{bp2010,tan2020} and one-sided row reduction~\cite{xiang2020,lin2021} build circuits unidirectionally from inputs to outputs, while local move sets (single-gate removal or depth-relaxing repair) stall on saturated $300$--$600$-gate low-depth DAGs.
+  \item \textbf{Bit-level ODC cost and multiplicative depth barriers in S-box synthesis:} Exact observability don't-care (ODC) reasoning over all $2^8 = 256$ inputs is powerful in the $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ basis, but expensive in interpreted implementations; meanwhile, black-box depth-4 realizations of non-inversion 8-bit S-boxes (such as GOST Kuznyechik $\pi$ and ISO Whirlpool) have long been bounded by the $82$-AND generic $(6+2)$ / trivial tensor-rank ceiling.
+\end{enumerate}
+
+\paragraph{Strict Model Definitions.}
+To ensure exact comparability with the NIST Circuit Complexity Project (\texttt{usnistgov/\allowbreak Circuits}, commit \texttt{12030e3})~\cite{nistcircuits} and the \texttt{XORFlux}/\allowbreak\texttt{BoolFlux} benchmark archive (\texttt{Joe-b-20/\allowbreak xor-circuit-research}, commit \texttt{b1583caa})~\cite{joeb2026}, we enforce two strictly separated combinational models throughout this work:
+
+\begin{definition}[Linear \texttt{g-XOR} and \texttt{d-XOR}($D$) Circuits]
+Given $M \in \mathbb{F}_2^{m \times n}$, a 2-input linear straight-line program (SLP) over input wires $x_0,\dots,x_{n-1}$ is an acyclic sequence of $G$ gates $t_k = u_k \oplus v_k$ ($k=0,\dots,G-1$) with $u_k, v_k \in \{x_0,\dots,x_{n-1}, t_0,\dots,t_{k-1}\}$, $u_k \neq v_k$, and output assignments $y_i \in \{x_0,\dots,x_{n-1},t_0,\dots,t_{G-1}\}$ such that $y_i = \bigoplus_{j=0}^{n-1} M_{i,j} x_j$ for all $0 \le i < m$ (LSB0 indexing matching~\cite{nistcircuits,joeb2026}). Every gate has depth $\mathrm{dep}(t_k) = 1 + \max(\mathrm{dep}(u_k),\mathrm{dep}(v_k))$ with $\mathrm{dep}(x_j) = 0$. The circuit has gate count $G$ and depth $D = \max_i \mathrm{dep}(y_i)$, with zero dead gates (every $t_k$ lies on a directed path to some $y_i$). A circuit is \emph{minimum-depth} if $D = D_{\min}(M) := \lceil \log_2(\max_i \mathrm{wt}(M_i)) \rceil$.
+\end{definition}
+
+\begin{definition}[Zero-\texttt{NOT} Nonlinear S-Box Basis]
+Given an 8-bit S-box $S : \mathbb{F}_2^8 \to \mathbb{F}_2^8$ (MSB0 ordering matching~\cite{nistcircuits}), a zero-\texttt{NOT} circuit is an acyclic 2-input DAG using strictly gates in $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$, with $\#\mathrm{NOT}=0$, zero constant literals, zero self-inputs ($u_k \neq v_k$), and zero dead gates. We evaluate each circuit by the four-tuple $(A, \mathrm{AD}, G, \mathrm{GD})$: total \texttt{AND} count $A$, multiplicative depth $\mathrm{AD}$ (maximum number of \texttt{AND} gates on any input-to-output path), total gate count $G = A + \#\mathrm{XOR} + \#\mathrm{XNOR}$, and total gate depth $\mathrm{GD}$. A tuple $p$ \emph{strictly dominates} $q$ iff $p \le q$ componentwise and $p \neq q$.
+\end{definition}
+
+\paragraph{Summary of Contributions.}
+All algorithms described in Sections~\ref{sec:linear}--\ref{sec:nonlinear} are completely general over arbitrary binary matrices and arbitrary 8-bit S-boxes, with zero cipher-specific rules, and are distributed in five zero-dependency Rust crates under the MIT license~\cite{volokitin2026repo}:
+\begin{enumerate}
+  \item \textbf{Empirical diagnosis of depth-repair vs.\ fixed-depth basin jumps (Section~\ref{sec:ablation}):} Equal-CPU three-arm ablation ($3.33$\,CPU-h/arm) proving that $+1$-depth \texttt{depth.repair} achieves $0/2{,}459{,}000$ accepted moves while consuming $5.3\%$ of CPU, whereas short fixed-depth SAT/Rust/transpose kicks increase total gate savings from $-7$ to $-18$.
+  \item \textbf{\texttt{HyperFlux} + Two-Sided $\mathrm{SL}\times\mathrm{SL}$ Beam + Tellegen Duality (Section~\ref{sec:linear}):} Pure-Rust AVX2 linear synthesis with non-local associative hoisting, FO1/2/3 intersection collapse, middle layer-cut resynthesis, online $M\leftrightarrow M^\top$ island flips, depth-bounded two-sided elimination, and exact $255$-variable transposed CP-SAT, yielding \textbf{148 Pareto circuits across 43 ciphers} (\textbf{144 strictly beating both NIST~\cite{nistcircuits} and \texttt{b1583caa}~\cite{joeb2026}}, lowering unconstrained \texttt{g-XOR} minima on \textbf{22 ciphers}).
+  \item \textbf{\texttt{BoolHyperFlux} 256-bit SIMD ODC Engine (Section~\ref{sec:boolhf}):} Exact $O(1)$ fanout-1 care-set propagation plus cone-masked toggle, 12 zero-allocation ODC/MITM/LNS passes, achieving a \textbf{$49.4\times$ geometric-mean iter/CPU-s speedup} ($3\text{W}$--$0\text{L}$--$3\text{T}$) over Python ODC search under equal Win32 CPU budgets, combined with $2{,}040$-automorphism $\mathbb{F}_{2^8}^{-1}$ conjugation and zero-AD CP-SAT.
+  \item \textbf{Hierarchical $(3+3+2)$ $32\times 7\times 7$ Tensor-Rank Factorization (Section~\ref{sec:tensor}):} A general black-box $\mathrm{AD}\le 4$ S-box construction with $\#\mathrm{AND} = 33 + R(T)$ paired with a \texttt{u128} triangle-lookahead + sparsity-annealing flip-graph (\texttt{tensor\_flip\_v3}) that breaks the generic $82$-AND barrier on both GOST Kuznyechik $\pi$ ($80$ ANDs) and ISO Whirlpool ($79$ ANDs).
+  \item \textbf{Five-Layer Zero-Trust Certification with 166/166 Lean~4 Proofs (Section~\ref{sec:verify}):} Every archived linear circuit in \texttt{v3/} (141) and \texttt{v4/} (25) carries a self-contained Lean~4 \texttt{XorCert} kernel proof (\texttt{decide +kernel}), alongside independent tamper-tested verification and full cross-check compatibility with~\cite{joeb2026}.
+\end{enumerate}
+
+%==============================================================================
+\section{Linear $\mathrm{GF}(2)$ Circuit Synthesis}
+\label{sec:linear}
+
+\subsection{HyperFlux: Cache-Local Rust AVX2 Incremental ValueSet Search}
+\label{sec:hyperflux}
+
+Incremental ValueSet search (as implemented in \texttt{XORFlux}~\cite{joeb2026}) maintains a valid \texttt{d-XOR}($D$) circuit by storing each wire's bitvector value $v(w) \in \mathbb{F}_2^n$ (packed as \texttt{[u64; 2]} for $n \le 128$), its earliest depth $d_{\mathrm{arr}}(w)$, its required depth $d_{\mathrm{req}}(w) = D - \mathrm{height}(w)$, and its consumer list. Removing a helper wire $u$ invalidates its immediate consumers, which must be repaired using available masks at legal depths.
+
+Our pure-Rust engine \texttt{HyperFlux} (\texttt{solvers/\allowbreak hyperflux/} in \texttt{v3}, upgraded to \texttt{solvers/\allowbreak hyperflux\_v25/} in \texttt{v4}) eliminates interpreter and heap-allocation overhead through flat arena arrays, \texttt{u32} wire indices, AVX2/BMI2 bitset operations (\texttt{-C target-cpu=native}), and four non-local search mechanisms that resolve plateau trapping on mature $300$--$600$-gate DAGs:
+
+\paragraph{1. $O(G)$ Global Associative Pivot Hoisting (\texttt{move\_global\_hoist}).}
+Consider every fanout-1 linear chain $z = u \oplus c$ where $u = a \oplus b$ has fanout $1$. By associativity over $\mathbb{F}_2$, the two alternative factorizations $z = (a \oplus c) \oplus b$ and $z = (b \oplus c) \oplus a$ require the missing intermediate masks $m_1 = a \oplus c$ or $m_2 = b \oplus c$, provided $\max(d_{\mathrm{arr}}(a), d_{\mathrm{arr}}(c)) + 1 \le d_{\mathrm{req}}(z) - 1$ (and symmetrically for $m_2$). In a single $O(G)$ pass, \texttt{HyperFlux} pre-filters every candidate by exact $O(V)$ required depth $d_{\mathrm{req}}[z]$ and hashes all legal candidate masks across the entire DAG:
 \begin{itemize}
-  \item \textbf{\texttt{g-XOR} / \texttt{d-XOR}($D$):} Acyclic 2-input XOR straight-line programs over $\mathbb{F}_2^n$ with exact output depth $\le D$ (LSB0 matrix convention matching~\cite{nistcircuits,joeb2026}).
-  \item \textbf{Zero-\texttt{NOT} S-Box Basis $\{\mathrm{AND}, \mathrm{XOR}, \mathrm{XNOR}\}$:} Strictly 2-input acyclic combinational circuits with $\#\mathrm{NOT}=0$, zero constants, and zero self-inputs, tracking exact $(A, \mathrm{AD}, G, \mathrm{GD})$ under MSB0 bit ordering matching NIST~\cite{nistcircuits}.
+  \item If a candidate mask $m$ already exists as a live wire $w$ with $d_{\mathrm{arr}}(w) \le d_{\mathrm{req}}(z) - 1$, rewiring $z \leftarrow w \oplus b$ deletes $u$ immediately ($\Delta G = -1$).
+  \item If an absent mask $m$ occurs across $k \ge 2$ disjoint fanout-1 chains $\{z_1,\dots,z_k\}$, materializing $m$ once as a single shared wire replaces all $k$ private helpers $\{u_1,\dots,u_k\}$, yielding an immediate non-local saving of $\Delta G = -(k - 1)$ gates.
 \end{itemize}
 
-\section{Algorithmic Innovations}
+\paragraph{2. Deterministic FO1/FO2/FO3 Intersection Collapse (\texttt{col}).}
+For any helper gate $u$ with fanout $f \in \{1,2,3\}$ and consumers $C(u)$, let $R(u) \subseteq \mathbb{F}_2^n$ denote the set of replacement masks $m$ such that every consumer $z \in C(u)$ can be re-expressed using $m$ and existing live wires within $d_{\mathrm{req}}[z]$. When two distinct helpers $u_1, u_2$ satisfy $R(u_1) \cap R(u_2) \neq \emptyset$, any $m \in R(u_1) \cap R(u_2)$ replaces both gates with at most one gate ($\Delta G \le -1$, or $\Delta G = -2$ if $m$ already exists). Pre-filtering candidate sets with exact $d_{\mathrm{req}}[v]$ eliminated invalid depth proposals and lifted \texttt{col} to a $100\%$ strict-win acceptance rate in \texttt{HyperFlux~v24/v25} telemetry.
 
-\subsection{Layer-by-Layer Shared-Pair Balanced-Tree Constructor for Low-Depth Linear Layers}
-Existing low-depth linear optimizers (such as naive balanced XOR trees used as search seeds in~\cite{joeb2026}) expand each target row independently at minimum achievable depth $D_{\min} = \lceil \log_2(\max_i \mathrm{wt}(M_i))\rceil$, inflating $64\times 64$ depth-4/5 circuits to $700$--$1{,}078$ gates. Our constructor builds the circuit bottom-up layer by layer ($\ell = 1, \dots, D$): at layer $\ell$, every active target representation $R_i$ (a set of available wire indices of depth $\le \ell-1$) must shrink to cardinality $|R_i'| \le 2^{D-\ell}$. Rather than pairing terms per row independently, we greedily select the globally highest-frequency unordered pair $\{u,v\}$ across all active rows whose replacement reduces $\max(0, |R_i| - 2^{D-\ell})$, emitting a single shared gate $w = u \oplus v$ at exact depth $\ell$ and updating every containing row simultaneously, then completing remaining excess terms in each row via minimum-weight pairs. This single deterministic constructor already cuts $64\times 64$ depth-5 gate counts by $30$--$50\%$ in under 0.5\,s before local search even begins.
+\paragraph{3. Layer-Cut Middle Resynthesis (\texttt{move\_layer\_cut\_resynth}).}
+Depth-bounded circuits frequently lock into suboptimal mid-DAG bottlenecks around depth $\ell \in \{2,\dots,D-2\}$. Given a selected subset of $K \in \{4,\dots,9\}$ wires on a depth cut $\ell$ and their ancestor support $S$ of depth $\le \ell - 1$, the induced sub-problem defines a local binary matrix $M_{\mathrm{loc}} = R \cdot L$ mapping $S$ to the cut targets. \texttt{HyperFlux~v24/v25} excises the private MFFC of these $K$ wires and resynthesizes $M_{\mathrm{loc}}$ via exact local Branch-and-Bound (up to $700$ search nodes) interleaved with primal/dual depth-bounded RNBP, preserving all external wire interfaces and exact global depth $\le D$. In our equal-CPU benchmark (Section~\ref{sec:ab}), this single operator broke the saturated \texttt{whirlpool-maelstrom} $403@5$ plateau down to $402@5$ inside $15$\,s.
 
-\subsection{Surgical Pincer and DAG-Adjacent Value-Set Optimization ($2\!\to\!1$ and $3\!\to\!2$)}
-Starting from the shared-pair tree (in both primal $M$ and dual $M^\top$ spaces), we interleave:
+\paragraph{4. Online Full-State Transposition ($M \leftrightarrow M^\top$) and 4-Role Parallel Tempering.}
+Bottom-up search is structurally asymmetric: a local minimum of $M$ in ValueSet neighborhood topology is rarely a local minimum of its transposed DAG $M^\top$. Rather than invoking separate external processes, \texttt{HyperFlux~v24/v25} performs zero-overhead online full-state DAG reversal ($M \leftrightarrow M^\top$) inside worker islands, paired with a 4-role parallel tempering pool: standard strict local search, aggressive LNS, a \emph{Macro-Basin Low-Depth Jumper} ($k=7\dots 14$, saddle burst $4\dots 9$ even at $D \in \{4..7\}$), and \emph{Consensus-Core Weighted Path Relinking} combining diverse elite archives (ranked by symmetric mask difference) with algebraic bridge masks $a \oplus b$.
+
+\subsection{Depth-Bounded Two-Sided $\mathrm{SL}(m,\mathbb{F}_2)\times\mathrm{SL}(n,\mathbb{F}_2)$ Beam Search}
+\label{sec:slbeam}
+
+Row-reduction algorithms~\cite{xiang2020,lin2021} reduce a binary matrix $M \in \mathbb{F}_2^{n\times n}$ strictly from the left ($L_k\cdots L_1 M = P$, where $P$ is a permutation matrix), which corresponds to extracting XOR gates only from the output side. In \texttt{sl\_reduce\_beam} (\texttt{v3}) and its generalized depth-bounded rectangular successor \texttt{g50\_slbeam} (\texttt{solvers/\allowbreak g50\_slbeam/} in \texttt{v4}), we apply simultaneous left row operations and right column operations:
+\[
+  L_k \cdots L_1 \, M \, R_1 \cdots R_\ell = P,
+\]
+meeting in the middle. Each left step $L_t$ adds one row to another (an output-side XOR gate with depth counted backward from outputs, $l_{\mathrm{tail}}$), while each right step $R_s$ adds one column to another (an input-side XOR gate with arrival depth $r_{\mathrm{depth}}$). A beam state is pruned in $O(1)$ time whenever any active entry $(i,j)$ with $M'_{i,j}=1$ violates the exact depth-compatibility invariant
+\[
+  r_{\mathrm{depth}}[j] + l_{\mathrm{tail}}[i] > D_{\mathrm{cap}}.
+\]
+This lifts two-sided matrix reduction to arbitrary rectangular matrices $M \in \mathbb{F}_2^{m \times n}$ under strict depth caps and directly discovered \texttt{clefia-m1} $98@13$ from scratch (improving on $99@9$ / NIST $103@10$).
+
+\subsection{Rectangular Tellegen Transposition and Automorphism Quotients}
+\label{sec:tellegen}
+
+By the transposition principle for linear arithmetic circuits (Tellegen's theorem)~\cite{bcs1997}, reversing all directed edges of a linear DAG computing $y = Mx$ yields a circuit for $z = M^\top w$ of identical depth $D$ and exact gate count:
+
+\begin{proposition}[Rectangular Tellegen Gate-Count Identity]
+\label{prop:tellegen}
+Let $M \in \mathbb{F}_2^{m \times n}$ have no zero rows, no zero columns, no unit rows, no unit columns, and no duplicate rows or columns. Every acyclic 2-input XOR circuit for $M$ with $G$ gates and depth $D$ transforms in $O(G+m+n)$ time (via edge reversal and fanout-tree expansion/contraction) into an acyclic 2-input XOR circuit for $M^\top$ of depth $\le D$ and exact gate count
+\[
+  G(M^\top) = G(M) + m - n.
+\]
+\end{proposition}
+\begin{proof}
+In the primal DAG with $n$ inputs, $G$ fanin-2 gates, and $m$ outputs, the total number of internal wire-fanout edges $E = 2G$ satisfies $\sum_{v \in V_{\mathrm{in}} \cup V_{\mathrm{gate}}} \mathrm{outdeg}(v) = 2G + m$ (counting one terminal edge per output). Reversing all edges swaps in-degrees and out-degrees: each node $v$ with original out-degree $d^+(v) \ge 1$ becomes a summation of $d^+(v)$ terms requiring exactly $d^+(v) - 1$ two-input XOR gates, while each original fanin-2 gate becomes a fanout-2 split. Summing over all $n + G$ non-output vertices gives
+\[
+  G(M^\top) = \sum_{v \in V_{\mathrm{in}} \cup V_{\mathrm{gate}}} \bigl(d^+(v) - 1\bigr) = (2G + m) - (n + G) = G + m - n.
+\]
+Ordering each reversed fanout tree as a Huffman tree on dual arrival depths preserves $\mathrm{dep}(M^\top) \le D$.
+\end{proof}
+
+\paragraph{Application to GOST Kuznyechik $\ell$-step ($8 \times 128 \to 128 \times 8$).}
+Direct search on the $8 \times 128$ single-step $\ell$-function of GOST R 34.12-2015~\cite{gost2015} operates in an astronomical ambient space of $2^{128}-1$ linear masks. Transposing to $M^\top \in \mathbb{F}_2^{128 \times 8}$ collapses the \emph{entire} space of all possible intermediate signals to the finite universe $\mathbb{F}_2^8 \setminus \{0\}$ of size $255$. Solving the exact 255-variable time-indexed CP-SAT formulation over $\mathbb{F}_2^8 \setminus \{0\}$ and transposing back via Proposition~\ref{prop:tellegen} immediately yields the minimum-depth $D_{\min}=7$ realization $168@7$ and Pareto frontier $167@8$, $166@9$, $165@20$ ($-13$ gates vs.\ prior best $178@7$, and $-60.2\%$ vs.\ $415$ direct XORs).
+
+\paragraph{Matrix Automorphism Quotients (\texttt{quotient\_rnbp}, \texttt{quotient\_hf}).}
+For block-circulant and Hadamard $64\times 64$ MDS matrices (such as Khazad, Whirlpool, Gr\o{}stl, BKL16, and ARIA), we detect the permutation automorphism group $\mathrm{Aut}(M)$ automatically and synthesize over a subgroup chain $|H| = 8 \to 4 \to 2 \to 1$, compressing symmetric $64\times 64$ instances into $20$--$65$ canonical orbit gates before breaking symmetry with \texttt{HyperFlux}.
+
+%==============================================================================
+\section{Nonlinear Zero-\texttt{NOT} S-Box Synthesis}
+\label{sec:nonlinear}
+
+\subsection{BoolHyperFlux: Pure-Rust 256-Bit SIMD Exact ODC Engine}
+\label{sec:boolhf}
+
+Every wire $w$ in an 8-bit S-box circuit computes a truth table $\mathrm{val}[w] \in \{0,1\}^{256}$, represented natively as four 64-bit words (\texttt{[u64; 4]}) enabling single-cycle bitwise AVX2 operations with zero heap allocation. The central algebraic object of \texttt{BoolHyperFlux} (\texttt{solvers/boolhyperflux/}, generation \texttt{G48}--\texttt{G48-v3}) is the exact 256-bit \emph{observability don't-care} (ODC) mask $\mathrm{care}[w] \in \{0,1\}^{256}$:
+\[
+  \mathrm{care}[w](x) = 1 \iff \exists\, j \in \{0,\dots,7\} : y_j(x) \neq y_j^{(w \leftarrow \neg w)}(x),
+\]
+i.e., the exact subset of the 256 inputs on which flipping wire $w$ alters at least one primary output bit. Any local rewrite replacing wire $w$ with a signal $f$ satisfying $((\mathrm{val}[w] \oplus f) \wedge \mathrm{care}[w]) = 0$ is guaranteed $256/256$ exact even when $f \neq \mathrm{val}[w]$ globally.
+
+Computing $\mathrm{care}[w]$ naively by toggling every wire and re-evaluating the entire circuit requires $O(G^2)$ word operations. \texttt{BoolHyperFlux} exploits exact fanout-1 backward propagation combined with descendant-cone bitmasks:
+
+\begin{proposition}[Exact $O(1)$ Fanout-1 ODC Propagation]
+\label{prop:odc}
+Let $w$ be an internal non-output wire with fanout $1$ whose unique consumer is gate $z = \mathrm{op}(w, v)$. Then for all $x \in \mathbb{F}_2^8$:
+\[
+  \mathrm{care}[w] = \begin{cases}
+    \mathrm{care}[z], & \text{if } \mathrm{op} \in \{\mathrm{XOR}, \mathrm{XNOR}\},\\
+    \mathrm{care}[z] \wedge \mathrm{val}[v], & \text{if } \mathrm{op} = \mathrm{AND}.
+  \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Since $w$ reaches primary outputs exclusively through $z$, flipping $w$ at input $x$ alters an output bit iff it flips $z(x)$ \emph{and} flipping $z(x)$ alters an output bit (which holds iff $\mathrm{care}[z](x)=1$). For $\mathrm{XOR}$/$\mathrm{XNOR}$, flipping $w$ always flips $z(x)$; for $z = w \wedge v$, flipping $w$ flips $z(x)$ iff $v(x) = 1$.
+\end{proof}
+
+Processing gates in reverse topological order, \texttt{BoolHyperFlux} applies Proposition~\ref{prop:odc} in $O(1)$ for every fanout-1 wire (typically $55$--$70\%$ of all gates in compact S-boxes), and evaluates only the sparse bitmask-restricted descendant cone $\mathrm{desc}[w]$ when $\mathrm{fanout}(w) \ge 2$. On a single core, exact full-circuit $\mathrm{care}[\cdot]$ computation completes in \textbf{$26$--$29\,\mu\text{s}$} on $103$-gate circuits and \textbf{$161\,\mu\text{s}$} on $437$-gate Kuznyechik circuits (verified bit-for-bit against brute-force toggling in \texttt{boolhyperflux selftest}).
+
+Built atop fast exact $\mathrm{care}[\cdot]$, \texttt{BoolHyperFlux} executes 12 zero-allocation passes that strictly maintain $\#\mathrm{NOT}=0$ and $256/256$ correctness:
 \begin{enumerate}
-  \item \textbf{Surgical Pincer (\texttt{pincer\_opt.rs}):} 24-thread MFFC + shared-hub cone excision paired with exact \texttt{PairMap64} Branch-and-Bound resynthesis, multi-fanout gauge shifts $w \mapsto w \oplus u$, and periodic $M \leftrightarrow M^\top$ dual bounces with Huffman fanout recombination and Bellman--Ford minimum-depth re-parenting.
-  \item \textbf{DAG-Adjacent Value-Set Search (\texttt{vset.rs}):} Unlike random helper-pair removal (which rarely cancels on 450-gate $64\times 64$ DAGs), we restrict $2\!\to\!1$ and $3\!\to\!2$ helper-collapse neighborhoods to wires that share a common consumer or have an immediate parent--child edge, preserve topological roots in bridge search, and allocate 50\% of threads to $M^\top$ dual space.
+  \item \textbf{0-Gate ODC Substitution:} Replace wire $u_2$ by an earlier wire $u_1$ whenever $((\mathrm{val}[u_1] \oplus \mathrm{val}[u_2]) \wedge \mathrm{care}[u_2]) = 0$, or $((\mathrm{val}[u_1] \oplus \neg \mathrm{val}[u_2]) \wedge \mathrm{care}[u_2]) = 0$ when every consumer of $u_2$ is linear (absorbing the negation at zero cost by flipping $\mathrm{XOR} \leftrightarrow \mathrm{XNOR}$).
+  \item \textbf{ODC AND-Killer \& AND-Input Shrink:} Replace an \texttt{AND} gate $z$ with a single \texttt{XOR}/\texttt{XNOR} gate whenever a linear pair matches $\mathrm{val}[z]$ on $\mathrm{care}[z]$, or replace an \texttt{AND} input with an earlier/shallower wire preserving $\mathrm{val}[z]$ on $\mathrm{care}[z]$.
+  \item \textbf{FO1 ODC Pair Collapse \& Tunneling:} Collapse a gate $z$ and its fanout-1 parent $u$ into a single gate matching $\mathrm{val}[z]$ on $\mathrm{care}[z]$, or execute zero-cost polarity/depth-neutral ODC tunnels.
+  \item \textbf{Joint ODC Wire Fusion:} Fuse two distinct gates $(u_1, u_2)$ into a single gate matching $\mathrm{care}[u_1] \vee \mathrm{care}[u_2]$ whenever there exist polarities $s_1, s_2 \in \{0,1\}$ with $(((\mathrm{val}[u_1]\oplus s_1) \oplus (\mathrm{val}[u_2]\oplus s_2)) \wedge \mathrm{care}[u_1] \wedge \mathrm{care}[u_2]) = 0$.
+  \item \textbf{Exact MITM 3-for-2 \& $2\text{-AND} \to 1\text{-AND}+\mathrm{XOR}$ ODC Resynthesis:} Meet-in-the-middle table lookup over \texttt{[u64; 4]} truth tables resynthesizing small 2--3-gate windows under their exact union care-set.
+  \item \textbf{Global $k$-Way Associative Hoist \& Nonlinear $R(u_1) \cap R(u_2)$ Collision Engine:} Lifts the linear hoisting and FO1/FO2 intersection operators of Section~\ref{sec:hyperflux} into $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ by canonicalizing every truth table as $\min(t, \neg t)$.
+  \item \textbf{$\mathrm{GL}(2,\mathbb{F}_2)$ AND-Star Twists, Bilinear Shear \& Depth Tree-Balance:} Applies $\#\mathrm{AND}$-preserving algebraic identities such as $(a\wedge b) \oplus (a \wedge c) = a \wedge (b \oplus c)$, polarity twists, and critical-path associative tree balancing to shrink $\mathrm{GD}$.
+  \item \textbf{Linear Sub-DAG Large Neighborhood Search (\texttt{OP~12}, \texttt{pass\_linear\_subdag\_lns}):} Extracts connected $5$--$12$-gate purely linear sub-DAGs weaving between \texttt{AND} layers, harvests all globally available earlier 256-bit wires as zero-cost context masks, resynthesizes the sub-DAG via arrival-AD-constrained RNBP, and absorbs constant parities via \texttt{XNOR} ($\#\mathrm{NOT}=0$).
 \end{enumerate}
 
-\subsection{2,040-Automorphism $\mathbb{F}_{2^8}$ Conjugation and Polarity-Aware SIMD S-Box Optimization}
-Every 8-bit S-box of the form $S(x) = Q(I(P(x \oplus c_{\mathrm{in}}))) \oplus c_{\mathrm{out}}$, where $I(z)=z^{254}$ over $\mathbb{F}_{2^8}\cong \mathbb{F}_2[x]/(x^8+x^4+x^3+x+1)$, admits an exact 2,040-element automorphism group via $I(u) = (\alpha \cdot I(\alpha u^{2^k}))^{2^{8-k}}$ ($\alpha \in \mathbb{F}_{2^8}^\times$, $k \in \{0,\dots,7\}$). We prove exact $(P, c_{\mathrm{in}}, Q, c_{\mathrm{out}})$ equivalences directly from official RFC tables for \textbf{SM4}~\cite{rfc8998}, \textbf{Camellia $S_1$}~\cite{rfc3713}, \textbf{ARIA $S_2$ and $S_2^{-1}$}~\cite{rfc5794}, and \textbf{CLEFIA $S_1$}~\cite{rfc6114}. For each target S-box, we decompose 41 compact AES S-Box and InvS-Box tower-field cores (covering $A=28,32,33,34,35$ and $\mathrm{AD}=3,4,5,7$) into $(\text{Top}, \text{Core}, \text{Bot})$, score all 2,040 conjugates, synthesize minimal conjugated $(\text{Top}', \text{Bot}')$ layers via Rust \texttt{build}+\texttt{dual-lns}, reassemble with zero \texttt{NOT} gates (emitting at most sibling \texttt{XNOR} gates at identical depth), and refine globally using our 256-bit SIMD polarity-aware \texttt{sbox\_opt.rs} engine.
+\subsection{2,040-Automorphism $\mathbb{F}_{2^8}^{-1}$ Conjugation and Zero-AD Multi-Zone CP-SAT}
+\label{sec:conj}
 
-\section{Main Experimental Results}
+Five internationally standardized S-boxes---CLEFIA $S_1$~\cite{rfc6114}, SM4~\cite{rfc8998}, Camellia $S_1$--$S_4$~\cite{rfc3713}, ARIA $S_2$ and $S_2^{-1}$~\cite{rfc5794}---are affinely equivalent to the AES finite-field inverter $I(z) = z^{254}$ over $\mathbb{F}_{2^8} \cong \mathbb{F}_2[x]/(x^8+x^4+x^3+x+1)$~\cite{wei2019}:
+\[
+  S(x) = Q\bigl(I(P(x \oplus c_{\mathrm{in}}))\bigr) \oplus c_{\mathrm{out}}, \qquad P, Q \in \mathrm{GL}(8,\mathbb{F}_2).
+\]
+Because $I$ commutes with scaling and Frobenius squaring via $I(u) = \bigl(\alpha \cdot I(\alpha u^{2^k})\bigr)^{2^{8-k}}$ for every $\alpha \in \mathbb{F}_{2^8}^\times$ and $k \in \{0,\dots,7\}$, every compact core decomposition $(\mathrm{Top}, \mathrm{Core}, \mathrm{Bot})$ of AES S-Box or InvS-Box generates an exact orbit of $255 \times 8 = 2{,}040$ distinct conjugate linear boundaries $(\mathrm{Top}', \mathrm{Bot}')$ with identical nonlinear core $(A, \mathrm{AD})$ and exact affine-constant transport $e' = B_m(\texttt{0x63}) \oplus e_b$. For Camellia, $S_2, S_3, S_4$ derive from $S_1$ at exactly $0$ extra gates via RFC~3713 1-bit input/output rotations.
+
+In our \texttt{v3}/\texttt{v4} pipeline, every new compact champion core is conjugated across all $2{,}040$ automorphisms in parallel, its top/bottom linear layers are solved to provable optimality over the complete $255$-vector space $\mathbb{F}_2^8\setminus\{0\}$ via CP-SAT, and the assembled zero-\texttt{NOT} circuit is globally refined by multi-zone CP-SAT and \texttt{BoolHyperFlux}. Notably, when every \texttt{AND} gate's minimum multiplicative depth already satisfies the target $\mathrm{AD}$ and candidate linear recipes are pre-filtered by $\mathrm{AD}$ legality, explicit per-vertex $\mathrm{ad}_v$ constraints in the CP-SAT model become redundant; removing them reduces recipe counts by $46\%$--$59\%$ and accelerates optimality proofs by $\approx 4.5\times$ without affecting soundness.
+
+\subsection{Hierarchical $(3+3+2)$ $32\times 7\times 7$ Binary Tensor-Rank Factorization}
+\label{sec:tensor}
+
+For algebraically unstructured or non-inversion 8-bit S-boxes (such as GOST Kuznyechik $\pi$ and ISO Whirlpool at low multiplicative depth $\mathrm{AD}=4$), tower-field conjugation does not apply. Standard generic $(6+2)$ constructions evaluate all 6-bit monomials (cf.\ multiplicative complexity bounds for $6$-variable functions~\cite{calik2018}) and multiplex over the remaining 2 bits, hitting a well-known ceiling of $82$ \texttt{AND} gates at $\mathrm{AD}=4$. We break this ceiling universally via a hierarchical $(3+3+2)$ binary tensor formulation:
+
+\begin{theorem}[Hierarchical $(3+3+2)$ $32\times 7\times 7$ Tensor-Rank Bound]
+\label{thm:tensor332}
+Let $S : \mathbb{F}_2^8 \to \mathbb{F}_2^8$ be any 8-bit Boolean map, and partition its input as $x = (a, b, c) \in \mathbb{F}_2^3 \times \mathbb{F}_2^3 \times \mathbb{F}_2^2$. Expanding each output bit $S_i$ over the algebraic normal form of $c$,
+\[
+  S_i(a,b,c) = F_{i,0}(a,b) \oplus c_0 F_{i,1}(a,b) \oplus c_1 F_{i,2}(a,b) \oplus (c_0 c_1) F_{i,3}(a,b),
+\]
+yields $32$ six-variable functions $F_r(a,b)$ ($r \in \{0,\dots,31\}$) whose bilinear cross-terms in the $7$-dimensional non-constant monomial bases $m(a), m(b) \in \mathbb{F}_2^7$ define an exact third-order binary tensor $T \in \mathbb{F}_2^{32 \times 7 \times 7}$:
+\[
+  F_r(a,b) = \gamma_r \oplus P_r(m(a)) \oplus Q_r(m(b)) \oplus \sum_{j=1}^{7}\sum_{k=1}^{7} T_{r,j,k}\, m_j(a)\, m_k(b).
+\]
+If $T$ admits an $\mathbb{F}_2$-tensor decomposition of rank $R$, then $S$ admits a zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ circuit of multiplicative depth $\mathrm{AD} \le 4$ with at most
+\[
+  \#\mathrm{AND} = 4 + 4 + 1 + R + 24 = 33 + R
+\]
+\texttt{AND} gates. In particular, the trivial rank $R \le 7\times 7 = 49$ recovers the generic $82$-AND ceiling for every 8-bit S-box, and every unit reduction $R < 49$ saves one \texttt{AND} gate.
+\end{theorem}
+\begin{proof}
+All four nonlinear monomials of $a$ ($a_0a_1, a_0a_2, a_1a_2, a_0a_1a_2$) require $4$ \texttt{AND} gates at $\mathrm{AD}=2$; symmetrically $m(b)$ uses $4$ \texttt{AND} gates at $\mathrm{AD}=2$, and $c_0 c_1$ uses $1$ \texttt{AND} gate at $\mathrm{AD}=1$ ($9$ \texttt{AND}s total). Given $T = \sum_{q=1}^{R} w^{(q)} \otimes \alpha^{(q)} \otimes \beta^{(q)}$ with $w^{(q)} \in \mathbb{F}_2^{32}$ and $\alpha^{(q)}, \beta^{(q)} \in \mathbb{F}_2^7$, we compute linear combinations $u_q = \langle \alpha^{(q)}, m(a)\rangle$ and $v_q = \langle \beta^{(q)}, m(b)\rangle$ via linear maps $M_a, M_b \in \mathbb{F}_2^{R \times 7}$, evaluate $p_q = u_q \wedge v_q$ using $R$ parallel \texttt{AND} gates at $\mathrm{AD} \le 3$, and linearly assemble all $32$ values $F_r(a,b)$ via $M_{\mathrm{mid}} \in \mathbb{F}_2^{32 \times (R+14)}$ (absorbing every $\gamma_r = 1$ via \texttt{XNOR} so $\#\mathrm{NOT}=0$). Finally, for each $i \in \{0,\dots,7\}$, evaluating $c_0 F_{i,1}$, $c_1 F_{i,2}$, and $(c_0 c_1) F_{i,3}$ uses $3$ \texttt{AND} gates at $\mathrm{AD} \le 4$ ($3 \times 8 = 24$ \texttt{AND}s), giving $9 + R + 24 = 33 + R$ \texttt{AND}s.
+\end{proof}
+
+\paragraph{Flip-Graph Rank Search with \texttt{u128} Triangle Lookahead and Phase-2 Sparsity Annealing (\texttt{tensor\_flip\_v3}).}
+To minimize $R(T)$ below $49$, we adapt the binary flip-graph paradigm of Kauers and Moosbauer~\cite{kauers2023} to $32\times 7\times 7$ tensors in pure Rust (\texttt{solvers/\allowbreak tensor\_flip\_v3/}). Because the two small axes satisfy $d_1 = d_2 = 7$, each axis contains only $2^7 - 1 = 127$ distinct nonzero vectors. \texttt{tensor\_flip\_v3} packs all active $\alpha^{(q)}$ and $\beta^{(q)}$ vectors into two \texttt{u128} bitmasks (\texttt{a\_mask128}, \texttt{b\_mask128}), enabling $O(1)$ detection of 2-step triangle bridges ($\alpha^{(i)} \oplus \alpha^{(j)} = \alpha^{(k)}$ or $\beta^{(i)} \oplus \beta^{(j)} = \beta^{(k)}$) that trigger immediate rank-reducing merges.
+
+Once Phase~1 discovers a minimum rank $R$, naive flip-graph solutions typically contain dense $w^{(q)}$ vectors that inflate the linear recombination matrix $M_{\mathrm{mid}}$. \texttt{tensor\_flip\_v3} therefore executes a Phase-2 \texttt{{-}{-}sparse} annealing pass at fixed rank $R$ minimizing the dual objective
+\[
+  \Phi = 4\sum_{q=1}^{R} \mathrm{wt}(w^{(q)}) + \sum_{q=1}^{R} \bigl(\mathrm{wt}(\alpha^{(q)}) + \mathrm{wt}(\beta^{(q)})\bigr).
+\]
+On both Kuznyechik $\pi$ and Whirlpool, Phase~2 reduced the Hamming weight of $M_{\mathrm{mid}}$ by $\approx 31\%$ ($-51$ XOR gates) prior to \texttt{HyperFlux} linear synthesis and \texttt{BoolHyperFlux} global ODC polishing, achieving \textbf{$80$ ANDs} ($R=47$, $80/4/463/20$) on GOST Kuznyechik $\pi$ and \textbf{$79$ ANDs} ($R=46$, $79/4/462/23$) on ISO Whirlpool at $\mathrm{AD}=4$. Note that for Kuznyechik $\pi$, Biryukov, Perrin, and Udovenko~\cite{bpu2016} reverse-engineered a cipher-specific Feistel/$\mathrm{GF}(2^4)$ structure yielding compact circuits at higher multiplicative depth; by contrast, Theorem~\ref{thm:tensor332} is 100\% black-box and holds strictly at $\mathrm{AD}=4$ in the zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ basis.
+
+%==============================================================================
+\section{Controlled Equal-CPU Experiments and Ablations}
+\label{sec:ab}
+
+All comparative benchmarks were executed non-concurrently on an Intel Core i7-13700K ($16$ cores / $24$ threads, AVX2/BMI2, $32$\,GB RAM) with exact process CPU time audited via Win32 \texttt{GetProcessTimes}. Raw JSON artifacts and telemetry logs are archived in \texttt{v3/benchmarks/} and \texttt{v4/benchmarks/}~\cite{volokitin2026repo}.
+
+\subsection{Three-Arm \texttt{XORFlux~v9} Strict vs.\ Repair Ablation}
+\label{sec:ablation}
+
+Starting from exact \texttt{b1583caa} seeds on four $64\times 64$ low-depth benchmarks (\texttt{khazad@5} [$467@5$], \texttt{fox-mu8@6} [$542@6$], \texttt{whirlpool-maelstrom@5} [$418@5$], and \texttt{bkl16-8x8-gf256@4} [$508@4$]), we ran three equal-budget arms ($20$ workers $\times 600$\,s $= 3.33$\,CPU-h per arm):
+\begin{itemize}
+  \item \textbf{Arm A (100\% strict):} 5 strict \texttt{XORFlux~v9} workers per map at target depth $D$.
+  \item \textbf{Arm B (80/20 strict/repair):} 4 strict workers + 1 $+1$-depth repair worker per map.
+  \item \textbf{Arm C (Ping-pong kicks):} 3 rounds of ($30$\,s external fixed-depth kick via CaDiCaL SAT-LNS / Rust dual-LNS / transpose bounce $+$ $170$\,s strict \texttt{XORFlux~v9}).
+\end{itemize}
 
 \begin{table}[htbp]
 \centering
-\caption{Part I-A: 14 head-to-head world records on official \texttt{usnistgov/Circuits} and \texttt{Joe-b-20/xor-circuit-research} low-depth $64\times 64$ and $32\times 32$ linear benchmarks (audited Dec.~11, 2026). Total savings across these 14 benchmarks: \textbf{$-3{,}328$ XOR gates}. Three depth-5 circuits strictly dominate published depth-6 circuits at $5 < 6$.}
-\label{tab:h2h}
-\scriptsize
-\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
+\caption{Controlled three-arm \texttt{XORFlux~v9} ablation ($20$ workers $\times 600$\,s $= 3.33$\,CPU-h per arm, starting from \texttt{b1583caa} seeds) and \texttt{bench9/analyze.py} move telemetry for Arm~B (\texttt{v3/benchmarks/ablation/}).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
 \toprule
-Official NIST Matrix & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
+Arm / Configuration & \texttt{khazad@5} & \texttt{fox-mu8@6} & \texttt{whirlpool@5} & \texttt{bkl16@4} & Total $\Delta G$ & Restarts & Repair Accept \\
 \midrule
-Khazad (NESSIE, 64x64) & 491 & 5 & 1055@5 & -564 XOR gates (-53.5\%) at depth 5 & \texttt{1b61efef6d} \\
-FOX MU8 (64x64) & 640 & 5 & 1078@5 & -438 XOR gates (-40.6\%) at depth 5 & \texttt{071f519d32} \\
-KLSW17-M 8x8 GF(256) Inv (64x64) & 441 & 5 & 868@5 \& 490@6 & -427 XOR gates (-49.2\%) at d=5 & \texttt{3bfd3ceff2} \\
-JPST17 8x8 GF(256) Inv (64x64) & 605 & 5 & 1027@5 \& 641@6 & -422 XOR gates (-41.1\%) at d=5 & \texttt{0c0a22efa5} \\
-SKOP15 8x8 GF(256) Inv (64x64) & 405 & 5 & 726@5 \& 408@6 & -321 XOR gates (-44.2\%) at d=5 & \texttt{156fecbd00} \\
-Whirlpool (ISO/IEC 10118-3, 64x64) & 450 & 5 & 759@5 & -309 XOR gates (-40.7\%) at depth 5 & \texttt{fbf81c3943} \\
-SKOP15 8x8 GF(256) (64x64) & 466 & 5 & 712@5 & -246 XOR gates (-34.6\%) at depth 5 & \texttt{09e074f4d1} \\
-BKL16 8x8 GF(256) (64x64) & 518 & 4 & 725@4 & -207 XOR gates (-28.6\%) at depth 4 & \texttt{da16a96fc5} \\
-SKOP15 8x8 GF(16) (32x32) & 224 & 4 & 361@4 & -137 XOR gates (-38.0\%) at depth 4 & \texttt{458b9f1257} \\
-SS17 8x8 GF(16) (32x32) & 217 & 4 & 335@4 & -118 XOR gates (-35.2\%) at depth 4 & \texttt{70eb361935} \\
-KLSW17-M 8x8 GF(256) Inv (64x64) & 423 & 6 & 490@6 & -67 XOR gates (-13.7\%) at depth 6 & \texttt{90fd9ec946} \\
-JPST17 8x8 GF(256) Inv (64x64) & 593 & 6 & 641@6 & -48 XOR gates (-7.5\%) at depth 6 & \texttt{d8b0c9502b} \\
-Khazad (NESSIE, 64x64) & 463 & 6 & 478@6 & -15 XOR gates (-3.1\%) at depth 6 & \texttt{2a028228c5} \\
-Gr\o{}stl (SHA-3 Finalist, 64x64) & 493 & 5 & 502@5 & -9 XOR gates at depth 5 & \texttt{2f097e2ffa} \\
+Seed (\texttt{b1583caa}) & $467@5$ & $542@6$ & $418@5$ & $508@4$ & $0$ & --- & --- \\
+Arm A (100\% strict \texttt{v9}) & $466@5$ & $536@6$ & $418@5$ & $508@4$ & $-7$ & $14$ stall & --- \\
+Arm B (80/20 strict/repair) & $465@5$ & $535@6$ & $416@5$ & $506@4$ & $-13$ & $393$ repair $+ 10$ stall & \textbf{0.00\%} ($0 / 2{,}459\text{k}$) \\
+Arm C (Ping-pong SAT/Rust$\leftrightarrow$\texttt{v9}) & \textbf{463@5} & \textbf{534@6} & \textbf{415@5} & \textbf{505@4} & \textbf{$-18$} & --- & (fixed depth $D$) \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\begin{table}[htbp]
-\centering
-\caption{Part I-B: 8 brand-new minimum-achievable-depth ($D_{\min}$) realizations matching $\lceil\log_2(\max_i\mathrm{wt}(M_i))\rceil$ across official NIST benchmarks, plus GOST R 34.12-2015 Kuznyechik $\ell$-step ($8\times 128$).}
-\label{tab:dmin}
-\scriptsize
-\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
-\toprule
-Standardized Linear Layer & XOR & $D_{\min}$ & Previous Published $D_{\min}$ & Exact Improvement & SHA-256 \\
-\midrule
-LS16 8x8 GF(256) (64x64) & 460 & 4 & No d=4 circuit & NEW D\_min=4 (theoretical minimum ceil(log2 14)=4) at 460 XOR & \texttt{fc9c847a17} \\
-SS17 8x8 GF(256) (64x64) & 456 & 4 & No d=4 circuit & NEW D\_min=4 (theoretical minimum ceil(log2 16)=4) at 456 XOR & \texttt{c9c0bfc180} \\
-KLSW17-M 8x8 GF(256) (64x64) & 394 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 17)=5) at 394 XOR & \texttt{c58b06d132} \\
-KLSW17-M 8x8 GF(16) (32x32) & 194 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 17)=5) at 194 XOR & \texttt{760d8c50f1} \\
-KLSW17-M 8x8 GF(16) Inv (32x32) & 219 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 21)=5) at 219 XOR & \texttt{6f7cdea210} \\
-SKOP15 8x8 GF(16) Inv (32x32) & 235 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 235 XOR & \texttt{5ae23e8f53} \\
-Whirlwind M0 (32x32) & 206 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 206 XOR & \texttt{fc40656319} \\
-Whirlwind M1 (32x32) & 232 & 5 & No d=5 circuit & NEW D\_min=5 (theoretical minimum ceil(log2 19)=5) at 232 XOR & \texttt{dd502fd30a} \\
-Kuznyechik l-step (GOST R 34.12-2015, 8x128) & 196 & 7 & 415 direct XORs & -219 XOR gates (-52.8\%) at exact theoretical minimum depth D\_min=7 & \texttt{9d09c68179} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+Table~\ref{tab:ablation} summarizes the outcome. Inspecting Arm~B with \texttt{XORFlux~v9}'s own \texttt{bench9/analyze.py} explains why all $29/29$ target-depth worker improvements came exclusively from strict workers ($25$ \texttt{walk.remove1}, $2$ \texttt{walk.expand}, $2$ \texttt{lns.rebuild}): across the four maps, \texttt{depth.repair} fired \textbf{$2{,}459{,}000$ proposals ($5.3\%$ of fleet CPU)} with \textbf{$0.00\%$ acceptance} ($0$ accepted moves, $0$ chain improvements), cycling repair workers through \textbf{$393$ repair restarts} ($350$ \texttt{repair\_expired}, $43$ \texttt{repair\_loop}, including $49$--$50$ consecutive reverts to the identical best state on every map) versus only $14$ stall restarts in Arm~A. Replacing that budget with short fixed-depth non-local basin kicks (Arm~C) avoided repair-revert loops entirely and saved $-18$ total gates ($2.6\times$ Arm~A).
 
-\begin{table}[htbp]
-\centering
-\caption{Part II: Crown-jewel zero-\texttt{NOT} $\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$ world-record circuits across five internationally standardized ISO/IEC 18033-3 and ISO/IEC 29192-2 S-boxes (selected from 163 strictly non-dominated Pareto circuits; all 256/256 verified, $\#\mathrm{NOT}=0$). Camellia $S_2,S_3,S_4$ derive from $S_1$ at exactly 0 extra gates via RFC~3713 1-bit wire rotations.}
-\label{tab:iso_sboxes}
-\scriptsize
-\resizebox{\textwidth}{!}{\begin{tabular}{lcccccll}
-\toprule
-ISO/IEC S-Box & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Milestone / Delta & SHA-256 \\
-\midrule
-CLEFIA S1 & 32 & 5 & 105 & 24 & 58/15/0 & 105 total gates at 32 AND, AD=5, GD=24, \#NOT=0 & \texttt{6310578114} \\
-CLEFIA S1 & 33 & 4 & 107 & 23 & 60/14/0 & 107 total gates at AD=4 & \texttt{63ad9833d9} \\
-CLEFIA S1 & 33 & 4 & 108 & 19 & 59/16/0 & 108 total gates at AD=4, GD=19 & \texttt{5296f4f40b} \\
-CLEFIA S1 & 34 & 4 & 120 & 14 & 67/19/0 & Ultra-low depth GD=14 at 120 gates & \texttt{77e72f89c1} \\
-CLEFIA S1 & 28 & 5 & 128 & 26 & 72/28/0 & FIRST-EVER 28-AND realization: 128 gates, AD=5, GD=26, \#NOT=0 & \texttt{5ff0eb2e45} \\
-CLEFIA S1 & 28 & 4 & 131 & 23 & 70/33/0 & FIRST-EVER 28-AND AD=4: 131 gates, GD=23, \#NOT=0 & \texttt{f5d662b938} \\
-CLEFIA S1 & 35 & 3 & 142 & 27 & 67/40/0 & FIRST-EVER AD=3 & \texttt{4a5e3946e2} \\
-CLEFIA S1 & 35 & 3 & 154 & 16 & 78/41/0 & FIRST-EVER AD=3 at GD=16: 154 gates, A=35, \#NOT=0 & \texttt{969a370b15} \\
-ARIA S2$^{-1}$ / SB4 & 32 & 5 & 107 & 25 & 65/10/0 & 107 total gates at 32 AND, AD=5, GD=25, \#NOT=0 & \texttt{d67629b7cf} \\
-ARIA S2$^{-1}$ / SB4 & 33 & 4 & 109 & 21 & 68/8/0 & 109 total gates at AD=4, GD=21 & \texttt{57b4d3751f} \\
-ARIA S2$^{-1}$ / SB4 & 33 & 4 & 113 & 16 & 70/10/0 & 113 total gates at AD=4, GD=16 & \texttt{15569bdd8e} \\
-ARIA S2$^{-1}$ / SB4 & 28 & 5 & 131 & 25 & 79/24/0 & FIRST-EVER 28-AND realization: 131 gates, AD=5, GD=25, \#NOT=0 & \texttt{a1a0a16cb3} \\
-ARIA S2$^{-1}$ / SB4 & 28 & 4 & 132 & 23 & 79/25/0 & FIRST-EVER 28-AND AD=4: 132 gates, GD=23, \#NOT=0 & \texttt{c1664000fe} \\
-ARIA S2$^{-1}$ / SB4 & 35 & 3 & 142 & 25 & 82/25/0 & FIRST-EVER AD=3: 142 gates, A=35, GD=25, \#NOT=0 & \texttt{fdb31390bd} \\
-ARIA S2 / SB2 & 32 & 7 & 108 & 24 & 61/15/0 & 108 total gates at 32 AND, GD=24, \#NOT=0 & \texttt{68fe73e4f6} \\
-ARIA S2 / SB2 & 32 & 5 & 109 & 25 & 65/12/0 & 109 total gates at 32 AND, AD=5, GD=25, \#NOT=0 & \texttt{244d12b22e} \\
-ARIA S2 / SB2 & 32 & 4 & 116 & 19 & 68/16/0 & 116 total gates at 32 AND, AD=4, GD=19, \#NOT=0 & \texttt{cb21478ef8} \\
-ARIA S2 / SB2 & 28 & 5 & 129 & 27 & 72/29/0 & FIRST-EVER 28-AND realization: 129 gates, AD=5, GD=27, \#NOT=0 & \texttt{763a1f056c} \\
-ARIA S2 / SB2 & 28 & 4 & 134 & 24 & 71/35/0 & FIRST-EVER 28-AND AD=4: 134 gates, GD=24, \#NOT=0 & \texttt{09e907afa2} \\
-ARIA S2 / SB2 & 35 & 3 & 140 & 31 & 70/35/0 & FIRST-EVER AD=3: 140 gates, A=35, GD=31, \#NOT=0 & \texttt{12fecd0b28} \\
-SM4 S-Box & 32 & 7 & 108 & 27 & 53/23/0 & -7 gates vs 32-AND SM4 SOTA & \texttt{57217c8513} \\
-SM4 S-Box & 32 & 5 & 112 & 22 & 64/16/0 & -3 gates at 32 AND, AD=5, GD=22, \#NOT=0 & \texttt{02e73a81b5} \\
-SM4 S-Box & 32 & 4 & 116 & 21 & 61/23/0 & 116 gates at 32 AND, AD=4, GD=21, \#NOT=0 & \texttt{733eabe070} \\
-SM4 S-Box & 33 & 4 & 115 & 17 & 68/14/0 & 115 gates at AD=4, GD=17 & \texttt{8efdbfc795} \\
-SM4 S-Box & 28 & 5 & 130 & 26 & 74/28/0 & FIRST-EVER 28-AND SM4: 130 gates, AD=5, GD=26, \#NOT=0 & \texttt{2206163d1d} \\
-SM4 S-Box & 28 & 4 & 134 & 20 & 73/33/0 & FIRST-EVER 28-AND AD=4 SM4: 134 gates, GD=20, \#NOT=0 & \texttt{694834be7a} \\
-SM4 S-Box & 35 & 3 & 143 & 27 & 69/39/0 & FIRST-EVER AD=3 SM4: 143 gates, A=35, GD=27, \#NOT=0 & \texttt{6ebfbb5941} \\
-Camellia S1 & 32 & 5 & 110 & 23 & 59/19/0 & 110 total gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{cb6e71cee4} \\
-Camellia S1 & 33 & 4 & 110 & 22 & 61/16/0 & 110 total gates at AD=4, GD=22 & \texttt{bdefcf4275} \\
-Camellia S1 & 28 & 5 & 129 & 27 & 73/28/0 & FIRST-EVER 28-AND Camellia S1-S4: 129 gates, AD=5, GD=27, \#NOT=0 & \texttt{d3a8639dd4} \\
-Camellia S1 & 35 & 3 & 143 & 25 & 68/40/0 & FIRST-EVER AD=3 Camellia S1-S4: 143 gates, A=35, GD=25, \#NOT=0 & \texttt{6b7f062156} \\
-Camellia S2 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{9d885e0b3f} \\
-Camellia S3 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{01430b81a6} \\
-Camellia S4 & 32 & 5 & 110 & 23 & 59/19/0 & 110 gates at 32 AND, AD=5, GD=23, \#NOT=0 & \texttt{d301ff4f91} \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\subsection{Controlled Equal-CPU A/B Engine Proofs}
+\label{sec:ab_suite}
 
-\begin{table}[htbp]
-\centering
-\caption{Part III-A: Retained Round-1 Tier-1 AES Inverse S-Box records (strict zero-\texttt{NOT} basis, $A=32,\mathrm{AD}=5$) and unified simultaneous AES $[\mathrm{MixColumns};\mathrm{InvMixColumns}]$ ($64\times 32$) shared-DAG frontier.}
-\label{tab:aes_r1}
-\scriptsize
-\resizebox{\textwidth}{!}{\begin{tabular}{lcccccll}
-\toprule
-AES Primitive & $A$ & AD & $G$ & GD & XOR/XNOR/NOT & Exact Delta vs.\ Live SOTA & SHA-256 \\
-\midrule
-AES InvS-Box & 32 & 5 & 110 & 19 & 49/29/0 & -4 gates vs zero-NOT SOTA & \texttt{98a83e738e} \\
-AES InvS-Box & 32 & 5 & 111 & 17 & 44/35/0 & -3 gates \& -2 depth vs zero-NOT SOTA 114@19 & \texttt{0899e10f4e} \\
-AES InvS-Box & 32 & 5 & 112 & 16 & 41/39/0 & -4 gates vs zero-NOT SOTA 116@16 & \texttt{92e07b0c2b} \\
-\midrule
-\multicolumn{8}{l}{\textit{Unified Simultaneous AES $[\mathrm{MixColumns};\mathrm{InvMixColumns}]$ ($64\times 32$, 2-input \texttt{d-XOR}):}} \\
-AES [MC; InvMC] & 0 & 0 & 132 & 14 & 132/0/0 & -44 XOR gates (-25.0\%) via unified shared DAG & \texttt{edcc5f9b52} \\
-AES [MC; InvMC] & 0 & 0 & 133 & 11 & 133/0/0 & -46 XOR gates (-25.7\%) at depth 11 & \texttt{69f98639c4} \\
-AES [MC; InvMC] & 0 & 0 & 134 & 10 & 134/0/0 & -46 XOR gates (-25.6\%) at depth 10 & \texttt{a91b25e248} \\
-AES [MC; InvMC] & 0 & 0 & 139 & 9 & 139/0/0 & -43 XOR gates (-23.6\%) at depth 9 & \texttt{9f7ecb19b9} \\
-AES [MC; InvMC] & 0 & 0 & 143 & 8 & 143/0/0 & -41 XOR gates (-22.3\%) at depth 8 & \texttt{d3cde7bce6} \\
-AES [MC; InvMC] & 0 & 0 & 149 & 6 & 149/0/0 & -42 XOR gates (-22.0\%) at depth 6 & \texttt{ceae4f32ff} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Part III-B: 24 retained Round-1 strictly non-dominated \texttt{d-XOR}/\texttt{g-XOR} Pareto records across 8 standardized ciphers~\cite{nistcircuits,joeb2026}.}
-\label{tab:dxor_r1}
-\scriptsize
-\resizebox{\textwidth}{!}{\begin{tabular}{lcclll}
-\toprule
-Standardized Cipher & XOR & Depth & Live Dec-2026 SOTA & Exact Improvement & SHA-256 \\
-\midrule
-Whirlpool (ISO/IEC 10118-3, 64x64) & 392 & 7 & 416@6 & -24 XOR gates at d$\le$7 & \texttt{85a7c0ee26} \\
-Whirlpool (ISO/IEC 10118-3, 64x64) & 391 & 8 & 395@8 & -4 XOR gates at depth 8 & \texttt{7dcbc07821} \\
-Whirlpool (ISO/IEC 10118-3, 64x64) & 390 & 9 & 391@9 & -1 XOR gate at depth 9 & \texttt{b16f700c62} \\
-Gr\o{}stl (SHA-3 Finalist, 64x64) & 354 & 12 & 364@11 & -10 XOR gates at d$\le$12 (-56g vs NIST 410@12) & \texttt{1f7accd1e3} \\
-Gr\o{}stl (SHA-3 Finalist, 64x64) & 353 & 13 & 362@13 & -9 XOR gates at depth 13 & \texttt{c72763d736} \\
-Gr\o{}stl (SHA-3 Finalist, 64x64) & 349 & 14 & 360@14 & -11 XOR gates at depth 14 & \texttt{0239d9aaf1} \\
-Khazad (NESSIE, 64x64) & 342 & 12 & 432@11 & -90 XOR gates at d$\le$12 & \texttt{6f2f058005} \\
-Khazad (NESSIE, 64x64) & 341 & 13 & 432@11 & -91 XOR gates at d$\le$13 & \texttt{d5dfe1c636} \\
-Khazad (NESSIE, 64x64) & 340 & 14 & 344@14 & -4 XOR gates at depth 14 & \texttt{6c085e2076} \\
-FOX MU8 (64x64) & 506 & 8 & 539@8 & -33 XOR gates at depth 8 & \texttt{b396de857d} \\
-FOX MU8 (64x64) & 501 & 9 & 512@9 & -11 XOR gates at depth 9 & \texttt{a151aa33c7} \\
-FOX MU8 (64x64) & 500 & 10 & 502@10 & -2 XOR gates at depth 10 & \texttt{335593e065} \\
-Twofish (AES Finalist, 32x32) & 107 & 9 & 108@8 & -1 XOR gate at depth 9 & \texttt{4d2bb2ac65} \\
-CLEFIA M1 (ISO/IEC 29192-2, 32x32) & 100 & 8 & 101@8 & -1 XOR gate at depth 8 & \texttt{fc4e106408} \\
-Whirlwind M0 (32x32) & 169 & 11 & 187@6 & -18 XOR gates at d$\le$11 & \texttt{4b20ec4b5b} \\
-Whirlwind M0 (32x32) & 168 & 12 & 187@6 & -19 XOR gates at d$\le$12 & \texttt{1845fa3e4a} \\
-Whirlwind M0 (32x32) & 165 & 13 & 187@6 & -22 XOR gates at d$\le$13 & \texttt{a01a16f686} \\
-Whirlwind M0 (32x32) & 164 & 14 & 170@14 & -6 XOR gates at depth 14 (-19g vs NIST) & \texttt{35f9d11856} \\
-Whirlwind M0 (32x32) & 163 & 18 & 163@19 & -1 depth at global min 163 XOR & \texttt{b52e8660ac} \\
-Whirlwind M1 (32x32) & 180 & 11 & 200@6 & -20 XOR gates at d$\le$11 & \texttt{9f4f8cdd70} \\
-Whirlwind M1 (32x32) & 176 & 12 & 200@6 & -24 XOR gates at d$\le$12 & \texttt{26a52d8449} \\
-Whirlwind M1 (32x32) & 174 & 13 & 185@13 & -11 XOR gates at depth 13 & \texttt{3a7a9f7fc5} \\
-Whirlwind M1 (32x32) & 173 & 14 & 175@14 & -2 XOR gates at depth 14 & \texttt{21ce565349} \\
-Whirlwind M1 (32x32) & 171 & 16 & 172@15 & -16 XOR gates vs NIST 187@16 & \texttt{d353bf4949} \\
-Whirlwind M1 (32x32) & 170 & 18 & 170@19 & -1 depth at global min 170 XOR & \texttt{1c248e7352} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\section{Zero-Trust Triple Verification and Reproducibility}
-All \textbf{91 headline circuits} in \texttt{records/FINAL/} passed three completely independent verification gates:
+Table~\ref{tab:ab_suite} compiles all controlled equal-CPU A/B comparisons from our repository, including rejected hypotheses. Two findings stand out:
 \begin{enumerate}
-  \item \textbf{Gate 1 (Rust Verifier):} Internal exact bitset / 256-bit truth-table check (91/91 \texttt{PASS}).
-  \item \textbf{Gate 2 (Independent Pure-Python Verifier + Mandatory Tamper Suite):} Zero-shared-code arbitrary-precision verification of acyclicity, strict 2-input syntax, exact matrix/256-entry equality, and 100\% rejection of all negative tamper mutations (91/91 \texttt{PASS}).
-  \item \textbf{Gate 3 (Warning-Free MSVC C99 Compilation \& Execution):} Standalone bitsliced C99 compiled via \texttt{cl.exe /TC /W4 /WX /O2} (zero warnings) and executed across all $n$ basis vectors / all 256 S-box inputs plus 102,400 deterministic random vectors (91/91 \texttt{PASS}).
+  \item \textbf{Linear AVX2 progression:} Even an early single-threaded revision (\texttt{HyperFlux~v5}) delivered $5.41\times$--$8.09\times$ higher proposals/CPU-s than C++17 \texttt{XORFlux~v9} from identical balanced trees, winning $5$ of $6$ maps by $-24$ to $-37$ gates (\texttt{v9} won \texttt{aes-mc-invmc-combined@6} by $3$ gates, $152$ vs.\ $155$). Adding FO1/FO2 intersection collapse (\texttt{v23}) improved cold-start \texttt{grostl} from $373@12$ to $371@11$; adding $O(V)$ $d_{\mathrm{req}}$ filtering and \texttt{move\_layer\_cut\_resynth} (\texttt{v24}) boosted low-depth throughput by a further $+33.7\%$ to $+55.9\%$ (up to $115{,}351$\,props/s/core on \texttt{bkl16@4}) and strictly beat \texttt{v23b} on \texttt{whirlpool@5} ($403 \to 402$).
+  \item \textbf{Nonlinear SIMD ODC breakthrough:} In equal-CPU single-thread A/B tests across 6 S-boxes ($15$\,s each), Rust \texttt{BoolHyperFlux} (\texttt{G48}) beat Python \texttt{G45-v2} \textbf{$3\text{W}$--$0\text{L}$--$3\text{T}$} (strict wins on \texttt{clefia-s1} $\mathrm{GD}\ 27\to 25$, \texttt{camellia-s1} $\mathrm{GD}\ 26\to 25$, and \texttt{whirlpool-sbox} $26/8/111/37 \to 108/31$) with a \textbf{$49.4\times$ geometric-mean iter/CPU-s speedup} ($45.4\times$--$64.6\times$ on $103$--$140$-gate S-boxes, and \textbf{$536\times$ wall-clock iteration rate} on $437$-gate Kuznyechik: $1{,}608$ vs.\ $3$ iterations; see Figure~\ref{fig:ab_chart}).
 \end{enumerate}
-Every circuit is distributed in canonical \texttt{.slp}, NIST \texttt{\%NCFF-0.1-2026} (\texttt{.circ.txt}), C99 (\texttt{.c}), and synthesizable Verilog-2001 (\texttt{.v}) formats with SHA-256 manifests and a 1-command verifier (\texttt{python verify\_all.py --tamper}) at \url{https://github.com/jeckside/crypto-circuit-records}.
 
+\begin{table}[htbp]
+\centering
+\caption{Controlled equal-CPU A/B benchmark suite (Win32 \texttt{GetProcessTimes}). All raw JSON logs reside in \texttt{v3/benchmarks/equal\_cpu/} and \texttt{v4/benchmarks/}.}
+\label{tab:ab_suite}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Experiment (JSON) & Comparison & Budget & Score & Measured Result \\
+\midrule
+\texttt{hyperflux\_vs\_xorflux9} & \texttt{HyperFlux v5} vs.\ C++ \texttt{XORFlux v9} & $6$ maps $\times 25$\,s $\times 1$T & \textbf{5W--1L} & $5.41\times$--$8.09\times$ props/CPU-s; $-24$ to $-37$G on 5 maps; \texttt{v9} $+3$G on comb.\ AES@6 ($152$ vs.\ $155$). \\
+\texttt{ab\_sl\_beam\_vs\_rnbp} & Two-sided \texttt{SL$\times$SL} vs.\ 1-sided Xiang & $32\times 32$ / $64\times 64$ & \textbf{4W--0L} ($32^2$) & $-20$ to $-42$G vs.\ 1-sided on $32\times 32$; completed Khazad/Gr\o{}stl where 1-sided timed out; found \texttt{clefia-m1} $98@13$. \\
+\texttt{ab\_fo1\_collision} & \texttt{HyperFlux v23} (\texttt{col}) vs.\ \texttt{v21b} & $6$ cases $\times 12$\,s $\times 2$T & \textbf{1W--0L--5T} & Strict win on cold-start \texttt{grostl} ($371@11$ vs.\ $373@12$). \\
+\texttt{ab\_v24\_vs\_v23b} & \texttt{HyperFlux v24} (\texttt{lcut}) vs.\ \texttt{v23b} & $8$ flagships $\times 15$\,s $\times 4$T & \textbf{1W--0L--7T} & Strict win on \texttt{whirlpool@5} ($403 \to 402$ via \texttt{lcut}); $+33.7\%$--$+55.9\%$ props/s/core at low depth. \\
+\texttt{ab\_v25\_vs\_v24} & \texttt{HyperFlux v25} vs.\ \texttt{v24} & $8$ flagships $\times 15$\,s $\times 4$T & 0W--0L--8T & Parity with zero CPU regression; \texttt{v25} subsequently produced $+25$ strict records in full sweeps. \\
+\texttt{ab\_odc\_fusion} & Per-step Py \texttt{G45} vs.\ Py \texttt{G39} & $5$ S-boxes $\times 25$\,s $\times 1$T & 0W--1L--4T & \emph{Rejected per-step ODC}: $2\times$ slower/iter (\texttt{G39} won Whirlpool $111$ vs.\ $113$); motivated periodic scheduling \& Rust port. \\
+\texttt{ab\_g48\_vs\_g45} & Rust \texttt{BoolHyperFlux} vs.\ Py \texttt{G45-v2} & $6$ S-boxes $\times 15$\,s $\times 1$T & \textbf{3W--0L--3T} & \textbf{$49.4\times$ geomean iter/CPU-s} ($45.4\times$--$64.6\times$ on 103--140g; $536\times$ wall-rate on 437g Kuznyechik); wins on CLEFIA, Camellia, Whirlpool. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ab_benchmarks.pdf}
+\caption{Controlled equal-CPU benchmarks: (a) single-thread Win32 CPU-normalized speedup of Rust AVX2 \texttt{BoolHyperFlux} over Python \texttt{G45-v2} across six standardized S-boxes ($3\text{W}$--$0\text{L}$--$3\text{T}$; Kuznyechik reaches $536\times$ wall-clock rate); (b) combined gate reductions across four $64\times 64$ maps in the three-arm \texttt{XORFlux~v9} ablation.}
+\label{fig:ab_chart}
+\end{figure}
+
+\paragraph{Additional Rejected Approaches.}
+During equal-CPU development we explicitly discarded three additional ideas that failed empirical validation: (i) random 15--30-gate macro-window replacement on mature $64\times 64$ DAGs ($\Delta G = 0$); (ii) random $3\to 2$ cluster deletion ($0/17{,}595$ acceptances in \texttt{ab\_v22\_vs\_v21b.json}); and (iii) per-step full ODC fusion in Python (\texttt{ab\_odc\_fusion.json}, replaced by periodic scheduling and native Rust vectorization).
+
+%==============================================================================
+\section{Combined Experimental Results (\texttt{v3.0.0} $\cup$ \texttt{v4.0.0})}
+\label{sec:results}
+
+Across our two milestone releases \texttt{v3.0.0} ($346$ circuits: $141$ linear $+$ $205$ S-box) and \texttt{v4.0.0} ($216$ strict delta circuits: $25$ linear $+$ $191$ S-box), we archive \textbf{562 verified circuits}. Taking the strict Pareto union $\texttt{v3.0.0} \cup \texttt{v4.0.0}$ (removing \texttt{v3} entries strictly dominated by newer \texttt{v4} circuits) yields \textbf{399 mutually non-dominated circuits}: \textbf{148 linear circuits across 43 ciphers} and \textbf{251 zero-\texttt{NOT} S-box circuits across 13 standards}.
+
+\subsection{Linear $\mathrm{GF}(2)$ Circuit Frontier (148 Circuits, 43 Ciphers, 166/166 Lean~4)}
+\label{sec:res_linear}
+
+Of the $148$ Pareto-optimal linear circuits in $\texttt{v3} \cup \texttt{v4}$, \textbf{$144$ across $42$ ciphers strictly improve on the combined baseline $\max(\texttt{b1583caa}, \texttt{NIST~12030e3})$} (including all linear seeds in \texttt{search/linear/seeds/}). The remaining $4$ circuits are on \texttt{aes-invmixcolumns} ($99@7$, $92@10$, $91@11$, $88@16$), which strictly beat \texttt{b1583caa} ($101@7$, $93@10$, $92@11$, $88@17$) while matching \texttt{NIST~12030e3} at $d \in \{10,11,16\}$ (NIST retains $98@7$). Across all 43 ciphers, our union strictly lowers the unconstrained global \texttt{g-XOR} minimum on \textbf{22 ciphers} and strictly lowers depth at the global minimum on \textbf{5 additional ciphers} (\texttt{aes-mc-invmc-combined} $129@14$ vs.\ $129@15$, \texttt{anubis-clefia-m0} $91@6$ vs.\ $91@8$, \texttt{klsw17-m-4x4-gf256-inv} $74@5$ vs.\ $74@6$, \texttt{qarma128} $48@2$ vs.\ NIST $48@6$, and \texttt{qarma64} $24@2$ vs.\ NIST $24@8$). Table~\ref{tab:linear} presents the flagship linear improvements and Figure~\ref{fig:pareto} plots the full Pareto shift on four $64\times 64$ MDS ciphers.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected linear $\mathrm{GF}(2)$ circuit records from $\texttt{v3.0.0} \cup \texttt{v4.0.0}$ versus \texttt{Joe-b-20/xor-circuit-research} (\texttt{b1583caa}) and \texttt{usnistgov/Circuits} (\texttt{12030e3}). Every listed circuit has $0$ dead gates and a kernel-checked Lean~4 \texttt{XorCert} proof.}
+\label{tab:linear}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcllll@{}}
+\toprule
+Cipher Linear Layer & Dim. & Selected \texttt{v3}$\cup$\texttt{v4} Pareto ($G@D$) & Global Min & Prior (\texttt{b1583caa} / NIST) & Exact Improvement \\
+\midrule
+Khazad & $64\times 64$ & $460@5, 433@6, 412@7, 362@8, 346@9$ & \textbf{332@15} & $338@15$ / $366@18$ & $-7$G$@5$; \textbf{$-6$G global} ($-34$ vs.\ NIST) \\
+FOX MU8 & $64\times 64$ & $570@5, 528@6, 494@7$ & \textbf{489@8} & $496@8$ / $540@14$ & $-42$G$@5$; \textbf{$-7$G global} ($-51$ vs.\ NIST) \\
+Gr\o{}stl & $64\times 64$ & $439@5, 403@6, 368@7, 356@8, 350@9$ & \textbf{339@13} & $347@10$ / $410@12$ & $-21$G$@5$; \textbf{$-8$G global} ($-71$ vs.\ NIST) \\
+Whirlpool (Maelstrom) & $64\times 64$ & $401@5, 388@6, 380@7$ & \textbf{376@8} & $383@9$ / $425@11$ & $-17$G$@5$; \textbf{$-7$G global at $-1$D} \\
+BKL16 $8\times 8$ $\mathrm{GF}(256)$~\cite{beierle2016} & $64\times 64$ & $485@4, 458@5, 448@6, 434@7$ & \textbf{433@8} & $439@9$ / $465@10$ & $-23$G$@4$; \textbf{$-6$G global at $-1$D} \\
+JPST17-Inv $8\times 8$~\cite{jean2017} & $64\times 64$ & $524@5, 515@6, 499@7, 488@8, 485@9$ & \textbf{484@10} & $492@12$ / $528@11$ & $-49$G$@5$; \textbf{$-8$G global at $-2$D} \\
+KLSW17-M-Inv $8\times 8$~\cite{kranz2017} & $64\times 64$ & $394@5, 364@6, 354@7, 332@8, 310@12$ & \textbf{308@13} & $324@21$ / $368@12$ & $-8$G$@5$; \textbf{$-16$G global at $-8$D} \\
+KLSW17-M $8\times 8$~\cite{kranz2017} & $64\times 64$ & $356@5, 338@6, 325@8, 317@9, 313@12$ & \textbf{311@13} & $321@10$ / $364@11$ & \textbf{$-10$G global} ($-53$ vs.\ NIST) \\
+LS16 $8\times 8$ $\mathrm{GF}(256)$ & $64\times 64$ & $429@4, 407@5, 402@6$ & \textbf{396@7} & $403@8$ / $427@9$ & $-15$G$@4$; \textbf{$-7$G global at $-1$D} \\
+SS17 $8\times 8$ $\mathrm{GF}(256)$ & $64\times 64$ & $415@4, 398@5, 392@6$ & \textbf{382@7} & $389@10$ / $418@9$ & $-22$G$@4$; \textbf{$-7$G global at $-3$D} \\
+SKOP15-Inv $8\times 8$ & $64\times 64$ & $366@5, 358@6, 348@7, 320@9$ & \textbf{314@11} & $318@14$ / $348@13$ & $-12$G$@5$; \textbf{$-4$G global at $-3$D} \\
+SKOP15 $8\times 8$ & $64\times 64$ & $424@5$ & \textbf{412@7} & $416@9$ / $445@8$ & \textbf{$-4$G global at $-2$D} \\
+\midrule
+ARIA Diffusion~\cite{rfc5794} & $128\times 128$ & $382@6, 378@8, 373@9, 369@10$ & \textbf{368@11} & $382@10$ / $387@7$ & \textbf{$-14$G global} ($-19$ vs.\ NIST) \\
+Kuznyechik $\ell$-step~\cite{gost2015} & $8\times 128$ & $168@7\ (D_{\min}), 167@8, 166@9$ & \textbf{165@20} & $178@7$ / $415$ dir. & $-10$G$@7$; \textbf{$-13$G global} \\
+AES $[\mathrm{MC};\mathrm{InvMC}]$ & $64\times 32$ & $149@5\ (D_{\min}), 136@7$ & \textbf{129@14} & $129@15$ / --- & First $D_{\min}=5$; $-3$G$@7$; $-1$D$@129$ \\
+\midrule
+CLEFIA $M_1$~\cite{rfc6114} & $32\times 32$ & $112@4$ & \textbf{98@13} & $99@9$ / $103@10$ & \textbf{$-1$G global} (via \texttt{SL$\times$SL} beam) \\
+Anubis / CLEFIA $M_0$ & $32\times 32$ & $92@5$ & \textbf{91@6} & $91@8$ / $98@9$ & $-3$G$@5$; $-2$D at global min $91$ \\
+Whirlwind $M_0$ & $32\times 32$ & $193@5, 182@6, 175@8, 164@9, 157@13$ & \textbf{156@14} & $159@14$ / $183@14$ & \textbf{$-3$G global} ($-27$ vs.\ NIST) \\
+KLSW17-M-Inv $8\times 8$ $\mathrm{GF}(16)$ & $32\times 32$ & $194@5, 182@6, 173@8, 162@12$ & \textbf{161@15} & $162@13$ / $176@12$ & \textbf{$-1$G global} ($-15$ vs.\ NIST) \\
+BKL16 / JPST17 / LS16 $4\times 4$ & $32\times 32$ & $104@3,\ 100@5$ / $86@3$ / $106@3$ & $100@5$ & $112@3$ / $94@3$ / $114@3$ & \textbf{$-8$G at $d=3$} on all three; $-1$G on BKL16 \\
+QARMA-128 / QARMA-64 & $32^2$ / $16^2$ & \textbf{48@2} / \textbf{24@2} & $48@2$ / $24@2$ & NIST $48@6$ / $24@8$ & \textbf{$-4$D} / \textbf{$-6$D} at global min \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pareto_64x64.pdf}
+\caption{Exact $(D, G)$ Pareto frontier comparison on four standardized $64\times 64$ MDS diffusion layers: NIST \texttt{12030e3}~\cite{nistcircuits}, \texttt{Joe-b-20/xor-circuit-research@b1583caa}~\cite{joeb2026}, and our Lean~4-certified \texttt{v3}$\cup$\texttt{v4} circuits.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Zero-\texttt{NOT} 8-Bit S-Box Frontier (251 Circuits, 13 Standards)}
+\label{sec:res_sbox}
+
+Table~\ref{tab:sboxes} summarizes our complete 13-standard zero-\texttt{NOT} S-box frontier ($251$ mutually non-dominated circuits across $\texttt{v3} \cup \texttt{v4}$). Audited strictly against all zero-\texttt{NOT} circuits in both \texttt{Joe-b-20/\allowbreak xor-circuit-research\allowbreak @b1583caa} and \texttt{search/\allowbreak nonlinear/\allowbreak seeds/} (NIST \texttt{12030e3}), \textbf{$247$ of $251$ circuits are strictly undominated} (and \textbf{$245$} remain strictly undominated even when compared against circuits permitting $\#\mathrm{NOT} \ge 1$). Specifically, four \texttt{v3} AES points (\texttt{aes-sbox} $28/5/124/27$, $33/4/105/25$, $33/4/106/24$ and \texttt{aes-invsbox} $28/5/126/27$) improve on \texttt{b1583caa} while matching NIST zero-\texttt{NOT} seeds, whereas all \texttt{v4} AES entries (including \texttt{aes-sbox} $31/5/110/27$, $29/4/130/18$, $35/3/142/18$ and \texttt{aes-invsbox} $28/4/129/23$, $35/3/140/25$) strictly expand the zero-\texttt{NOT} frontier over both repositories. On the five non-AES $\mathbb{F}_{2^8}$-inversion standards, global ODC + $2{,}040$-automorphism conjugation drives CLEFIA $S_1$ down to \textbf{$32/7/103/25$} (matching the lowest known zero-\texttt{NOT} gate count of AES S-Box), SM4 down to \textbf{$32/7/106/28$} and \textbf{$28/5/127/28$}, ARIA $S_2$ down to \textbf{$32/5/106/26$} and \textbf{$28/5/128/25$}, and all four Camellia S-boxes ($S_1$--$S_4$) to \textbf{$32/5/108/22$} and \textbf{$28/5/126/26$} ($\times 4$).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete zero-\texttt{NOT} ($\{\mathrm{AND},\mathrm{XOR},\mathrm{XNOR}\}$, $\#\mathrm{NOT}=0$, $0$ dead gates, $256/256$ exact) 8-bit S-box Pareto frontier across 13 standards in $\texttt{v3.0.0} \cup \texttt{v4.0.0}$. Entries formatted as $A/\mathrm{AD}/G/\mathrm{GD}$.}
+\label{tab:sboxes}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+S-Box Standard & Union ND & Min Total $G$ & Min AND $A$ & Best $\mathrm{AD}=4$ (min $G$ / min $A$) & Best $\mathrm{AD}=3$ & Notable Highlights \\
+\midrule
+CLEFIA $S_1$~\cite{rfc6114} & 26 & \textbf{32/7/103/25} & 29/4/128/24 & 33/4/106/20 / 29/4/128/24 & \textbf{35/3/137/22} & $103$G zero-NOT; $-7\mathrm{GD}$ at $\mathrm{AD}=3$ \\
+SM4~\cite{rfc8998} & 25 & \textbf{32/7/106/28} & \textbf{28/5/127/28} & 33/4/110/20 / 33/4/110/20 & \textbf{35/3/140/24} & $32/5/108/23$; $28/5/128/23$ \\
+ARIA $S_2$~\cite{rfc5794} & 26 & \textbf{32/5/106/26} & \textbf{28/5/128/25} & 33/4/109/24 / 29/4/130/22 & 35/3/142/24 & $31/5/114/27$; $32/5/107/24$ \\
+ARIA $S_2^{-1}$~\cite{rfc5794} & 19 & \textbf{32/7/107/24} & 31/5/113/27 & 33/4/110/19 / 32/4/116/23 & \textbf{35/3/144/24} & $-7$G at $\mathrm{AD}=3$; $-3$G at $31$-AND \\
+Camellia $S_1$~\cite{rfc3713} & 22 & \textbf{32/5/108/22} & \textbf{28/5/126/26} & 33/4/109/20 / 29/4/130/27 & \textbf{35/3/140/25} & $28/5/126/26$ \& $32/5/108/22$ \\
+Camellia $S_2,S_3,S_4$ & 65 & \textbf{32/5/108/22} & \textbf{28/5/126/26} & 33/4/109/20 / 29/4/130/27 & \textbf{35/3/140/25} & $0$-gate RFC~3713 wire rotations ($\times 3$) \\
+AES S-Box~\cite{fips197} & 7 & 33/4/105/25$^\dagger$ & 28/5/124/27$^\dagger$ & 33/4/105/25$^\dagger$ / \textbf{29/4/130/18} & \textbf{35/3/142/18} & Strict new: \textbf{31/5/110/27}, $29/4/130/18$ \\
+AES InvS-Box~\cite{fips197} & 15 & \textbf{31/5/113/34} & 28/5/126/27$^\dagger$ & 32/4/114/29 / \textbf{28/4/129/23} & \textbf{35/3/140/25} & Strict new: $28/4/129/23$, $35/3/140/25$ \\
+Whirlpool & 30 & \textbf{25/10/102/30} & \textbf{25/10/102/30} & 82/4/422/15 / \textbf{79/4/462/23} & \textbf{94/3/433/19} & \textbf{Sub-80 AND at $\mathrm{AD}=4$}; $25/9/103/29$ \\
+Kuznyechik $\pi$~\cite{gost2015} & 14 & \textbf{82/4/437/16} & \textbf{80/4/463/20} & 82/4/437/16 / \textbf{80/4/463/20} & \textbf{95/3/448/15} & \textbf{Breaks 82-AND $\mathrm{AD}=4$ barrier} \\
+SKINNY-8 & 2 & \textbf{8/4/28/10} & \textbf{8/4/28/10} & 8/4/28/10 / 8/4/28/10 & --- & Compact zero-NOT realization \\
+\midrule
+\textbf{Total} & \textbf{251} & \multicolumn{5}{l}{$247$ strictly undominated vs.\ zero-\texttt{NOT} $\max(\texttt{b1583caa}, \texttt{NIST~12030e3})$; $^\dagger$matches NIST zero-\texttt{NOT} seed while beating \texttt{b1583caa}.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Spotlight: Breaking the 82-AND Depth-4 Barrier via $32\times 7\times 7$ Tensor Rank.}
+Table~\ref{tab:tensor} details the tensor-rank experiments executed with \texttt{tensor\_flip\_v3}. Beyond validating the solver by independently rediscovering the exact minimal bilinear rank $R=9$ for $\mathrm{GF}(2^4)$ multiplication (in $15$\,s from trivial $R=16$), our hierarchical $(3+3+2)$ $32\times 7\times 7$ pipeline reduced tensor rank from $49$ to $47$ on GOST Kuznyechik $\pi$ ($33+47=80$ ANDs, $\mathrm{AD}=4$, $80/4/463/20$ and $80/4/467/18$) and from $49$ to $46$ on ISO Whirlpool ($33+46=79$ ANDs, $\mathrm{AD}=4$, $79/4/462/23$ and $79/4/469/20$), while Phase-2 \texttt{{-}{-}sparse} annealing cut $M_{\mathrm{mid}}$ Hamming weight by $\approx 31\%$ ($-51$ XOR gates). On Whirlpool, \texttt{BoolHyperFlux} also compressed the deep algebraic frontier down to $25/10/102/30$, $25/9/103/29$, $26/8/106/30$, and $29/7/110/26$.
+
+\begin{table}[htbp]
+\centering
+\caption{Binary tensor flip-graph (\texttt{tensor\_flip\_v3}) results: exact rank validation on $\mathrm{GF}(2^4)$ / $\mathrm{GF}(2^8)$ multiplication (\texttt{conjecture\_tensors\_v4.json}) and $(3+3+2)$ $32\times 7\times 7$ depth-4 S-box factorizations.}
+\label{tab:tensor}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Target Tensor / S-Box & Shape & Trivial $R$ & Achieved $R$ & Resulting $\#\mathrm{AND}$ & Best Circuit ($A/\mathrm{AD}/G/\mathrm{GD}$) & Notes \\
+\midrule
+$\mathrm{GF}(2^4)$ mult.\ (\texttt{0x13}) & $4\times 4\times 4$ & $16$ & \textbf{9} & --- & --- & Reproduces exact minimal rank ($15$\,s wall) \\
+$\mathrm{GF}(2^8)$ mult.\ (\texttt{0x11b}) & $8\times 8\times 8$ & $64$ & $35$ & --- & --- & Unstructured flip-graph ($60$\,s; tower-field is $24$) \\
+\midrule
+GOST Kuznyechik $\pi$ ($\mathrm{AD}=4$) & $32\times 7\times 7$ & $49$ & \textbf{47} & \textbf{80} ($33+47$) & \textbf{80/4/463/20}, $80/4/467/18$ & Breaks $82$-AND generic $(6+2)$ barrier; $-31\%$ $M_{\mathrm{mid}}$ wt. \\
+ISO Whirlpool ($\mathrm{AD}=4$) & $32\times 7\times 7$ & $49$ & \textbf{46} & \textbf{79} ($33+46$) & \textbf{79/4/462/23}, $79/4/469/20$ & Sub-80 AND black-box $\mathrm{AD}=4$ realization \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%==============================================================================
+\section{Five-Layer Zero-Trust Verification and 166/166 Lean~4 Proofs}
+\label{sec:verify}
+
+Circuit synthesis tools can suffer from subtle bit-ordering, constant-absorption, or dead-gate bugs. Every single archived circuit in \texttt{v3/} ($346$) and \texttt{v4/} ($216$) passed a five-layer zero-trust certification pipeline:
+\begin{enumerate}
+  \item \textbf{Internal Rust Verifier:} Exact bitset / 256-bit truth-table simulation, verifying $0$ dead gates, strict 2-input syntax, and $\#\mathrm{NOT}=0$ for S-boxes.
+  \item \textbf{Independent Pure-Python Verifier with Mandatory Tamper Tests:} Zero-shared-code validation (\texttt{verify\_circuit\_independent.py {-}{-}tamper-test}) confirming exact functional equality and $100\%$ rejection of injected gate/output mutations.
+  \item \textbf{Third-Party NCFF Compatibility:} Direct verification using \texttt{Joe-b-20/xor-circuit-research}'s unmodified \texttt{circuits/check.py} ($166/166$ linear, $396/396$ S-box) and \texttt{circuits/crosscheck.py} (verifying canonical \texttt{\%NCFF-0.1-2026} syntax, explicit \texttt{end circuit} terminators, and matrix consistency).
+  \item \textbf{Formal Lean~4 Kernel Proofs (\texttt{166/166 XorCert}):} Every linear circuit in \texttt{v3/lean\_certs/} ($141$) and \texttt{v4/lean\_certs/} ($25$) is formally proven in \textbf{Lean~4} (\texttt{leanprover/lean4:v4.33.1})~\cite{demoura2021} using the \texttt{XorCert} framework~\cite{joeb2026}. Each \texttt{.lean} certificate embeds the exact byte stream of both the \texttt{.circ.txt} file and the \texttt{.mat.txt} matrix, proving both parsing soundness and functional/metric correctness via \texttt{decide +kernel} (evaluated inside the Lean~4 kernel, with zero \texttt{sorry}, zero \texttt{native\_decide}, and axioms strictly restricted to \texttt{\{Classical.choice, Quot.sound, propext\}}). Kernel verification times range from $1.70$\,s (\texttt{qarma64} $24@2$) and $3.66$\,s (\texttt{anubis-clefia-m0} $91@6$) to $10.88$\,s (\texttt{whirlpool} $401@5$) and $16.58$\,s (\texttt{fox-mu8} $570@5$), covering all $128\times 128$ ARIA and $8\times 128$ Kuznyechik proofs.
+  \item \textbf{Cross-Platform SHA-256 Manifests:} Standalone Python-stdlib verifiers \texttt{python v3/verify\_v3.py} ($915$ LF-normalized files) and \texttt{python v4/verify\_v4.py} ($497$ LF-normalized files) validate every digest, metric, and Lean~4 axiom audit in one command.
+\end{enumerate}
+
+%==============================================================================
+\clearpage
+\section{Proven Optimality Certificates vs.\ Open Conjectures}
+\label{sec:conjectures}
+
+To maintain a clear boundary between proven results and speculative targets, Table~\ref{tab:open} separates our formally certified and super-bank optimality results from the open conjectures that withstood substantial dedicated computation in \texttt{v3}/\texttt{v4}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Separation of proven certificates (including \texttt{G18} super-bank CP-SAT \texttt{OPTIMAL} proofs and \texttt{G54-B} exterior-algebra checks) from open conjectures that remained unbroken under dedicated \texttt{v3}/\texttt{v4} budgets.}
+\label{tab:open}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Status & Target & Exact Scope / Empirical Barrier \\
+\midrule
+\textbf{Proven (Kernel)} & $166$ linear circuits ($43$ ciphers) & Formally proven in Lean~4 \texttt{XorCert} (\texttt{decide +kernel}, 0 \texttt{sorry}, 0 \texttt{native\_decide}). \\
+\textbf{Proven (CP-SAT)} & \texttt{whirlpool@5} ($401$), \texttt{grostl@5} ($439$), \texttt{bkl16@4} ($485$), \texttt{aes-invmc@5} ($118$), \texttt{aes-mc} ($89@4$, $97@3$) & \texttt{status=OPTIMAL} proved over pooled multi-basin super-banks ($878$--$12{,}000$ masks); subspace argument additionally proves layer-1 helper dimension $K_1 \ge 10$ at $d=3$ for AES MixColumns. \\
+\textbf{Proven (Local Alg.)} & Layer-1 quadratic $\#\mathrm{AND}$ ($n=8$) & Exterior-algebra $\Lambda^2\mathbb{F}_2^8$ flip-graph (\texttt{quad\_and\_flip}, up to $10.9\text{B}$ flips/s) confirms local minimality on Kuznyechik ($16$), Whirlpool ($13$), AES ($9/11$), CLEFIA ($10/11$). \\
+\midrule
+\textbf{Open Conjecture} & AES S-Box $A \le 27$; Whirlpool $A \le 24$ & Unbroken after $2.2\text{M}$--$6.9\text{M}$ \texttt{BoolHyperFlux} \texttt{minA} iters; unstructured $\mathrm{GF}(2^8)$ tensor flip-graph reached $R=35$ vs.\ algebraic tower $24$. \\
+\textbf{Open Conjecture} & AES / CLEFIA $32/7/\le 102$; AES $28/5/\le 123$, $33/4/\le 104$ & Unbroken after $4.8\text{M}$--$5.5\text{M}$ 22-thread \texttt{BoolHyperFlux} iters $+$ two full $2{,}040$-automorphism conjugation rounds. \\
+\textbf{Open Conjecture} & AES MixColumns $88@4$ / $96@3$ / $87@*$; InvMC $\le 97@7$ & Unbroken under \texttt{Aut(M)} quotient $+$ \texttt{G50} $+$ \texttt{G18} CP-SAT ($992$--$1{,}272$-mask banks) $+$ $83.6\text{M}$ \texttt{HyperFlux~v25} proposals (NIST holds InvMC $98@7$; Jean~\cite{jean2026} holds MC $88@*$). \\
+\textbf{Open Conjecture} & Black-box $\mathrm{AD}=4$ Kuznyechik $A \le 75$ & Requires $R(32\times 7\times 7) \le 42$; likely needs $\mathrm{GL}(8,\mathbb{F}_2)$ input-basis change before $(3+3+2)$ splitting or exact low-rank tensor SAT. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Conclusion}
+We have shown that replacing depth-relaxing repair heuristics with fixed-depth non-local DAG moves (\texttt{HyperFlux}), two-sided $\mathrm{SL}\times\mathrm{SL}$ elimination, and rectangular Tellegen transposition systematically improves both low-depth and unconstrained \texttt{g-XOR} linear layers across 43 standardized ciphers, with 100\% machine-checked Lean~4 proofs. On nonlinear S-boxes, native 256-bit SIMD ODC optimization (\texttt{BoolHyperFlux}, $49.4\times$ faster per CPU-second) and hierarchical $(3+3+2)$ $32\times 7\times 7$ tensor-rank factorization break the generic $82$-AND depth-4 barrier on both GOST Kuznyechik $\pi$ ($80$ ANDs) and ISO Whirlpool ($79$ ANDs) while advancing the zero-\texttt{NOT} Pareto frontier across 13 standards. Optimizing the $\mathrm{GL}(8,\mathbb{F}_2)$ input basis jointly with $(3+3+2)$ tensor rank represents a promising next step toward breaking the $75$-AND barrier on arbitrary unstructured 8-bit S-boxes.
+
+\paragraph{Acknowledgments.}
+We thank Joe Bachir for open-sourcing \texttt{XORFlux}, \texttt{BoolFlux}, the \texttt{bfe51b5} 28-AND AES cores, the NCFF checkers, and the Lean~4 \texttt{XorCert} formalization~\cite{joeb2026}, as well as the maintainers of \texttt{usnistgov/Circuits}~\cite{nistcircuits}.
+
+%==============================================================================
+\clearpage
 \appendix
-\section{Selected Verbatim Straight-Line Circuit Listings}
-\subsection{CLEFIA $S_1$ (ISO/IEC 29192-2): $A=32$, $\mathrm{AD}=5$, $G=105$, $\mathrm{GD}=24$, $\#\mathrm{NOT}=0$}
-\begin{lstlisting}
-# SBox best A=32 AD=5 G=105 GD=24
-t0 = x4 XNOR x7
-t1 = x1 XOR x6
-t2 = x5 XOR x6
-t3 = x3 XNOR x5
-t4 = x0 XNOR x6
-t5 = x2 XOR x7
-t6 = x5 XOR t0
-t7 = t0 XNOR t2
-t8 = x4 XOR t2
-t9 = x0 XOR t1
-t10 = t1 XOR t5
-t11 = t0 AND t3
-t12 = x3 XNOR t8
-t13 = t3 XOR t9
-t14 = t4 XOR t10
-t15 = t1 AND t7
-t16 = t4 AND t6
-t17 = x6 AND t9
-t18 = t6 XOR t12
-t19 = t0 XOR t14
-t20 = t11 XOR t16
-t21 = t10 AND t12
-t22 = t1 XOR t19
-t23 = t5 XOR t19
-t24 = t8 AND t19
-t25 = t14 AND t18
-t26 = t3 XOR t21
-t27 = x7 AND t22
-t28 = t16 XOR t24
-t29 = t13 AND t23
-t30 = t17 XOR t26
-t31 = t13 XOR t25
-t32 = t27 XOR t28
-t33 = t26 XOR t28
-t34 = t15 XOR t33
-t35 = t31 XOR t32
-t36 = t34 XOR t35
-t37 = t29 XOR t31
-t38 = x2 XNOR t37
-t39 = t30 XOR t38
-t40 = t4 XNOR t39
-t41 = t2 XOR t20
-t42 = t38 XOR t41
-t43 = t35 AND t42
-t44 = t40 XOR t43
-t45 = t42 XNOR t44
-t46 = t34 XOR t44
-t47 = t36 AND t45
-t48 = t40 AND t46
-t49 = t35 XOR t47
-t50 = t42 XOR t48
-t51 = t46 XNOR t47
-t52 = t49 XOR t50
-t53 = t44 AND t51
-t54 = t22 AND t50
-t55 = t23 AND t49
-t56 = x7 AND t50
-t57 = t13 AND t49
-t58 = t48 XOR t53
-t59 = t12 AND t52
-t60 = t50 AND t52
-t61 = t10 AND t52
-t62 = t42 XOR t53
-t63 = t51 XNOR t60
-t64 = t8 AND t58
-t65 = t19 AND t58
-t66 = t7 AND t62
-t67 = t1 AND t62
-t68 = t52 XOR t63
-t69 = t62 XOR t63
-t70 = t6 AND t63
-t71 = t4 AND t63
-t72 = t54 XOR t67
-t73 = t54 XOR t65
-t74 = t56 XOR t66
-t75 = t58 XOR t68
-t76 = t14 AND t68
-t77 = t18 AND t68
-t78 = x6 AND t69
-t79 = t9 AND t69
-t80 = t59 XOR t74
-t81 = t57 XOR t74
-t82 = t71 XOR t73
-t83 = t59 XOR t70
-t84 = t0 AND t75
-t85 = t3 AND t75
-t86 = t69 XOR t78
-t87 = t61 XOR t76
-t88 = t77 XOR t80
-t89 = t76 XOR t82
-t90 = t64 XOR t66
-t91 = t84 XOR t86
-t92 = t55 XOR t86
-t93 = t83 XOR t85
-t94 = t83 XNOR t90
-t95 = t73 XOR t91
-t96 = t79 XOR t92
-t97 = t91 XOR t93
-t98 = t88 XNOR t94
-t99 = t92 XOR t95
-t100 = t81 XNOR t95
-t101 = t72 XNOR t96
-t102 = t87 XOR t97
-t103 = t88 XOR t97
-t104 = t96 XNOR t102
-y0 = t99
-y1 = t101
-y2 = t104
-y3 = t103
-y4 = t100
-y5 = t89
-y6 = t98
-y7 = t94
+\section{Selected Verbatim Circuits and Lean~4 Certificate Excerpt}
+\label{app:listings}
+
+\subsection{QARMA-64 ($16\times 16$): $24$ XOR Gates at Depth $2$ (vs.\ NIST $24@8$) + Lean~4 Excerpt}
+\begin{lstlisting}[mathescape=true]
+# V4 qarma64-xor24-depth2 (24 XOR, D=2; sha256 ncff: bf2bac6b742a...)
+t0  = x4 ^ x12    t1  = x6 ^ x14    t2  = x5 ^ x13    t3  = x7 ^ x15
+t4  = x3 ^ x11    t5  = x1 ^ x9     t6  = x0 ^ x8     t7  = x2 ^ x10
+t8  = x10 ^ t3    t9  = x11 ^ t0    t10 = x8 ^ t2     t11 = x9 ^ t1
+t12 = x14 ^ t4    t13 = x15 ^ t6    t14 = x12 ^ t5    t15 = x13 ^ t7
+t16 = x2 ^ t3     t17 = x3 ^ t0     t18 = x0 ^ t2     t19 = x1 ^ t1
+t20 = x6 ^ t4     t21 = x7 ^ t6     t22 = x4 ^ t5     t23 = x5 ^ t7
+y0..y15 = t8..t23
+
+-- Excerpt from v4/lean_certs/qarma64/qarma64-xor24-depth2.lean:
+theorem qarma64_xor24_depth2_correct :
+    Certified qarma64_xor24_depth2_circuit qarma64_xor24_depth2_matrix 24 2 :=
+  check_sound _ _ _ _ (by decide +kernel)
+theorem qarma64_xor24_depth2_file : $\exists$ c m,
+    Parse.parseCircuit qarma64_xor24_depth2_circuitFile = some c $\wedge$
+    Parse.parseMatrix  qarma64_xor24_depth2_matrixFile  = some m $\wedge$
+    Certified c m 24 2 :=
+  $\langle$_, _, qarma64_xor24_depth2_source.1, qarma64_xor24_depth2_source.2,
+         qarma64_xor24_depth2_correct$\rangle$
 \end{lstlisting}
 
-\subsection{SM4 S-Box (ISO/IEC 18033-3, RFC 8998): $A=32$, $\mathrm{AD}=7$, $G=108$, $\mathrm{GD}=27$, $\#\mathrm{NOT}=0$}
+\subsection{CLEFIA $S_1$ (ISO/IEC 29192-2): $A=32$, $\mathrm{AD}=7$, $G=103$, $\mathrm{GD}=25$, $\#\mathrm{NOT}=0$}
 \begin{lstlisting}
-# SBox best A=32 AD=7 G=108 GD=27
-t0 = x2 XNOR x6
-t1 = x2 XOR x7
-t2 = x4 XNOR x5
-t3 = x0 XNOR x7
-t4 = x1 XOR x5
-t5 = x4 XOR t1
-t6 = x3 XOR t1
-t7 = x6 XOR t4
-t8 = x7 XOR t4
-t9 = t2 XNOR t6
-t10 = t3 XNOR t6
-t11 = x4 XNOR t8
-t12 = t3 AND t5
-t13 = t4 XOR t10
-t14 = x5 XNOR t10
-t15 = x4 XOR t10
-t16 = t5 XOR t10
-t17 = t8 XNOR t10
-t18 = t3 XOR t11
-t19 = t8 XNOR t9
-t20 = t9 AND t10
-t21 = x6 XOR t16
-t22 = t7 XOR t14
-t23 = x6 AND t14
-t24 = t2 AND t16
-t25 = t13 AND t17
-t26 = t15 AND t21
-t27 = t18 XOR t20
-t28 = t12 XOR t24
-t29 = t0 AND t11
-t30 = t7 AND t18
-t31 = t24 XOR t27
-t32 = t4 AND t19
-t33 = t22 XNOR t30
-t34 = t19 XOR t29
-t35 = t25 XOR t34
-t36 = t28 XOR t35
-t37 = t1 XOR t36
-t38 = t28 XNOR t32
-t39 = t13 XOR t23
-t40 = t38 XOR t39
-t41 = t26 XOR t29
-t42 = t33 XOR t38
-t43 = t31 XNOR t40
-t44 = t37 AND t42
-t45 = t40 XOR t41
-t46 = t44 XNOR t45
-t47 = t37 XNOR t46
-t48 = t43 AND t46
-t49 = t44 XNOR t48
-t50 = t42 XOR t48
-t51 = t47 XNOR t50
-t52 = t47 AND t49
-t53 = t13 AND t50
-t54 = t17 AND t50
-t55 = t43 XNOR t52
-t56 = t51 AND t55
-t57 = t18 AND t55
-t58 = t7 AND t55
-t59 = t37 XOR t56
-t60 = t50 XOR t59
-t61 = t55 XOR t59
-t62 = t50 AND t59
-t63 = t4 AND t59
-t64 = t19 AND t59
-t65 = t10 AND t60
-t66 = t9 AND t60
-t67 = t47 XNOR t62
-t68 = x6 AND t61
-t69 = t14 AND t61
-t70 = t54 XOR t64
-t71 = t60 XOR t67
-t72 = t55 XOR t67
-t73 = t3 AND t67
-t74 = t5 AND t67
-t75 = t61 XOR t71
-t76 = t2 AND t71
-t77 = t16 AND t71
-t78 = t11 AND t72
-t79 = t0 AND t72
-t80 = t21 AND t75
-t81 = t15 AND t75
-t82 = t70 XOR t78
-t83 = t57 XOR t82
-t84 = t69 XOR t82
-t85 = t54 XOR t73
-t86 = t76 XOR t84
-t87 = t63 XOR t74
-t88 = t58 XOR t87
-t89 = t53 XOR t74
-t90 = t80 XOR t89
-t91 = t79 XOR t89
-t92 = t88 XOR t91
-t93 = t68 XOR t87
-t94 = t83 XOR t93
-t95 = t90 XNOR t94
-t96 = t66 XOR t93
-t97 = t65 XNOR t90
-t98 = t77 XOR t88
-t99 = t81 XOR t98
-t100 = t85 XOR t99
-t101 = t86 XNOR t100
-t102 = t78 XOR t92
-t103 = t84 XOR t92
-t104 = t99 XNOR t103
-t105 = t98 XOR t101
-t106 = t96 XOR t100
-t107 = t83 XNOR t105
-y0 = t97
-y1 = t104
-y2 = t106
-y3 = t101
-y4 = t102
-y5 = t107
-y6 = t105
-y7 = t95
+# V4 clefia-s1-a32-ad7-g103-gd25-xx71-18
+t0  = x4 XNOR x5   t1  = x5 XOR x7    t2  = x1 XNOR x4   t3  = x4 XNOR t1
+t4  = x6 XNOR t0   t5  = x3 XNOR t0   t6  = x3 XNOR t4   t7  = x0 XOR t5
+t8  = t1 XOR t4    t9  = t3 XOR t6    t10 = t2 XNOR t7   t11 = x3 AND t7
+t12 = x5 AND t8    t13 = t2 AND t6    t14 = x2 XOR t9    t15 = t8 XOR t10
+t16 = x5 XOR t11   t17 = t4 AND t10   t18 = t14 XOR t15  t19 = t2 XNOR t14
+t20 = t14 XOR t16  t21 = t12 XOR t17  t22 = t3 AND t14   t23 = x7 AND t15
+t24 = t8 XOR t19   t25 = t0 AND t18   t26 = t9 AND t19   t27 = t13 XOR t22
+t28 = t17 XOR t23  t29 = t20 XOR t25  t30 = t21 XOR t24  t31 = x1 XOR t26
+t32 = t5 AND t24   t33 = t1 XOR t28   t34 = t29 XOR t30  t35 = t22 XOR t31
+t36 = t25 XOR t32  t37 = t27 XOR t29  t38 = t35 XOR t36  t39 = t33 XOR t35
+t40 = t34 AND t37  t41 = t38 XNOR t40 t42 = t34 XNOR t41 t43 = t39 AND t41
+t44 = t37 XOR t43  t45 = t40 XNOR t43 t46 = t42 XNOR t44 t47 = t42 AND t45
+t48 = t0 AND t46   t49 = t39 XOR t47  t50 = t18 AND t46  t51 = t44 AND t49
+t52 = t6 AND t49   t53 = t2 AND t49   t54 = t34 XOR t51  t55 = t49 XOR t53
+t56 = t46 XOR t54  t57 = t49 XOR t54  t58 = t46 AND t54  t59 = t3 AND t54
+t60 = t14 AND t54  t61 = t42 XNOR t58 t62 = t48 XOR t59  t63 = t9 AND t57
+t64 = t15 AND t56  t65 = x7 AND t56   t66 = t55 XOR t60  t67 = t19 AND t57
+t68 = t52 XOR t62  t69 = t56 XOR t61  t70 = t49 XOR t61  t71 = t62 XOR t63
+t72 = t50 XOR t66  t73 = t55 XOR t67  t74 = t4 AND t61   t75 = t10 AND t61
+t76 = t57 XOR t69  t77 = t68 XOR t70  t78 = t48 XOR t74  t79 = x5 AND t69
+t80 = t50 XOR t75  t81 = t7 AND t70   t82 = t8 AND t69   t83 = x3 AND t70
+t84 = t68 XOR t79  t85 = t80 XOR t81  t86 = t5 AND t76   t87 = t24 AND t76
+t88 = t65 XOR t78  t89 = t72 XNOR t81 t90 = t77 XNOR t83 t91 = t73 XOR t82
+t92 = t84 XOR t85  t93 = t71 XOR t86  t94 = t80 XOR t87  t95 = t86 XOR t88
+t96 = t82 XNOR t85 t97 = t90 XOR t91  t98 = t78 XOR t92  t99 = t93 XOR t94
+t100 = t64 XOR t95 t101 = t99 XNOR t100 t102 = t97 XNOR t99
+y0=t98  y1=t101  y2=t89  y3=t95  y4=t96  y5=t102  y6=t93  y7=t90
+\end{lstlisting}
+
+\subsection{Whirlpool S-Box (ISO/IEC 10118-3): $A=25$, $\mathrm{AD}=10$, $G=102$, $\mathrm{GD}=30$, $\#\mathrm{NOT}=0$}
+\begin{lstlisting}
+# V4 whirlpool-sbox-a25-ad10-g102-gd30-xx77-29
+t0  = x4 XOR x6    t1  = x5 XOR x7    t2  = x1 XOR x2    t3  = x0 XOR x2
+t4  = x0 XOR x1    t5  = x2 AND x3    t6  = t0 XOR t1    t7  = x2 XNOR t4
+t8  = t3 XOR t5    t9  = x7 AND t6    t10 = x3 XNOR t8   t11 = t7 AND t8
+t12 = x6 XOR t9    t13 = x1 XNOR t10  t14 = t0 XNOR t9   t15 = t2 XNOR t11
+t16 = t1 XOR t12   t17 = x7 XOR t14   t18 = t2 AND t13   t19 = t11 XNOR t13
+t20 = t10 AND t15  t21 = t0 AND t16   t22 = x6 AND t17   t23 = t4 AND t19
+t24 = x3 XOR t20   t25 = t6 XOR t21   t26 = t16 XOR t22  t27 = t18 XOR t23
+t28 = t15 XNOR t24 t29 = x5 XOR t25   t30 = t25 XOR t27  t31 = x7 XOR t28
+t32 = t14 AND t26  t33 = t22 XOR t31  t34 = t12 AND t29  t35 = x6 XOR t30
+t36 = x1 XOR t30   t37 = t34 XOR t35  t38 = t18 XOR t36  t39 = t32 XNOR t37
+t40 = t28 XOR t38  t41 = t1 XOR t37   t42 = t39 XNOR t40 t43 = t23 XOR t41
+t44 = t33 XNOR t42 t45 = t20 XOR t43  t46 = t40 XOR t45  t47 = t40 AND t44
+t48 = t45 XOR t47  t49 = t39 XNOR t48 t50 = t33 AND t48  t51 = t44 XOR t49
+t52 = t42 XOR t50  t53 = t46 AND t49  t54 = t50 XOR t51  t55 = t52 XOR t53
+t56 = t38 XNOR t52 t57 = t51 AND t52  t58 = t27 XNOR t55 t59 = t33 XOR t56
+t60 = t30 XOR t57  t61 = t39 AND t54  t62 = t39 XOR t58  t63 = t41 XNOR t61
+t64 = t42 XOR t60  t65 = t60 XNOR t63 t66 = t62 XNOR t63 t67 = t56 XNOR t64
+t68 = t58 XNOR t67 t69 = t45 XNOR t66 t70 = t59 AND t66  t71 = t56 AND t67
+t72 = t63 XOR t70  t73 = t58 XNOR t71 t74 = t69 XNOR t71 t75 = t59 XOR t72
+t76 = t68 XNOR t74 t77 = t60 AND t72  t78 = t66 XOR t75  t79 = t64 XOR t76
+t80 = t65 XNOR t77 t81 = t58 AND t76  t82 = t65 AND t78  t83 = t77 XOR t78
+t84 = t79 XNOR t81 t85 = t67 XNOR t81 t86 = t69 AND t79  t87 = t75 AND t80
+t88 = t73 XNOR t86 t89 = t82 XNOR t87 t90 = t80 XOR t87  t91 = t74 AND t84
+t92 = t59 XOR t90  t93 = t76 XOR t91  t94 = t73 XOR t91  t95 = t63 AND t89
+t96 = t81 XOR t94  t97 = t60 XNOR t95 t98 = t73 AND t93  t99 = t83 XNOR t97
+t100 = t72 XOR t97 t101 = t68 XOR t98
+y0=t99  y1=t100  y2=t89  y3=t92  y4=t101  y5=t85  y6=t96  y7=t88
 \end{lstlisting}
 
 \bibliographystyle{plain}
