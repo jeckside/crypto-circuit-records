@@ -1,0 +1,398 @@
+{
+  "wins_g48_rust": 3,
+  "wins_py_g45": 0,
+  "ties": 3,
+  "geomean_iter_per_cpu_speedup": 49.4,
+  "results": [
+    {
+      "case": "clefia_32and",
+      "sbox": "clefia-s1",
+      "seed": "clefia-s1-a32-ad7-g103-gd27-xx71-18.circ.txt",
+      "start": {
+        "A": 32,
+        "AD": 7,
+        "G": 103,
+        "GD": 27,
+        "XOR": 53,
+        "XNOR": 18,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 32,
+          "AD": 7,
+          "G": 103,
+          "GD": 27,
+          "XOR": 53,
+          "XNOR": 18,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 612,
+        "wall_s": 15.89,
+        "cpu_s": 13.78
+      },
+      "rs_g48": {
+        "m": {
+          "A": 32,
+          "AD": 7,
+          "G": 103,
+          "GD": 25,
+          "XOR": 54,
+          "XNOR": 17,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 32727,
+        "wall_s": 15.03,
+        "cpu_s": 13.75,
+        "detail": {
+          "A": "32",
+          "AD": "7",
+          "G": "103",
+          "GD": "25",
+          "iters": "32727",
+          "m0": "20",
+          "andk": "0",
+          "andin": "0",
+          "pair": "295",
+          "jfuse": "0",
+          "mitm": "13",
+          "hoist": "393",
+          "col": "0",
+          "twist": "327",
+          "dep": "1210",
+          "tun": "30485"
+        }
+      },
+      "iter_per_cpu_speedup": 53.6,
+      "verdict": "G48_RUST WIN"
+    },
+    {
+      "case": "camellia_ad3",
+      "sbox": "camellia-s1",
+      "seed": "camellia-s1-a35-ad3-g140-gd26-xx105-32.circ.txt",
+      "start": {
+        "A": 35,
+        "AD": 3,
+        "G": 140,
+        "GD": 26,
+        "XOR": 73,
+        "XNOR": 32,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 140,
+          "GD": 26,
+          "XOR": 73,
+          "XNOR": 32,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 386,
+        "wall_s": 15.85,
+        "cpu_s": 13.45
+      },
+      "rs_g48": {
+        "m": {
+          "A": 35,
+          "AD": 3,
+          "G": 140,
+          "GD": 25,
+          "XOR": 73,
+          "XNOR": 32,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 18635,
+        "wall_s": 15.01,
+        "cpu_s": 13.83,
+        "detail": {
+          "A": "35",
+          "AD": "3",
+          "G": "140",
+          "GD": "25",
+          "iters": "18635",
+          "m0": "33",
+          "andk": "0",
+          "andin": "0",
+          "pair": "104",
+          "jfuse": "0",
+          "mitm": "12",
+          "hoist": "190",
+          "col": "0",
+          "twist": "150",
+          "dep": "779",
+          "tun": "17372"
+        }
+      },
+      "iter_per_cpu_speedup": 47.0,
+      "verdict": "G48_RUST WIN"
+    },
+    {
+      "case": "sm4_28and",
+      "sbox": "sm4-sbox",
+      "seed": "sm4-sbox-a28-ad5-g127-gd28-xx99-27.circ.txt",
+      "start": {
+        "A": 28,
+        "AD": 5,
+        "G": 127,
+        "GD": 28,
+        "XOR": 72,
+        "XNOR": 27,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 127,
+          "GD": 28,
+          "XOR": 72,
+          "XNOR": 27,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 798,
+        "wall_s": 15.49,
+        "cpu_s": 14.69
+      },
+      "rs_g48": {
+        "m": {
+          "A": 28,
+          "AD": 5,
+          "G": 127,
+          "GD": 28,
+          "XOR": 72,
+          "XNOR": 27,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 35544,
+        "wall_s": 15.01,
+        "cpu_s": 14.41,
+        "detail": {
+          "A": "28",
+          "AD": "5",
+          "G": "127",
+          "GD": "28",
+          "iters": "35544",
+          "m0": "19",
+          "andk": "0",
+          "andin": "0",
+          "pair": "111",
+          "jfuse": "0",
+          "mitm": "7",
+          "hoist": "207",
+          "col": "0",
+          "twist": "208",
+          "dep": "916",
+          "tun": "34076"
+        }
+      },
+      "iter_per_cpu_speedup": 45.4,
+      "verdict": "TIE"
+    },
+    {
+      "case": "aes_inv_31and",
+      "sbox": "aes-invsbox",
+      "seed": "aes-invsbox-a31-ad5-g113-gd34-xx82-19.circ.txt",
+      "start": {
+        "A": 31,
+        "AD": 5,
+        "G": 113,
+        "GD": 34,
+        "XOR": 63,
+        "XNOR": 19,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 31,
+          "AD": 5,
+          "G": 113,
+          "GD": 34,
+          "XOR": 63,
+          "XNOR": 19,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 521,
+        "wall_s": 15.96,
+        "cpu_s": 12.78
+      },
+      "rs_g48": {
+        "m": {
+          "A": 31,
+          "AD": 5,
+          "G": 113,
+          "GD": 34,
+          "XOR": 63,
+          "XNOR": 19,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 28028,
+        "wall_s": 15.02,
+        "cpu_s": 12.47,
+        "detail": {
+          "A": "31",
+          "AD": "5",
+          "G": "113",
+          "GD": "34",
+          "iters": "28028",
+          "m0": "48",
+          "andk": "0",
+          "andin": "0",
+          "pair": "209",
+          "jfuse": "0",
+          "mitm": "23",
+          "hoist": "264",
+          "col": "0",
+          "twist": "274",
+          "dep": "832",
+          "tun": "26382"
+        }
+      },
+      "iter_per_cpu_speedup": 55.1,
+      "verdict": "TIE"
+    },
+    {
+      "case": "whirlpool_26and",
+      "sbox": "whirlpool-sbox",
+      "seed": "whirlpool-sbox-a26-ad8-g111-gd37-xx85-34.circ.txt",
+      "start": {
+        "A": 26,
+        "AD": 8,
+        "G": 111,
+        "GD": 37,
+        "XOR": 51,
+        "XNOR": 34,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 26,
+          "AD": 8,
+          "G": 111,
+          "GD": 37,
+          "XOR": 51,
+          "XNOR": 34,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 527,
+        "wall_s": 15.83,
+        "cpu_s": 13.05
+      },
+      "rs_g48": {
+        "m": {
+          "A": 26,
+          "AD": 8,
+          "G": 108,
+          "GD": 31,
+          "XOR": 48,
+          "XNOR": 34,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 33520,
+        "wall_s": 15.01,
+        "cpu_s": 12.84,
+        "detail": {
+          "A": "26",
+          "AD": "8",
+          "G": "108",
+          "GD": "31",
+          "iters": "33520",
+          "m0": "207",
+          "andk": "0",
+          "andin": "0",
+          "pair": "15",
+          "jfuse": "0",
+          "mitm": "48",
+          "hoist": "256",
+          "col": "27",
+          "twist": "233",
+          "dep": "1089",
+          "tun": "31687"
+        }
+      },
+      "iter_per_cpu_speedup": 64.6,
+      "verdict": "G48_RUST WIN"
+    },
+    {
+      "case": "kuznyechik_ad4",
+      "sbox": "kuznyechik-pi",
+      "seed": "kuznyechik-pi-a82-ad4-g437-gd16-xx355-9.circ.txt",
+      "start": {
+        "A": 82,
+        "AD": 4,
+        "G": 437,
+        "GD": 16,
+        "XOR": 346,
+        "XNOR": 9,
+        "NOT": 0,
+        "dead": 0
+      },
+      "py_g45": {
+        "m": {
+          "A": 82,
+          "AD": 4,
+          "G": 437,
+          "GD": 16,
+          "XOR": 346,
+          "XNOR": 9,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 3,
+        "wall_s": 1.91,
+        "cpu_s": 0.81
+      },
+      "rs_g48": {
+        "m": {
+          "A": 82,
+          "AD": 4,
+          "G": 437,
+          "GD": 16,
+          "XOR": 346,
+          "XNOR": 9,
+          "NOT": 0,
+          "dead": 0
+        },
+        "iters": 1608,
+        "wall_s": 15.04,
+        "cpu_s": 12.25,
+        "detail": {
+          "A": "82",
+          "AD": "4",
+          "G": "437",
+          "GD": "16",
+          "iters": "1608",
+          "m0": "0",
+          "andk": "0",
+          "andin": "0",
+          "pair": "3",
+          "jfuse": "0",
+          "mitm": "0",
+          "hoist": "5",
+          "col": "0",
+          "twist": "4",
+          "dep": "25",
+          "tun": "971"
+        }
+      },
+      "iter_per_cpu_speedup": 35.5,
+      "verdict": "TIE"
+    }
+  ]
+}

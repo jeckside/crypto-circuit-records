@@ -1,0 +1,144 @@
+{
+  "score": "0W-0L-8T",
+  "wins": 0,
+  "losses": 0,
+  "ties": 8,
+  "cases": [
+    {
+      "map": "khazad",
+      "cap": 5,
+      "v24": {
+        "gates": 460,
+        "depth": 5,
+        "wall_s": 15.037,
+        "cpu_s": 58.266
+      },
+      "v25": {
+        "gates": 460,
+        "depth": 5,
+        "wall_s": 15.028,
+        "cpu_s": 57.984
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "grostl",
+      "cap": 5,
+      "v24": {
+        "gates": 439,
+        "depth": 5,
+        "wall_s": 15.033,
+        "cpu_s": 58.125
+      },
+      "v25": {
+        "gates": 439,
+        "depth": 5,
+        "wall_s": 15.034,
+        "cpu_s": 57.953
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "bkl16-8x8-gf256",
+      "cap": 4,
+      "v24": {
+        "gates": 485,
+        "depth": 4,
+        "wall_s": 15.035,
+        "cpu_s": 58.016
+      },
+      "v25": {
+        "gates": 485,
+        "depth": 4,
+        "wall_s": 15.024,
+        "cpu_s": 57.766
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "jpst17-8x8-gf256-inv",
+      "cap": 5,
+      "v24": {
+        "gates": 524,
+        "depth": 5,
+        "wall_s": 15.033,
+        "cpu_s": 58.297
+      },
+      "v25": {
+        "gates": 524,
+        "depth": 5,
+        "wall_s": 15.08,
+        "cpu_s": 58.531
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "klsw17-m-8x8-gf256-inv",
+      "cap": 5,
+      "v24": {
+        "gates": 394,
+        "depth": 5,
+        "wall_s": 15.161,
+        "cpu_s": 58.062
+      },
+      "v25": {
+        "gates": 394,
+        "depth": 5,
+        "wall_s": 15.046,
+        "cpu_s": 54.766
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "khazad",
+      "cap": 15,
+      "v24": {
+        "gates": 332,
+        "depth": 15,
+        "wall_s": 15.043,
+        "cpu_s": 56.484
+      },
+      "v25": {
+        "gates": 332,
+        "depth": 15,
+        "wall_s": 15.102,
+        "cpu_s": 55.422
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "aria",
+      "cap": 12,
+      "v24": {
+        "gates": 368,
+        "depth": 11,
+        "wall_s": 15.174,
+        "cpu_s": 54.938
+      },
+      "v25": {
+        "gates": 368,
+        "depth": 11,
+        "wall_s": 15.081,
+        "cpu_s": 56.438
+      },
+      "verdict": "TIE"
+    },
+    {
+      "map": "aes-mc-invmc-combined",
+      "cap": 5,
+      "v24": {
+        "gates": 149,
+        "depth": 5,
+        "wall_s": 15.024,
+        "cpu_s": 57.016
+      },
+      "v25": {
+        "gates": 149,
+        "depth": 5,
+        "wall_s": 15.02,
+        "cpu_s": 54.969
+      },
+      "verdict": "TIE"
+    }
+  ]
+}

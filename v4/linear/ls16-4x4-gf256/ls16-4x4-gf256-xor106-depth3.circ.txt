@@ -1,0 +1,134 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: V4-Evening-Marathon
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % ls16-4x4-gf256-xor106-depth3 32 32   % ls16-4x4-gf256; 32x32 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit ls16-4x4-gf256-xor106-depth3
+
+  % Description: y = A.x with A in ls16-4x4-gf256.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (138): 32 inputs; 32 outputs; 74 intermediates
+  % Tally of gates (106): 106 XOR
+  % Gate depth 3
+  % Gates per gate level: 34 42 30
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t74
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x0 x15
+XOR t2 x16 x31
+XOR t3 x23 x31
+XOR t4 x16 x24
+XOR t5 x20 x27
+XOR t6 x0 x8
+XOR t7 x7 x15
+XOR t8 x5 x12
+XOR t9 x4 x11
+XOR t10 x7 x9
+XOR t11 x23 x25
+XOR t12 x21 x28
+XOR t13 x10 x28
+XOR t14 x14 x21
+XOR t15 x9 x27
+XOR t16 x0 x6
+XOR t17 x11 x25
+XOR t18 x12 x26
+XOR t19 x5 x30
+XOR t20 x16 x22
+XOR t21 x13 x20
+XOR t22 x4 x29
+XOR t23 x2 x17
+XOR t24 x4 x24
+XOR t25 x5 x25
+XOR t26 x3 x9
+XOR t27 x1 x7
+XOR t28 x14 x29
+XOR t29 x1 x18
+XOR t30 x8 x20
+XOR t31 x9 x15
+XOR t32 x19 x25
+XOR t33 x17 x23
+XOR t34 x13 x30
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR y2 t13 t23
+XOR y18 t18 t29
+XOR t35 x17 t1
+XOR t36 x1 t2
+XOR t37 x3 t12
+XOR t38 x24 t11
+XOR t39 x17 t2
+XOR t40 x8 t10
+XOR t41 x1 t1
+XOR t42 x19 t8
+XOR t43 x2 t5
+XOR t44 x18 t9
+XOR t45 x26 t6
+XOR t46 t3 t15
+XOR t47 x3 t22
+XOR t48 t19 t24
+XOR t49 x31 t21
+XOR t50 x6 t11
+XOR t51 x22 t7
+XOR t52 x2 t6
+XOR t53 t4 t26
+XOR t54 x10 t17
+XOR t55 x11 t18
+XOR t56 x12 t5
+XOR t57 x13 t12
+XOR t58 t20 t28
+XOR t59 x30 t3
+XOR t60 x10 t4
+XOR t61 t7 t17
+XOR t62 x19 t21
+XOR t63 t14 t30
+XOR t64 x21 t22
+XOR t65 x22 t10
+XOR t66 x6 t3
+XOR t67 x18 t4
+XOR t68 t6 t32
+XOR t69 x26 t15
+XOR t70 x27 t13
+XOR t71 x28 t9
+XOR t72 x29 t8
+XOR t73 t16 t34
+XOR t74 x14 t7
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y0 t38 t45
+XOR y1 t36 t46
+XOR y3 t44 t47
+XOR y4 t42 t48
+XOR y5 t25 t49
+XOR y6 t14 t50
+XOR y7 t38 t51
+XOR y8 t36 t52
+XOR y9 t39 t53
+XOR y10 t44 t54
+XOR y11 t42 t55
+XOR y12 t16 t56
+XOR y13 t27 t57
+XOR y14 t36 t58
+XOR y15 t41 t59
+XOR y16 t40 t60
+XOR y17 t35 t61
+XOR y19 t43 t62
+XOR y20 t37 t63
+XOR y21 t31 t64
+XOR y22 t19 t65
+XOR y23 t40 t66
+XOR y24 t35 t67
+XOR y25 t41 t68
+XOR y26 t43 t69
+XOR y27 t37 t70
+XOR y28 t20 t71
+XOR y29 t33 t72
+XOR y30 t35 t73
+XOR y31 t39 t74
+end SLP
+end circuit

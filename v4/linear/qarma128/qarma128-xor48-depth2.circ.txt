@@ -1,0 +1,75 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: V4-Evening-Marathon
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % qarma128-xor48-depth2 32 32   % qarma128; 32x32 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit qarma128-xor48-depth2
+
+  % Description: y = A.x with A in qarma128.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (80): 32 inputs; 32 outputs; 16 intermediates
+  % Tally of gates (48): 48 XOR
+  % Gate depth 2
+  % Gates per gate level: 16 32
+
+Inputs: x0:x31
+Outputs: y0:y31
+Internal: t1:t16
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x10 x30
+XOR t2 x5 x17
+XOR t3 x1 x21
+XOR t4 x12 x24
+XOR t5 x15 x27
+XOR t6 x13 x25
+XOR t7 x3 x23
+XOR t8 x9 x29
+XOR t9 x4 x16
+XOR t10 x14 x26
+XOR t11 x6 x18
+XOR t12 x7 x19
+XOR t13 x0 x20
+XOR t14 x11 x31
+XOR t15 x2 x22
+XOR t16 x8 x28
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR y0 x20 t5
+XOR y1 x21 t16
+XOR y2 x22 t8
+XOR y3 x23 t1
+XOR y4 x16 t14
+XOR y5 x17 t4
+XOR y6 x18 t6
+XOR y7 x19 t10
+XOR y8 x28 t7
+XOR y9 x29 t9
+XOR y10 x30 t2
+XOR y11 x31 t11
+XOR y12 x24 t12
+XOR y13 x25 t13
+XOR y14 x26 t3
+XOR y15 x27 t15
+XOR y16 x4 t14
+XOR y17 x5 t4
+XOR y18 x6 t6
+XOR y19 x7 t10
+XOR y20 x0 t5
+XOR y21 x1 t16
+XOR y22 x2 t8
+XOR y23 x3 t1
+XOR y24 x12 t12
+XOR y25 x13 t13
+XOR y26 x14 t3
+XOR y27 x15 t15
+XOR y28 x8 t7
+XOR y29 x9 t9
+XOR y30 x10 t2
+XOR y31 x11 t11
+end SLP
+end circuit

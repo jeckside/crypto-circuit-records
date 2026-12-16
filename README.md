@@ -11,12 +11,28 @@ All circuits use NIST NCFF (`.circ.txt`) and straight-line program (`.slp`) form
 All verifiers use the Python 3 standard library only:
 
 ```bash
+python v4/verify_v4.py                # v4.0.0: 216 new strict circuits + 25 Lean 4 cert audits + SHA-256
 python v3/verify_v3.py                # v3.0.0: 346 circuits + 141 Lean 4 cert audits + SHA-256
 python v2_xorflux_collab/verify_v2.py # v2.0.0: 28 linear + 85 S-box circuits + SHA-256
 python verify_all.py --tamper         # v1.0.0: 91 circuits + negative tamper tests
 ```
 
-## Summary of Current Results (`v3.0.0`)
+## Summary of Latest Results (`v4.0.0` Delta Over `v3.0.0`)
+
+The new [`v4/`](v4/README.md) archive adds **216 strictly non-dominated circuits** over the entire combined baseline `max(v3.0.0 [346], Joe-b-20@b1583caa, NIST@12030e3)` (including all linear and nonlinear seed banks):
+
+- **25 new linear `GF(2)` circuits across 20 ciphers** (`0` dead gates), all **25/25 formally certified in Lean 4** (`XorCert`, `decide +kernel`, zero `sorry`, zero `native_decide`): including `bkl16-8x8-gf256` `448@6` (-9G), `grostl` `350@9` (-4G), `jpst17-8x8-gf256-inv` `524@5` / `515@6` (-3G) / `485@9`, `whirlpool-maelstrom` `401@5` (-2G), `fox-mu8` `570@5` (-2G), `skop15-8x8-gf256-inv` `314@11`, `qarma128` `48@2` (-4 depth vs NIST), `qarma64` `24@2` (-6 depth vs NIST), and -8G improvements at `d=3` on `bkl16/jpst17/ls16-4x4-gf256`.
+- **191 new zero-`NOT` 8-bit S-box circuits across 12 standards** (`256/256`, `0` dead gates):
+  - **`kuznyechik-pi`**: **new global min `#AND = 80`** (`82 -> 80`: `80/4/463/20`, `81/4/454/21`) via hierarchical `(3+3+2)` `32x7x7` tensor-rank + `--sparse` annealing (`tensor_flip_v3`).
+  - **`whirlpool-sbox`**: **`25/10/102/30`** (-3G), **`25/9/103/29`** (-2G/-1GD at `AD=9`), **`26/8/106/30`** (-5G/-7GD), **`29/7/110/26`** (-8G), **sub-80 AND at `AD=4`: `79/4/462/23`** (`82 -> 79`), and `86/4/461/15` (-41G).
+  - **`camellia-s1..s4` (x4)**: **`28/5/126/26`** (x4), `28/5/128/24` (x4), `32/5/108/22` (-4GD, x4).
+  - **`clefia-s1`**: `32/7/103/25` (-2GD), `35/3/137/22` (-1G/-7GD), `33/4/106/20`, `32/4/112/21`.
+  - **`aria-s2` / `aria-s2inv`**: `28/5/128/25` (-1G), `35/3/144/24` (-7G at `AD=3`), `31/5/113/27` (-3G).
+  - **`aes-sbox` / `aes-invsbox` / `sm4-sbox`**: `aes-sbox` `31/5/110/27` (-4GD), `sm4` `32/5/108/23` / `28/5/128/23`, plus 30+ new Pareto points.
+
+See [`v4/README.md`](v4/README.md) and [`v4/METHODS.md`](v4/METHODS.md) for complete `v4.0.0` tables, equal-CPU A/B proofs (`boolhyperflux` `49.4x` speedup, `3W-0L-3T`), and open conjectures.
+
+## Summary of `v3.0.0` Baseline Archive
 
 The latest archive in [`v3/`](v3/README.md) contains **346 mutually non-dominated circuits**:
 
@@ -62,11 +78,17 @@ See [`v3/README.md`](v3/README.md) and [`v3/METHODS.md`](v3/METHODS.md) for comp
 
 ```text
 .
+├── v4/                        # v4.0.0 delta archive (+25 linear + 25 Lean 4 certs + 191 S-boxes)
 ├── v3/                        # v3.0.0 unified archive (141 linear + 141 Lean 4 certs + 205 S-boxes)
 ├── v2_xorflux_collab/         # v2.0.0 archive (XORFlux v8 runs, ISO transfers, MixColumns 90@4 pair)
 ├── circuits/                  # v1.0.0 archive (91 linear and ISO/IEC S-box circuits)
 ├── specs/                     # Reference GF(2) matrices and S-box lookup tables
 ├── solvers/
+│   ├── boolhyperflux/         # v4.0.0 pure-Rust AVX2 256-bit zero-NOT S-box engine (G48-v3)
+│   ├── hyperflux_v25/         # v4.0.0 linear GF(2) Rust AVX2 engine (G49/G57)
+│   ├── tensor_flip_v3/        # v4.0.0 u64/u128 triangle-lookahead + --sparse tensor flip-graph (G55-v2)
+│   ├── g50_slbeam/            # v4.0.0 depth-bounded rectangular SL(m)xSL(n) beam (G50)
+│   ├── quad_and_flip/         # v4.0.0 exterior-algebra quadratic flip-graph (G54-B)
 │   ├── hyperflux/             # v3.0.0 Rust crate (8 binaries) + portable Python ODC/CP-SAT modules
 │   ├── rust_solver/           # v1/v2 linear & S-box Rust optimizer
 │   ├── mc90_hunter/           # v2 AES MixColumns 90@4 hardware-pair search
@@ -99,7 +121,7 @@ Linear-circuit benchmarks, NCFF checkers (`circuits/check.py`, `circuits/crossch
 ```bibtex
 @misc{volokitin2026circuits,
   author       = {Eugene Volokitin},
-  title        = {Cryptographic Boolean and XOR Circuit Records (v3.0.0)},
+  title        = {Cryptographic Boolean and XOR Circuit Records (v4.0.0)},
   year         = {2026},
   howpublished = {\url{https://github.com/jeckside/crypto-circuit-records}},
   note         = {MIT License}
