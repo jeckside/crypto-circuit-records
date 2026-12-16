@@ -10,6 +10,7 @@ url: "https://github.com/jeckside/crypto-circuit-records"
 authors:
   - family-names: Volokitin
     given-names: Eugene
+    orcid: "https://orcid.org/0009-0003-7756-818X"
     email: volokitineugene@gmail.com
     affiliation: "Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia"
 keywords:
@@ -29,6 +30,7 @@ preferred-citation:
   authors:
     - family-names: Volokitin
       given-names: Eugene
+      orcid: "https://orcid.org/0009-0003-7756-818X"
       email: volokitineugene@gmail.com
       affiliation: "Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia"
   year: 2026

@@ -1,6 +1,6 @@
 # Cryptographic Boolean and XOR Circuit Records
 
-**Author:** Eugene Volokitin (`volokitineugene@gmail.com`), Saint Petersburg State University of Aerospace Instrumentation (SUAI)
+**Author:** Eugene Volokitin ([ORCID 0009-0003-7756-818X](https://orcid.org/0009-0003-7756-818X), `volokitineugene@gmail.com`), Saint Petersburg State University of Aerospace Instrumentation (SUAI)
 
 **Preprint (15 pages, PDF + LaTeX source):** [`paper/main.pdf`](paper/main.pdf) — *HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-NOT S-Box Circuits* (December 16, 2026)
 

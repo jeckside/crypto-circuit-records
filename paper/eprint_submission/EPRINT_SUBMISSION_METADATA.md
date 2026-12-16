@@ -7,14 +7,15 @@ HyperFlux, BoolHyperFlux, and Hierarchical Tensor-Rank Factorization: Machine-Ch
 
 ## 2. Author(s)
 - **Name:** Eugene Volokitin
+- **ORCID:** 0009-0003-7756-818X (https://orcid.org/0009-0003-7756-818X)
 - **Affiliation:** Saint Petersburg State University of Aerospace Instrumentation (SUAI), Saint Petersburg, Russia
 - **Email:** volokitineugene@gmail.com
 
 ## 3. Category
 - **Primary Category:** Implementation (or Symmetric-Key Cryptography / Implementation)
 
-## 4. Keywords (comma-separated)
-combinational circuit minimization, linear straight-line programs, d-XOR, g-XOR, observability don't-cares, multiplicative complexity, binary tensor rank, flip graphs, Lean 4 formal verification
+## 4. Keywords (comma-separated, 118/120 chars)
+circuit minimization, linear SLP, d-XOR, g-XOR, S-box, ODC, multiplicative complexity, tensor rank, flip graph, Lean 4
 
 ## 5. Abstract (MathJax-clean for ePrint web form)
 We present a general-purpose suite of bit-parallel Rust/AVX2 synthesis engines and algebraic decomposition methods for combinational linear layers over $\mathbb{F}_2$ and 8-bit nonlinear S-boxes in the strict zero-NOT basis {AND, XOR, XNOR}, without any cipher-specific heuristics.
