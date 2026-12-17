@@ -1,0 +1,1341 @@
+{
+  "generated_utc": "2026-12-17T05:33:40Z",
+  "elapsed_s": 25.9,
+  "total": 74,
+  "passed": 74,
+  "all_pass": true,
+  "records": [
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v3",
+      "circuit": "aes-invsbox-a31-ad5-g113-gd34-xx82-19.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 113,
+      "GD": 34,
+      "boolcert_ok": true,
+      "lean_s": 4.11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "3ed5e93f9c6aa514fe0bd5c237d26bc1a1be532d6a5e46a86562bf87bbbf1e99",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v3_aes-invsbox-a31-ad5-g113-gd34-xx82-19.circ.lean"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v4",
+      "circuit": "aes-invsbox-a31-ad5-g114-gd30-xx83-16.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 114,
+      "GD": 30,
+      "boolcert_ok": true,
+      "lean_s": 4.04,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "67805e605ebe07f33bc24f268d0b75b76f1e409922e31caebb144f3e746560ab",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v4_aes-invsbox-a31-ad5-g114-gd30-xx83-16.circ.lean"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v4",
+      "circuit": "aes-invsbox-a31-ad5-g117-gd21-xx86-23.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 117,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.87,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "94e9f6ddbc70641cfde42471569db3b8eafe9b72d57ff2cefa6e9113d0452022",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v4_aes-invsbox-a31-ad5-g117-gd21-xx86-23.circ.lean"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v4",
+      "circuit": "aes-invsbox-a32-ad4-g121-gd16-xx89-30.circ.txt",
+      "A": 32,
+      "AD": 4,
+      "G": 121,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 4.01,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b985b6c84e97370a3670cc40424c6ace803293490ff78af007505907fb7626cf",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v4_aes-invsbox-a32-ad4-g121-gd16-xx89-30.circ.lean"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v3",
+      "circuit": "aes-invsbox-a28-ad5-g126-gd27-xx98-30.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 126,
+      "GD": 27,
+      "boolcert_ok": true,
+      "lean_s": 4.16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "e04510feefcadd9bc235bdbb2d6da2c4066d5070df8347c52b9bbdf904eb08bf",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v3_aes-invsbox-a28-ad5-g126-gd27-xx98-30.circ.lean"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "source_release": "v4",
+      "circuit": "aes-invsbox-a35-ad3-g140-gd25-xx105-24.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 4.38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "dc2f5bbec4b7adf8f7c7dbb1f5bab993b42f629e03abfa4d5c8bef81d6121124",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-invsbox/v4_aes-invsbox-a35-ad3-g140-gd25-xx105-24.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v3",
+      "circuit": "aes-sbox-a33-ad4-g105-gd25-xx72-16.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 105,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 3.8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "7ffe63cb35db50b94ac0de8d26abad13ec23856a054643e029ecf33ef0e378fe",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v3_aes-sbox-a33-ad4-g105-gd25-xx72-16.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v4",
+      "circuit": "aes-sbox-a31-ad5-g110-gd27-xx79-15.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 110,
+      "GD": 27,
+      "boolcert_ok": true,
+      "lean_s": 3.98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "d6227b635b6b3dbf1d2e5eb57324177588298bb42b2400e6655714c71e972b17",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v4_aes-sbox-a31-ad5-g110-gd27-xx79-15.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v4",
+      "circuit": "aes-sbox-a31-ad5-g114-gd21-xx83-26.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 114,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b1c3f9897cf812c7f9dbed744fbec10361e24fbaf4da64aeeb8a01163fc0a976",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v4_aes-sbox-a31-ad5-g114-gd21-xx83-26.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v3",
+      "circuit": "aes-sbox-a28-ad5-g124-gd27-xx96-30.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 124,
+      "GD": 27,
+      "boolcert_ok": true,
+      "lean_s": 4.15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b14bb64d22848fc3224cafdb777c44389a304883649f36c4f2517e86493b0c76",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v3_aes-sbox-a28-ad5-g124-gd27-xx96-30.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v4",
+      "circuit": "aes-sbox-a29-ad4-g130-gd18-xx101-61.circ.txt",
+      "A": 29,
+      "AD": 4,
+      "G": 130,
+      "GD": 18,
+      "boolcert_ok": true,
+      "lean_s": 4.22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "ebcb3fe38db35a52869c72a25a1e806ed02f5db2a90a91557441a35142a95427",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v4_aes-sbox-a29-ad4-g130-gd18-xx101-61.circ.lean"
+    },
+    {
+      "sbox": "aes-sbox",
+      "source_release": "v4",
+      "circuit": "aes-sbox-a35-ad3-g142-gd18-xx107-52.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 142,
+      "GD": 18,
+      "boolcert_ok": true,
+      "lean_s": 4.52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "1de2ae1083494d00651c298875c3babec7816f8f87c4e6fa021a69e8297ade59",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aes-sbox/v4_aes-sbox-a35-ad3-g142-gd18-xx107-52.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v4",
+      "circuit": "aria-s2-a32-ad5-g106-gd26-xx74-7.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 106,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 3.25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "0da5c47fd7bd465a65258e09592e58bea21e280511076df42f17eef007444204",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v4_aria-s2-a32-ad5-g106-gd26-xx74-7.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v4",
+      "circuit": "aria-s2-a32-ad5-g107-gd24-xx75-5.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 107,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 3.25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "3f5b4850a243f865f51685c60ecd4df60f80328493ef782519407bd56dae1b05",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v4_aria-s2-a32-ad5-g107-gd24-xx75-5.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v4",
+      "circuit": "aria-s2-a32-ad5-g109-gd23-xx77-7.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 109,
+      "GD": 23,
+      "boolcert_ok": true,
+      "lean_s": 3.31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "cd2ce7ed3fe7f5baf1599b2e8786c93e8ab3a752db46b50a6e733c6242f7042a",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v4_aria-s2-a32-ad5-g109-gd23-xx77-7.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v4",
+      "circuit": "aria-s2-a28-ad5-g128-gd25-xx100-35.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 128,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 3.89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "83b6054ad606befcd48760bbdf3e79cd24429a50798a3b18056c5c47847d3461",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v4_aria-s2-a28-ad5-g128-gd25-xx100-35.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v3",
+      "circuit": "aria-s2-a35-ad3-g142-gd24-xx107-26.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 142,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 4.06,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "18a78fd681c24ae1cd1a78db54aab4becfd1c01b6aba089c34452c5fadf5354a",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v3_aria-s2-a35-ad3-g142-gd24-xx107-26.circ.lean"
+    },
+    {
+      "sbox": "aria-s2",
+      "source_release": "v3",
+      "circuit": "aria-s2-a35-ad3-g192-gd15-xx157-80.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 192,
+      "GD": 15,
+      "boolcert_ok": true,
+      "lean_s": 4.92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "53ad38a44a2eceb03ad0f3769d435821b5aa1c78fffd38d970d10b2e0cedfc35",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2/v3_aria-s2-a35-ad3-g192-gd15-xx157-80.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v4",
+      "circuit": "aria-s2inv-a32-ad7-g107-gd24-xx75-11.circ.txt",
+      "A": 32,
+      "AD": 7,
+      "G": 107,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 3.27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "bb3455710b2667011c6127be63aef0f3d02d57a93e2eeffcb04ac2c846f39ec5",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v4_aria-s2inv-a32-ad7-g107-gd24-xx75-11.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v4",
+      "circuit": "aria-s2inv-a32-ad5-g108-gd22-xx76-7.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 3.35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "ec9a735335ede28ced24c141059097edd40547bd90a07ab57a3d23258b249f65",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v4_aria-s2inv-a32-ad5-g108-gd22-xx76-7.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v4",
+      "circuit": "aria-s2inv-a33-ad4-g110-gd19-xx77-12.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "c6fc835de664c5c59a028f7ac9510ffe83eeb443fff0bc8d3fae140f06eae658",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v4_aria-s2inv-a33-ad4-g110-gd19-xx77-12.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v4",
+      "circuit": "aria-s2inv-a31-ad5-g113-gd27-xx82-17.circ.txt",
+      "A": 31,
+      "AD": 5,
+      "G": 113,
+      "GD": 27,
+      "boolcert_ok": true,
+      "lean_s": 3.65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "bf5d3db3019199c7a0fc36b2901774b9a7cf126f6ea38ea65ac253e6e3887144",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v4_aria-s2inv-a31-ad5-g113-gd27-xx82-17.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v4",
+      "circuit": "aria-s2inv-a35-ad3-g144-gd24-xx109-30.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 144,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 3.98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "18fe4a753ee000d3d672ed4c7f47c493789f166a09068c3be465bc46cd0c1537",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v4_aria-s2inv-a35-ad3-g144-gd24-xx109-30.circ.lean"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "source_release": "v3",
+      "circuit": "aria-s2inv-a35-ad3-g158-gd18-xx123-37.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 158,
+      "GD": 18,
+      "boolcert_ok": true,
+      "lean_s": 4.25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "f5ee56d4fdc66c3e8b44578c9099fa408e6f223507369bc6638d7e3c2fffe93f",
+      "lean_cert_path": "bonus_v3v4_boolcerts/aria-s2inv/v3_aria-s2inv-a35-ad3-g158-gd18-xx123-37.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a32-ad5-g108-gd22-xx76-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 3.68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "e36df9f5961e14fdd3784daadc65560b110046b9e2809aebd4ccd04a597c1b62",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a32-ad5-g108-gd22-xx76-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a32-ad5-g110-gd21-xx78-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "eff7f6a91ed950f82d324c38a623d72b60a3275b4b89ee290df62cd48a50d312",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a32-ad5-g110-gd21-xx78-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a33-ad4-g110-gd19-xx77-19.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "4111df83d61ad07bd8da69263f9f12be3a02f25b17fa9fc3446abe5dda8546ed",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a33-ad4-g110-gd19-xx77-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a28-ad5-g126-gd26-xx98-29.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 126,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 4.08,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "50d72cc15a5517d235ff80ac77d60fe8fbd63d3fdc880a89d0e366841ce833a3",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a28-ad5-g126-gd26-xx98-29.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a33-ad4-g127-gd16-xx94-25.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 127,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 3.94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "d1a74a16c131b7b94498afa1aa7374fcd8602c3afe5b99abf634c47fec72a13c",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a33-ad4-g127-gd16-xx94-25.circ.lean"
+    },
+    {
+      "sbox": "camellia-s1",
+      "source_release": "v4",
+      "circuit": "camellia-s1-a35-ad3-g140-gd25-xx105-30.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 4.26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "76006073b0ab488ad06418058fc0f181cf5c6f56a396ffa7e71720b0fcf83866",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s1/v4_camellia-s1-a35-ad3-g140-gd25-xx105-30.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a32-ad5-g108-gd22-xx76-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 3.77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "d0b7e77f8dd2fddebcc5a262b5cf2dbe993990f7227c8d6bedc214c1b03245f7",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a32-ad5-g108-gd22-xx76-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a32-ad5-g110-gd21-xx78-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "943fd7d75026bf47c3fe9ba244304f689ff7d090b9240bb1b1274b49c14646f8",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a32-ad5-g110-gd21-xx78-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a33-ad4-g110-gd19-xx77-19.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "a4595bc355ca98014702855bf26f0bb0b0f1412eb290116688de3debeabde331",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a33-ad4-g110-gd19-xx77-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a28-ad5-g126-gd26-xx98-29.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 126,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 3.98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "8dde264d928114cd0a4d4086ec94ff38c0ea73b989ff8e1e9380e3fb3b8b9017",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a28-ad5-g126-gd26-xx98-29.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a33-ad4-g127-gd16-xx94-25.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 127,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 3.77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "8bb72b3bafce9288d0a1c46289fe4cb2cc67d75ac56f2a52adf9fad4d8fcd6bb",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a33-ad4-g127-gd16-xx94-25.circ.lean"
+    },
+    {
+      "sbox": "camellia-s2",
+      "source_release": "v4",
+      "circuit": "camellia-s2-a35-ad3-g140-gd25-xx105-30.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 3.94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "cc4dfcfb6ce5e0254d3889bf14c469ded0fa34c45b504f95b1856351b8e81a8b",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s2/v4_camellia-s2-a35-ad3-g140-gd25-xx105-30.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a32-ad5-g108-gd22-xx76-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 3.24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "94e0cf5ff2b698233c2c069c05bf9f98cbfa702afac5ed9ce87518a6cf60ec56",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a32-ad5-g108-gd22-xx76-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a32-ad5-g110-gd21-xx78-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "30c133eea6a4ac15e121229e031b546d5477704e018b81d987ab6000e8bf9474",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a32-ad5-g110-gd21-xx78-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a33-ad4-g110-gd19-xx77-19.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "7156e6661f91969af6118a8a132484e1dd0f2bd7f5310b87d207f773d9eeaf69",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a33-ad4-g110-gd19-xx77-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a28-ad5-g126-gd26-xx98-29.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 126,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 3.84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "15804a632713dd870532dd766c1109c908ec1cefcbe282192f5bce64d2f01fb1",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a28-ad5-g126-gd26-xx98-29.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a33-ad4-g127-gd16-xx94-25.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 127,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 3.6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "4b4fd8ed7b7ce75d8a53ba2f1ad46371e6356f0734690dd5f12be459742cbab6",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a33-ad4-g127-gd16-xx94-25.circ.lean"
+    },
+    {
+      "sbox": "camellia-s3",
+      "source_release": "v4",
+      "circuit": "camellia-s3-a35-ad3-g140-gd25-xx105-30.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 4.05,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "a4632536bef6cfd9724e4ba1d5f45794428a6963961fa80e905b003864ef9ad1",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s3/v4_camellia-s3-a35-ad3-g140-gd25-xx105-30.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a32-ad5-g108-gd22-xx76-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 3.43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b0a685edb213cb3b1d432f7a9e97504e8aa6eaa01c36ab4d8728656158e40686",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a32-ad5-g108-gd22-xx76-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a32-ad5-g110-gd21-xx78-19.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 110,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 3.31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b7463f0dd4e7c888cef492e7ce8e46186200a0f8d51fdf5249bc61cae4ee5b22",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a32-ad5-g110-gd21-xx78-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a33-ad4-g110-gd19-xx77-19.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "93b5e0e20107da65fc3fda2e410427404cb0f40e75a6bc129936f7c8395f6060",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a33-ad4-g110-gd19-xx77-19.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a28-ad5-g126-gd26-xx98-29.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 126,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 3.75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "af61be7e700e45595eedceef8b3a75e88fa7a75992419da5d5c30dd1c4b9540a",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a28-ad5-g126-gd26-xx98-29.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a33-ad4-g127-gd16-xx94-25.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 127,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 3.69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "db88da25bbed7a6ff0059dbb2a7053591295778266ea9855c750e960f2f38a58",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a33-ad4-g127-gd16-xx94-25.circ.lean"
+    },
+    {
+      "sbox": "camellia-s4",
+      "source_release": "v4",
+      "circuit": "camellia-s4-a35-ad3-g140-gd25-xx105-30.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 4.01,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "d78ab0641c111c9da276ded65583e9659a80027e8eb35f10edf655a96eb08730",
+      "lean_cert_path": "bonus_v3v4_boolcerts/camellia-s4/v4_camellia-s4-a35-ad3-g140-gd25-xx105-30.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a32-ad7-g103-gd25-xx71-18.circ.txt",
+      "A": 32,
+      "AD": 7,
+      "G": 103,
+      "GD": 25,
+      "boolcert_ok": true,
+      "lean_s": 3.8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "86da02e5a86305123486f828d218e44b01af0f3fabed26258f31c8415e182cef",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a32-ad7-g103-gd25-xx71-18.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a33-ad4-g106-gd20-xx73-17.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 106,
+      "GD": 20,
+      "boolcert_ok": true,
+      "lean_s": 3.51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "a8dc29610a23d96dbb110cf6b3cdc2c387fcbb7ce586a1e9b0904d480467110a",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a33-ad4-g106-gd20-xx73-17.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a33-ad4-g107-gd19-xx74-17.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 107,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 3.54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "41d3d4621eb2eda8d1d26800619a9d6de740cc14d86815fab1d0a68c2d23cbe7",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a33-ad4-g107-gd19-xx74-17.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a33-ad4-g110-gd17-xx77-26.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 110,
+      "GD": 17,
+      "boolcert_ok": true,
+      "lean_s": 3.69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "66902913a0530e0bf1d145d38f84c5fcc658348b7bff0ac3abfc9305d86cb4b4",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a33-ad4-g110-gd17-xx77-26.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a29-ad4-g128-gd24-xx99-40.circ.txt",
+      "A": 29,
+      "AD": 4,
+      "G": 128,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 4.17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "249c084f93c5e2ad64abba06f0c4a5056303c285a7343e0e87a49fdac1429593",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a29-ad4-g128-gd24-xx99-40.circ.lean"
+    },
+    {
+      "sbox": "clefia-s1",
+      "source_release": "v4",
+      "circuit": "clefia-s1-a35-ad3-g137-gd22-xx102-20.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 137,
+      "GD": 22,
+      "boolcert_ok": true,
+      "lean_s": 4.24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "48e1678a0141aec16769b3e172bd86e41db043a3a7181d19f36f40cc684bfbe2",
+      "lean_cert_path": "bonus_v3v4_boolcerts/clefia-s1/v4_clefia-s1-a35-ad3-g137-gd22-xx102-20.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v3",
+      "circuit": "kuznyechik-pi-a82-ad4-g437-gd16-xx355-9.circ.txt",
+      "A": 82,
+      "AD": 4,
+      "G": 437,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 8.72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "0748af457b75deb7f82c23021b15e799d13c8adf3f126aaf99f5d4172ec0ad2f",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v3_kuznyechik-pi-a82-ad4-g437-gd16-xx355-9.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v3",
+      "circuit": "kuznyechik-pi-a95-ad3-g448-gd15-xx353-52.circ.txt",
+      "A": 95,
+      "AD": 3,
+      "G": 448,
+      "GD": 15,
+      "boolcert_ok": true,
+      "lean_s": 8.83,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "fe3cde54370529d5722e3a7398388cd042cfbc9b7cb7f5d109a7740c3f4200b7",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v3_kuznyechik-pi-a95-ad3-g448-gd15-xx353-52.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v4",
+      "circuit": "kuznyechik-pi-a81-ad4-g454-gd21-xx373-9.circ.txt",
+      "A": 81,
+      "AD": 4,
+      "G": 454,
+      "GD": 21,
+      "boolcert_ok": true,
+      "lean_s": 8.52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "9d985a59208d6806248134319a07150ce99eb736e9db45631a59d8768f9fefa2",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v4_kuznyechik-pi-a81-ad4-g454-gd21-xx373-9.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v4",
+      "circuit": "kuznyechik-pi-a81-ad4-g456-gd20-xx375-7.circ.txt",
+      "A": 81,
+      "AD": 4,
+      "G": 456,
+      "GD": 20,
+      "boolcert_ok": true,
+      "lean_s": 8.63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b4a9a5644a0edcfd26065ea9b9e8b998850743f85d6736427d4261d77e4409cf",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v4_kuznyechik-pi-a81-ad4-g456-gd20-xx375-7.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v4",
+      "circuit": "kuznyechik-pi-a80-ad4-g463-gd20-xx383-13.circ.txt",
+      "A": 80,
+      "AD": 4,
+      "G": 463,
+      "GD": 20,
+      "boolcert_ok": true,
+      "lean_s": 9.11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "5fdb292e4a351f4f03ad9d6952ee7e759261944bbfdb48d334ec919361d2cc4e",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v4_kuznyechik-pi-a80-ad4-g463-gd20-xx383-13.circ.lean"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "source_release": "v3",
+      "circuit": "kuznyechik-pi-a123-ad4-g561-gd12-xx438-31.circ.txt",
+      "A": 123,
+      "AD": 4,
+      "G": 561,
+      "GD": 12,
+      "boolcert_ok": true,
+      "lean_s": 10.6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "3b5531b1c02474c600d42c9c20685f8b6dda04c8776f318a047ab1c330b431cf",
+      "lean_cert_path": "bonus_v3v4_boolcerts/kuznyechik-pi/v3_kuznyechik-pi-a123-ad4-g561-gd12-xx438-31.circ.lean"
+    },
+    {
+      "sbox": "skinny8",
+      "source_release": "v3",
+      "circuit": "skinny8-a8-ad4-g28-gd10-xx20-6.circ.txt",
+      "A": 8,
+      "AD": 4,
+      "G": 28,
+      "GD": 10,
+      "boolcert_ok": true,
+      "lean_s": 1.9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "fab756cbbf2d42ae6fe61400957ac088188532be76787813dcea623ab9de07dd",
+      "lean_cert_path": "bonus_v3v4_boolcerts/skinny8/v3_skinny8-a8-ad4-g28-gd10-xx20-6.circ.lean"
+    },
+    {
+      "sbox": "skinny8",
+      "source_release": "v3",
+      "circuit": "skinny8-a8-ad4-g29-gd9-xx21-7.circ.txt",
+      "A": 8,
+      "AD": 4,
+      "G": 29,
+      "GD": 9,
+      "boolcert_ok": true,
+      "lean_s": 1.85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "ff5cd8d1f20641632165112c3a62dc0fa5b0f1d8301419075991d6348f8b758f",
+      "lean_cert_path": "bonus_v3v4_boolcerts/skinny8/v3_skinny8-a8-ad4-g29-gd9-xx21-7.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v3",
+      "circuit": "sm4-sbox-a32-ad7-g106-gd28-xx74-17.circ.txt",
+      "A": 32,
+      "AD": 7,
+      "G": 106,
+      "GD": 28,
+      "boolcert_ok": true,
+      "lean_s": 3.59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "ddfdc83828fee1c14ac8f71604da0331feb1b5a217288b6bf4a3633d9546130b",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v3_sm4-sbox-a32-ad7-g106-gd28-xx74-17.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v4",
+      "circuit": "sm4-sbox-a32-ad7-g107-gd26-xx75-18.circ.txt",
+      "A": 32,
+      "AD": 7,
+      "G": 107,
+      "GD": 26,
+      "boolcert_ok": true,
+      "lean_s": 3.58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "bcaf946c1a542a3664143bd33e6adb44f1d61c6f5d75d4ef04a6dacdc96bacd5",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v4_sm4-sbox-a32-ad7-g107-gd26-xx75-18.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v4",
+      "circuit": "sm4-sbox-a32-ad5-g108-gd23-xx76-13.circ.txt",
+      "A": 32,
+      "AD": 5,
+      "G": 108,
+      "GD": 23,
+      "boolcert_ok": true,
+      "lean_s": 3.62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "d0555336c098110558e53a81f543d8c4c8b3358655d52541ef43968e784c8806",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v4_sm4-sbox-a32-ad5-g108-gd23-xx76-13.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v4",
+      "circuit": "sm4-sbox-a33-ad4-g115-gd16-xx82-18.circ.txt",
+      "A": 33,
+      "AD": 4,
+      "G": 115,
+      "GD": 16,
+      "boolcert_ok": true,
+      "lean_s": 3.68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "7356d49b6fbd80780008e352ba569473a0bab48999aa0907208d89930a239023",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v4_sm4-sbox-a33-ad4-g115-gd16-xx82-18.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v3",
+      "circuit": "sm4-sbox-a28-ad5-g127-gd28-xx99-27.circ.txt",
+      "A": 28,
+      "AD": 5,
+      "G": 127,
+      "GD": 28,
+      "boolcert_ok": true,
+      "lean_s": 4.12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "eb65f813a8d7fcf2c91331ae446fc19ad644de6b8f22f2a4811cb9438c6e3c18",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v3_sm4-sbox-a28-ad5-g127-gd28-xx99-27.circ.lean"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "source_release": "v4",
+      "circuit": "sm4-sbox-a35-ad3-g140-gd24-xx105-31.circ.txt",
+      "A": 35,
+      "AD": 3,
+      "G": 140,
+      "GD": 24,
+      "boolcert_ok": true,
+      "lean_s": 4.2,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "f3647fbf0bd79480bcfdf15482f37ff474d755b6d66804be8543a06ad7bd15ad",
+      "lean_cert_path": "bonus_v3v4_boolcerts/sm4-sbox/v4_sm4-sbox-a35-ad3-g140-gd24-xx105-31.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a25-ad10-g102-gd30-xx77-29.circ.txt",
+      "A": 25,
+      "AD": 10,
+      "G": 102,
+      "GD": 30,
+      "boolcert_ok": true,
+      "lean_s": 3.31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b9831f49815a3f25d3f11ea5c071ebb5593fcb907ad4c0dde62da6cadb4f000d",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a25-ad10-g102-gd30-xx77-29.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a25-ad9-g103-gd29-xx78-31.circ.txt",
+      "A": 25,
+      "AD": 9,
+      "G": 103,
+      "GD": 29,
+      "boolcert_ok": true,
+      "lean_s": 3.33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "2493fade6280104730e85512b0c23af8bc576c6fa885c5997f616e30690e7008",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a25-ad9-g103-gd29-xx78-31.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a25-ad10-g103-gd28-xx78-29.circ.txt",
+      "A": 25,
+      "AD": 10,
+      "G": 103,
+      "GD": 28,
+      "boolcert_ok": true,
+      "lean_s": 2.99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "b9b27ea7d11a6959939dbcd8c8ee6ae1b484bdd03c6ce51e166013e2470d966a",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a25-ad10-g103-gd28-xx78-29.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a25-ad9-g104-gd27-xx79-33.circ.txt",
+      "A": 25,
+      "AD": 9,
+      "G": 104,
+      "GD": 27,
+      "boolcert_ok": true,
+      "lean_s": 3.14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "2e21233b89a41a788c23060d0951ecfd014430c5b8e5744a5b39cdfbcf9e34c2",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a25-ad9-g104-gd27-xx79-33.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a94-ad3-g433-gd19-xx339-6.circ.txt",
+      "A": 94,
+      "AD": 3,
+      "G": 433,
+      "GD": 19,
+      "boolcert_ok": true,
+      "lean_s": 9.01,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "00c0596cd8850016f65b6d1caed8ee381d252aa1a691ac8deafc30b3c843a5ef",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a94-ad3-g433-gd19-xx339-6.circ.lean"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "source_release": "v4",
+      "circuit": "whirlpool-sbox-a86-ad4-g499-gd13-xx413-49.circ.txt",
+      "A": 86,
+      "AD": 4,
+      "G": 499,
+      "GD": 13,
+      "boolcert_ok": true,
+      "lean_s": 10.55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lean_sha256": "aa9fe24ff94c030f35224536d78f49aca1d55054e1d444c59063c990bb399a74",
+      "lean_cert_path": "bonus_v3v4_boolcerts/whirlpool-sbox/v4_whirlpool-sbox-a86-ad4-g499-gd13-xx413-49.circ.lean"
+    }
+  ]
+}

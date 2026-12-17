@@ -1,0 +1,186 @@
+{
+  "benchmark": "G60 boolhyperflux_v2 (OP13+OP14+OP15) vs V4 G48-v3 boolhyperflux",
+  "protocol": "8 elite S-box seeds x 15s x 1T deterministic non-competing equal Win32 CPU-s",
+  "score": "0W-0L-8T",
+  "wins": 0,
+  "losses": 0,
+  "ties": 8,
+  "cases": [
+    {
+      "sbox": "clefia-s1",
+      "seed": "clefia-s1-a32-ad7-g103-gd25-xx71-18.circ.txt",
+      "max_ad": 7,
+      "v4_g48": {
+        "A": 32,
+        "AD": 7,
+        "G": 103,
+        "GD": 25,
+        "iters": 56574,
+        "cpu_s": 14.77
+      },
+      "v5_g60": {
+        "A": 32,
+        "AD": 7,
+        "G": 103,
+        "GD": 25,
+        "iters": 55496,
+        "cpu_s": 14.86
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "seed": "sm4-sbox-a32-ad5-g108-gd23-xx76-13.circ.txt",
+      "max_ad": 5,
+      "v4_g48": {
+        "A": 32,
+        "AD": 5,
+        "G": 108,
+        "GD": 23,
+        "iters": 56563,
+        "cpu_s": 14.72
+      },
+      "v5_g60": {
+        "A": 32,
+        "AD": 5,
+        "G": 108,
+        "GD": 23,
+        "iters": 56386,
+        "cpu_s": 14.52
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "camellia-s1",
+      "seed": "camellia-s1-a28-ad5-g126-gd26-xx98-29.circ.txt",
+      "max_ad": 5,
+      "v4_g48": {
+        "A": 28,
+        "AD": 5,
+        "G": 126,
+        "GD": 26,
+        "iters": 36260,
+        "cpu_s": 14.7
+      },
+      "v5_g60": {
+        "A": 28,
+        "AD": 5,
+        "G": 126,
+        "GD": 26,
+        "iters": 36385,
+        "cpu_s": 14.73
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "aria-s2",
+      "seed": "aria-s2-a31-ad5-g114-gd27-xx83-14.circ.txt",
+      "max_ad": 5,
+      "v4_g48": {
+        "A": 31,
+        "AD": 5,
+        "G": 114,
+        "GD": 27,
+        "iters": 46101,
+        "cpu_s": 14.78
+      },
+      "v5_g60": {
+        "A": 31,
+        "AD": 5,
+        "G": 114,
+        "GD": 27,
+        "iters": 45826,
+        "cpu_s": 14.73
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "aria-s2inv",
+      "seed": "aria-s2inv-a31-ad5-g113-gd27-xx82-17.circ.txt",
+      "max_ad": 5,
+      "v4_g48": {
+        "A": 31,
+        "AD": 5,
+        "G": 113,
+        "GD": 27,
+        "iters": 48873,
+        "cpu_s": 14.81
+      },
+      "v5_g60": {
+        "A": 31,
+        "AD": 5,
+        "G": 113,
+        "GD": 27,
+        "iters": 47936,
+        "cpu_s": 14.81
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "seed": "whirlpool-sbox-a26-ad8-g106-gd30-xx80-32.circ.txt",
+      "max_ad": 8,
+      "v4_g48": {
+        "A": 26,
+        "AD": 8,
+        "G": 106,
+        "GD": 30,
+        "iters": 63884,
+        "cpu_s": 14.78
+      },
+      "v5_g60": {
+        "A": 26,
+        "AD": 8,
+        "G": 106,
+        "GD": 30,
+        "iters": 64527,
+        "cpu_s": 14.64
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "seed": "whirlpool-sbox-a79-ad4-g462-gd23-xx383-10.circ.txt",
+      "max_ad": 4,
+      "v4_g48": {
+        "A": 79,
+        "AD": 4,
+        "G": 462,
+        "GD": 23,
+        "iters": 2221,
+        "cpu_s": 14.78
+      },
+      "v5_g60": {
+        "A": 79,
+        "AD": 4,
+        "G": 462,
+        "GD": 23,
+        "iters": 2235,
+        "cpu_s": 14.73
+      },
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "seed": "kuznyechik-pi-a80-ad4-g463-gd20-xx383-13.circ.txt",
+      "max_ad": 4,
+      "v4_g48": {
+        "A": 80,
+        "AD": 4,
+        "G": 463,
+        "GD": 20,
+        "iters": 2342,
+        "cpu_s": 14.72
+      },
+      "v5_g60": {
+        "A": 80,
+        "AD": 4,
+        "G": 463,
+        "GD": 20,
+        "iters": 2294,
+        "cpu_s": 14.66
+      },
+      "outcome": "TIE"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "elapsed_s": 1159.1,
+  "new_linear_records": 0,
+  "new_sbox_records": 4,
+  "linear_grails": {
+    "aes-mixcolumns@3": {
+      "goal": 96,
+      "best_achieved": 97,
+      "broken": false,
+      "aut_superbank_status": "OPTIMAL"
+    },
+    "aes-mixcolumns@4": {
+      "goal": 88,
+      "best_achieved": 89,
+      "broken": false,
+      "aut_superbank_status": "OPTIMAL"
+    },
+    "aes-mixcolumns@10": {
+      "goal": 87,
+      "best_achieved": 88,
+      "broken": false,
+      "aut_superbank_status": "FEASIBLE"
+    },
+    "aes-invmixcolumns@5": {
+      "goal": 117,
+      "best_achieved": 118,
+      "broken": false,
+      "aut_superbank_status": "OPTIMAL"
+    },
+    "aes-invmixcolumns@7": {
+      "goal": 97,
+      "best_achieved": 99,
+      "broken": false,
+      "aut_superbank_status": "FEASIBLE"
+    }
+  },
+  "linear_hits": [],
+  "sbox_hits": [
+    {
+      "sbox": "whirlpool-sbox",
+      "A": 25,
+      "AD": 10,
+      "G": 101,
+      "GD": 29,
+      "XOR": 44,
+      "XNOR": 32,
+      "NOT": 0,
+      "dead": 0,
+      "provenance": "G65-HolyGrail-minA",
+      "ncff": "whirlpool-sbox-a25-ad10-g101-gd29-xx76-32.circ.txt",
+      "slp": "whirlpool-sbox-a25-ad10-g101-gd29-xx76-32.slp",
+      "ts_utc": "2026-12-17T03:20:40Z"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "A": 25,
+      "AD": 10,
+      "G": 102,
+      "GD": 28,
+      "XOR": 43,
+      "XNOR": 34,
+      "NOT": 0,
+      "dead": 0,
+      "provenance": "G65-HolyGrail-minA",
+      "ncff": "whirlpool-sbox-a25-ad10-g102-gd28-xx77-34.circ.txt",
+      "slp": "whirlpool-sbox-a25-ad10-g102-gd28-xx77-34.slp",
+      "ts_utc": "2026-12-17T03:20:40Z"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "A": 25,
+      "AD": 10,
+      "G": 103,
+      "GD": 27,
+      "XOR": 48,
+      "XNOR": 30,
+      "NOT": 0,
+      "dead": 0,
+      "provenance": "G65-HolyGrail-minA",
+      "ncff": "whirlpool-sbox-a25-ad10-g103-gd27-xx78-30.circ.txt",
+      "slp": "whirlpool-sbox-a25-ad10-g103-gd27-xx78-30.slp",
+      "ts_utc": "2026-12-17T03:20:40Z"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "A": 25,
+      "AD": 9,
+      "G": 102,
+      "GD": 30,
+      "XOR": 52,
+      "XNOR": 25,
+      "NOT": 0,
+      "dead": 0,
+      "provenance": "G65-HolyGrail-minA",
+      "ncff": "whirlpool-sbox-a25-ad9-g102-gd30-xx77-25.circ.txt",
+      "slp": "whirlpool-sbox-a25-ad9-g102-gd30-xx77-25.slp",
+      "ts_utc": "2026-12-17T03:20:40Z"
+    }
+  ]
+}

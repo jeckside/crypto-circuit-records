@@ -13,13 +13,33 @@ All circuits use NIST NCFF (`.circ.txt`) and straight-line program (`.slp`) form
 All verifiers use the Python 3 standard library only:
 
 ```bash
+python v5/verify_v5.py                # v5.0.0: 230 new strict circuits (NCFF+SLP) + 304 Lean 4 certs + SHA-256
 python v4/verify_v4.py                # v4.0.0: 216 new strict circuits + 25 Lean 4 cert audits + SHA-256
 python v3/verify_v3.py                # v3.0.0: 346 circuits + 141 Lean 4 cert audits + SHA-256
 python v2_xorflux_collab/verify_v2.py # v2.0.0: 28 linear + 85 S-box circuits + SHA-256
 python verify_all.py --tamper         # v1.0.0: 91 circuits + negative tamper tests
 ```
 
-## Summary of Latest Results (`v4.0.0` Delta Over `v3.0.0`)
+## Summary of Latest Results (`v5.0.0` Delta Over `v4.0.0`)
+
+The new [`v5/`](v5/README.md) archive adds **230 strictly non-dominated circuits** over the entire combined baseline `max(v4.0.0 [216], v3.0.0 [346], v2.0.0, v1.0.0, Joe-b-20@b1583caa, NIST@12030e3)` (including all linear and nonlinear seed banks), together with **304 formal Lean 4 `v4.33.1` kernel proofs** (`decide +kernel`, zero `sorry`, zero `native_decide`, standard axioms only):
+
+- **52 new linear `GF(2)` circuits across 32 ciphers** (`0` dead gates; **23 on `64x64`/`128x128` flagships**), all **52/52 formally certified in Lean 4** (`XorCert`):
+  - **`aria` (`128x128`)**: **`368@5`** (`-6` depth below `368@11`, dominating 5 prior Pareto points via `G64-B` exact Kronecker decomposition `M_16 (x) I_8`).
+  - **`grostl` (`64x64`)**: **`378@6`** (`-25G` vs `403@6`), **`365@7`** (`-3G`), **`354@8`** (`-2G`).
+  - **`khazad` (`64x64`)**: **`452@5`** (`-8G`), **`420@6`** (`-13G`), **`409@7`** (`-3G`), **`343@10`**.
+  - **`bkl16-8x8-gf256` (`64x64`)**: **`484@4`** (`-1G`), **`447@5`** (`-11G`, beats v4's `448@6` at depth 5), **`440@6`** (`-8G`).
+  - **`klsw17-m-8x8-gf256` & `-inv` (`64x64`)**: `342@5` (`-14G`), `328@6` (`-10G`), `316@7` (`-17G`), `314@8` (`-11G`); inverse `390@5` (`G64` OPTIMAL), `348@6` (`-16G`), `342@7` (`-12G`), `320@9` (`-7G/-1D`).
+  - **New global `g-XOR` world records**: **`klsw17-m-8x8-gf16-0x13-inv` `154@13`** (`-7G/-2D` below `161@15`) and **`skop15-4x4-gf256` `86@5`** (`-1G/-2D` below `87@7`), plus `aes-invmixcolumns` `89@14` (`-1D`), `fox-mu8` `526@6`, `jpst17-8x8-gf256-inv` `513@6`, `ss17-8x8-gf256` `390@6`, and `whirlwind-m1` `178@9`.
+- **178 new zero-`NOT` 8-bit S-box circuits across 12 standards** (`256/256`, `0` dead gates), all **178/178 formally certified in Lean 4** via our new self-contained **`BoolCert`** kernel verifier ([`v5/lean_boolcert_lib/`](v5/lean_boolcert_lib/)), plus **74/74 bonus `BoolCert` proofs** retroactively certifying crown-jewel `v3`/`v4` S-boxes:
+  - **`whirlpool-sbox` (43 circuits)**: **first sub-100-gate zero-`NOT` Whirlpool S-box `25/10/98/31`** (`-4G` vs `102G`), `25/10/99/29`, `25/10/100/28`, `25/10/102/25` (`-5GD`), `25/9/102/30`, `29/7/108/26`, **`75/4/432/32`** (`-4 AND / -30G` at `AD=4`), and **`93/3/435/20`** (`94 -> 93` at `AD=3`).
+  - **`kuznyechik-pi` (22 circuits)**: **new global min `#AND = 74`** (`80 -> 74`: **`74/4/440/26`**, `74/4/441/25`, `74/5/438/27`) and **new all-time min total gates `428`** (**`75/5/428/26`**, **`75/4/430/25`**, `-9G` vs `437G`) via `G59-v2` `GL(8, F_2)` Multi-Block Birthday-Collision Bilinear Rank-Drop (`gl8_tensor_v4`).
+  - **`aria-s2inv` (17 circuits)**: **new all-time min gates `32/5/106/25`** (`107 -> 106G`), `32/4/114/24`, `35/3/142/21`.
+  - **`clefia-s1` (15) / `camellia-s1..s4` (52 = 13x4) / `sm4-sbox` (12) / `aria-s2` (12) / `aes-invsbox` (4) / `skinny8` (1)**: `clefia-s1` `33/4/105/20` & `33/4/108/17`, `sm4` `32/7/106/27` & `31/5/114/28`, `camellia-s1..s4` `33/4/108/24` & `32/5/109/21` (x4), `aes-invsbox` `32/4/122/15`, and **`skinny8` `8/4/28/9`** (`-1GD`).
+
+See [`v5/README.md`](v5/README.md) and [`v5/METHODS.md`](v5/METHODS.md) for complete `v5.0.0` tables, four proven equal-CPU A/B wins (`G59-v2` `4W-0L`, `G60` `5W-3L-2T`, `G63` `1W-0L-7T`, `G64-B` `4W-0L`, plus honest reject of `G67` assembly `1W-3L`), Lean 4 `BoolCert` verification instructions, and `v5/paper_v5_delta.tex`.
+
+## Summary of `v4.0.0` Archive (Delta Over `v3.0.0`)
 
 The new [`v4/`](v4/README.md) archive adds **216 strictly non-dominated circuits** over the entire combined baseline `max(v3.0.0 [346], Joe-b-20@b1583caa, NIST@12030e3)` (including all linear and nonlinear seed banks):
 
@@ -80,12 +100,16 @@ See [`v3/README.md`](v3/README.md) and [`v3/METHODS.md`](v3/METHODS.md) for comp
 
 ```text
 .
+├── v5/                        # v5.0.0 delta archive (+52 linear + 178 S-boxes + 304 Lean 4 XorCert/BoolCert + BoolCert lib)
 ├── v4/                        # v4.0.0 delta archive (+25 linear + 25 Lean 4 certs + 191 S-boxes)
 ├── v3/                        # v3.0.0 unified archive (141 linear + 141 Lean 4 certs + 205 S-boxes)
 ├── v2_xorflux_collab/         # v2.0.0 archive (XORFlux v8 runs, ISO transfers, MixColumns 90@4 pair)
 ├── circuits/                  # v1.0.0 archive (91 linear and ISO/IEC S-box circuits)
 ├── specs/                     # Reference GF(2) matrices and S-box lookup tables
 ├── solvers/
+│   ├── gl8_tensor_v4/         # v5.0.0 pure-Rust GL(8, F_2) + (4+2+2) Birthday-Collision tensor engine (G59-v2)
+│   ├── boolhyperflux_v2/      # v5.0.0 pure-Rust AVX2 256-bit zero-NOT S-box engine with OP 13–15 (G60)
+│   ├── hyperflux_v26/         # v5.0.0 linear GF(2) Rust AVX2 engine with MidLayer Sandwich + 1400-BnB (G63)
 │   ├── boolhyperflux/         # v4.0.0 pure-Rust AVX2 256-bit zero-NOT S-box engine (G48-v3)
 │   ├── hyperflux_v25/         # v4.0.0 linear GF(2) Rust AVX2 engine (G49/G57)
 │   ├── tensor_flip_v3/        # v4.0.0 u64/u128 triangle-lookahead + --sparse tensor flip-graph (G55-v2)
@@ -127,6 +151,6 @@ Linear-circuit benchmarks, NCFF checkers (`circuits/check.py`, `circuits/crossch
   title        = {{HyperFlux}, {BoolHyperFlux}, and Hierarchical Tensor-Rank Factorization: Machine-Checked Linear Layers and Zero-{NOT} {S}-Box Circuits},
   year         = {2026},
   howpublished = {\url{https://github.com/jeckside/crypto-circuit-records}},
-  note         = {Releases \texttt{v3.0.0} and \texttt{v4.0.0}, MIT License}
+  note         = {Releases \texttt{v3.0.0}, \texttt{v4.0.0}, and \texttt{v5.0.0}, MIT License}
 }
 ```

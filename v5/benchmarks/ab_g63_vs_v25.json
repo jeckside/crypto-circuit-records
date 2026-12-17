@@ -1,0 +1,162 @@
+{
+  "benchmark": "G63 HyperFlux v26 (3-Layer MidLayer Sandwich + 3-in ctx + 1400 BnB) vs V4 HyperFlux v25",
+  "protocol": "8 flagship 64x64 low-depth maps x 15s x 4T (--dual) non-competing equal Win32 CPU-s",
+  "score": "1W-0L-7T",
+  "wins": 1,
+  "losses": 0,
+  "ties": 7,
+  "cases": [
+    {
+      "map": "whirlpool-maelstrom",
+      "cap": 5,
+      "seed_g": 401,
+      "v4_hf_v25": {
+        "G": 401,
+        "D": 5,
+        "wall_s": 15.09,
+        "cpu_s": 59.45
+      },
+      "v5_hf_v26": {
+        "G": 401,
+        "D": 5,
+        "wall_s": 15.05,
+        "cpu_s": 59.33
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "grostl",
+      "cap": 5,
+      "seed_g": 439,
+      "v4_hf_v25": {
+        "G": 439,
+        "D": 5,
+        "wall_s": 15.03,
+        "cpu_s": 59.44
+      },
+      "v5_hf_v26": {
+        "G": 439,
+        "D": 5,
+        "wall_s": 15.02,
+        "cpu_s": 59.27
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "bkl16-8x8-gf256",
+      "cap": 4,
+      "seed_g": 485,
+      "v4_hf_v25": {
+        "G": 485,
+        "D": 4,
+        "wall_s": 15.02,
+        "cpu_s": 59.09
+      },
+      "v5_hf_v26": {
+        "G": 484,
+        "D": 4,
+        "wall_s": 15.03,
+        "cpu_s": 59.45
+      },
+      "delta_G": -1,
+      "outcome": "G63_WIN"
+    },
+    {
+      "map": "khazad",
+      "cap": 5,
+      "seed_g": 460,
+      "v4_hf_v25": {
+        "G": 460,
+        "D": 5,
+        "wall_s": 15.04,
+        "cpu_s": 59.56
+      },
+      "v5_hf_v26": {
+        "G": 460,
+        "D": 5,
+        "wall_s": 15.02,
+        "cpu_s": 59.33
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "fox-mu8",
+      "cap": 5,
+      "seed_g": 570,
+      "v4_hf_v25": {
+        "G": 570,
+        "D": 5,
+        "wall_s": 15.04,
+        "cpu_s": 59.2
+      },
+      "v5_hf_v26": {
+        "G": 570,
+        "D": 5,
+        "wall_s": 15.04,
+        "cpu_s": 59.25
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "jpst17-8x8-gf256-inv",
+      "cap": 5,
+      "seed_g": 524,
+      "v4_hf_v25": {
+        "G": 524,
+        "D": 5,
+        "wall_s": 15.04,
+        "cpu_s": 59.03
+      },
+      "v5_hf_v26": {
+        "G": 524,
+        "D": 5,
+        "wall_s": 15.04,
+        "cpu_s": 59.22
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "ls16-8x8-gf256",
+      "cap": 4,
+      "seed_g": 429,
+      "v4_hf_v25": {
+        "G": 429,
+        "D": 4,
+        "wall_s": 15.03,
+        "cpu_s": 59.36
+      },
+      "v5_hf_v26": {
+        "G": 429,
+        "D": 4,
+        "wall_s": 15.02,
+        "cpu_s": 59.23
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    },
+    {
+      "map": "ss17-8x8-gf256",
+      "cap": 4,
+      "seed_g": 415,
+      "v4_hf_v25": {
+        "G": 415,
+        "D": 4,
+        "wall_s": 15.05,
+        "cpu_s": 59.12
+      },
+      "v5_hf_v26": {
+        "G": 415,
+        "D": 4,
+        "wall_s": 15.03,
+        "cpu_s": 59.23
+      },
+      "delta_G": 0,
+      "outcome": "TIE"
+    }
+  ]
+}

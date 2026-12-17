@@ -1,0 +1,5 @@
+name = "BoolCert"
+defaultTargets = ["BoolCert"]
+
+[[lean_lib]]
+name = "BoolCert"

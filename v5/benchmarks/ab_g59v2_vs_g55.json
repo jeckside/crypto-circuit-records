@@ -1,0 +1,78 @@
+{
+  "benchmark": "G59-v2 GL(8) Multi-Block Birthday-Packer (422) vs V4 G55 tensor_flip_v3 (332)",
+  "protocol": "4 standardized 8-bit S-boxes x 12s x 4T non-competing equal Win32 CPU-s (AD<=4 total #AND)",
+  "score": "4W-0L-0T",
+  "wins": 4,
+  "losses": 0,
+  "ties": 0,
+  "cases": [
+    {
+      "sbox": "kuznyechik-pi",
+      "v4_g55_332": {
+        "R": 49,
+        "total_AND_AD4": 82,
+        "wall_s": 12.01,
+        "cpu_s": 47.56
+      },
+      "v5_g59v2_422": {
+        "R": 38,
+        "total_AND_AD4": 75,
+        "wall_s": 12.01,
+        "cpu_s": 47.38
+      },
+      "delta_AND": -7,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "v4_g55_332": {
+        "R": 49,
+        "total_AND_AD4": 82,
+        "wall_s": 12.01,
+        "cpu_s": 47.69
+      },
+      "v5_g59v2_422": {
+        "R": 38,
+        "total_AND_AD4": 75,
+        "wall_s": 12.01,
+        "cpu_s": 47.69
+      },
+      "delta_AND": -7,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "aes-sbox",
+      "v4_g55_332": {
+        "R": 49,
+        "total_AND_AD4": 82,
+        "wall_s": 12.01,
+        "cpu_s": 47.67
+      },
+      "v5_g59v2_422": {
+        "R": 38,
+        "total_AND_AD4": 75,
+        "wall_s": 12.01,
+        "cpu_s": 47.73
+      },
+      "delta_AND": -7,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "clefia-s1",
+      "v4_g55_332": {
+        "R": 49,
+        "total_AND_AD4": 82,
+        "wall_s": 12.01,
+        "cpu_s": 47.42
+      },
+      "v5_g59v2_422": {
+        "R": 38,
+        "total_AND_AD4": 75,
+        "wall_s": 12.01,
+        "cpu_s": 47.53
+      },
+      "delta_AND": -7,
+      "outcome": "G59_WIN"
+    }
+  ]
+}

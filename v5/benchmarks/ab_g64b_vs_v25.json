@@ -1,0 +1,82 @@
+{
+  "benchmark": "G64-B Exact Block-Kronecker Decomposition vs V4 Full-Matrix HyperFlux v25",
+  "protocol": "4 decomposable ciphers x 12s x 4T identical solver non-competing equal Win32 CPU-s",
+  "score": "4W-0L-0T",
+  "wins": 4,
+  "losses": 0,
+  "ties": 0,
+  "cases": [
+    {
+      "map": "aria",
+      "cap": 5,
+      "blocks": 8,
+      "comp_dim": 16,
+      "v4_full": {
+        "G": 384,
+        "D": 5,
+        "cpu_s": 55.67
+      },
+      "v5_g64b": {
+        "G": 384,
+        "D": 4,
+        "cpu_s": 47.77
+      },
+      "delta_G": 0,
+      "outcome": "G64B_WIN"
+    },
+    {
+      "map": "klsw17-m-8x8-gf256",
+      "cap": 5,
+      "blocks": 2,
+      "comp_dim": 32,
+      "v4_full": {
+        "G": 371,
+        "D": 5,
+        "cpu_s": 54.72
+      },
+      "v5_g64b": {
+        "G": 364,
+        "D": 5,
+        "cpu_s": 49.77
+      },
+      "delta_G": -7,
+      "outcome": "G64B_WIN"
+    },
+    {
+      "map": "klsw17-m-8x8-gf256-inv",
+      "cap": 6,
+      "blocks": 2,
+      "comp_dim": 32,
+      "v4_full": {
+        "G": 371,
+        "D": 6,
+        "cpu_s": 57.2
+      },
+      "v5_g64b": {
+        "G": 362,
+        "D": 6,
+        "cpu_s": 50.02
+      },
+      "delta_G": -9,
+      "outcome": "G64B_WIN"
+    },
+    {
+      "map": "skop15-4x4-gf256",
+      "cap": 5,
+      "blocks": 2,
+      "comp_dim": 16,
+      "v4_full": {
+        "G": 89,
+        "D": 5,
+        "cpu_s": 47.62
+      },
+      "v5_g64b": {
+        "G": 88,
+        "D": 5,
+        "cpu_s": 47.5
+      },
+      "delta_G": -1,
+      "outcome": "G64B_WIN"
+    }
+  ]
+}

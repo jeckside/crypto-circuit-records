@@ -1,0 +1,61 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: V5-Overnight-Marathon
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % skinny8-a8-ad4-g28-gd9-xx20-7 8 8   % skinny8; 8-bit S-box; zero-NOT {AND, XOR, XNOR}
+
+## Circuit
+begin circuit skinny8-a8-ad4-g28-gd9-xx20-7
+
+  % Tally of gates (28): 8 AND; 13 XOR; 7 XNOR; 0 NOT
+  % Multiplicative depth 4
+  % Gate depth 9
+  % Gates per gate level: 6 3 5 4 3 3 2 1 1
+
+Inputs: U0:U7
+Outputs: S0:S7
+Internal: t1:t20
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 U1 U3
+XOR t2 U5 U7
+XOR t3 U1 U5
+AND t4 U0 U1
+AND t5 U4 U5
+AND t6 U5 U6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t7 U0 t1
+XOR t8 U4 t2
+XOR t9 t3 t6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XNOR S1 t4 t7
+XNOR S2 t5 t8
+XOR t10 t4 t7
+AND t11 t2 t8
+XNOR S5 U6 t9
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t12 U2 S1
+XOR S4 U6 t11
+XNOR t13 U6 t11
+AND t14 S2 t10
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t15 U5 t13
+XNOR S0 t12 t14
+XOR t16 t12 t14
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+XNOR t17 U0 t16
+AND t18 t10 t16
+AND t19 S5 t16
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR S3 U4 t18
+XNOR S6 t17 t19
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+AND t20 t13 S6
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR S7 t15 t20
+end SLP
+end circuit

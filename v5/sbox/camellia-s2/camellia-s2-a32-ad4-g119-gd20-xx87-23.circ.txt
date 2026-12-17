@@ -1,0 +1,163 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: V5-Overnight-Marathon
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % camellia-s2-a32-ad4-g119-gd20-xx87-23 8 8   % camellia-s2; 8-bit S-box; zero-NOT {AND, XOR, XNOR}
+
+## Circuit
+begin circuit camellia-s2-a32-ad4-g119-gd20-xx87-23
+
+  % Tally of gates (119): 32 AND; 64 XOR; 23 XNOR; 0 NOT
+  % Multiplicative depth 4
+  % Gate depth 20
+  % Gates per gate level: 5 4 6 8 7 5 4 4 3 4 4 4 8 10 9 7 8 7 8 4
+
+Inputs: U0:U7
+Outputs: S0:S7
+Internal: t1:t111
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XNOR t1 U2 U5
+XOR t2 U3 U6
+XOR t3 U1 U2
+XOR t4 U0 U1
+XNOR t5 U1 U3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t6 U4 t4
+XOR t7 U7 t3
+XOR t8 U3 t1
+XNOR t9 U6 t3
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XNOR t10 t6 t7
+XNOR t11 U0 t8
+XNOR t12 U2 t6
+XOR t13 t1 t7
+XOR t14 t8 t9
+XOR t15 U7 t8
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 4
+XOR t16 t3 t10
+XOR t17 t11 t12
+XOR t18 U6 t11
+XOR t19 t11 t13
+XNOR t20 t4 t11
+AND t21 t2 t13
+AND t22 t5 t14
+AND t23 t11 t15
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 5
+XOR t24 t2 t16
+XNOR t25 t16 t17
+XOR t26 t18 t22
+AND t27 t9 t19
+AND t28 t7 t16
+AND t29 t10 t20
+AND t30 t4 t17
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 6
+AND t31 t1 t24
+AND t32 t8 t25
+XNOR t33 t21 t26
+XOR t34 t12 t28
+XOR t35 t21 t29
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 7
+XOR t36 t32 t33
+XOR t37 t27 t34
+XOR t38 t23 t34
+XOR t39 t30 t35
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 8
+XNOR t40 t31 t36
+XOR t41 t2 t37
+XNOR t42 t35 t38
+XNOR t43 t31 t39
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 9
+XOR t44 t33 t41
+XNOR t45 t42 t43
+AND t46 t40 t43
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 10
+XOR t47 t40 t44
+XOR t48 t42 t46
+AND t49 t44 t45
+XNOR t50 t45 t46
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 11
+XOR t51 t49 t50
+AND t52 t47 t48
+AND t53 t42 t49
+AND t54 t42 t48
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 12
+XOR t55 t40 t52
+AND t56 t47 t51
+XNOR t57 t50 t53
+XNOR t58 t49 t54
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 13
+XOR t59 t46 t56
+XOR t60 t4 t55
+XOR t61 t57 t58
+XOR t62 t55 t58
+AND t63 t8 t58
+AND t64 t14 t57
+AND t65 t5 t57
+AND t66 t25 t58
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 14
+XOR t67 t55 t59
+XNOR t68 t15 t60
+XOR t69 t17 t59
+XOR t70 t57 t59
+XOR t71 t12 t59
+XOR t72 t15 t59
+AND t73 t9 t61
+AND t74 t16 t62
+AND t75 t19 t61
+AND t76 t7 t62
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 15
+XOR t77 t61 t67
+XOR t78 t11 t67
+XOR t79 t68 t71
+AND t80 t67 t68
+AND t81 t60 t69
+AND t82 t24 t70
+AND t83 t55 t71
+XOR t84 t65 t75
+AND t85 t1 t70
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 16
+XOR t86 t30 t81
+XOR t87 t82 t83
+AND t88 t2 t77
+XOR t89 t73 t84
+AND t90 t72 t78
+AND t91 t59 t79
+AND t92 t13 t77
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 17
+XOR t93 t63 t86
+XOR t94 t74 t87
+XOR t95 t87 t88
+XOR t96 t64 t89
+XOR t97 t23 t90
+XOR t98 t55 t91
+XOR t99 t64 t92
+XOR t100 t75 t86
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 18
+XOR t101 t73 t93
+XOR t102 t95 t96
+XOR t103 t76 t97
+XOR t104 t98 t99
+XOR t105 t66 t100
+XOR t106 t85 t93
+XOR t107 t95 t98
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 19
+XOR t108 t80 t101
+XNOR S0 t94 t102
+XOR t109 t103 t104
+XOR t110 t94 t105
+XNOR S3 t97 t102
+XNOR S4 t104 t106
+XOR t111 t83 t107
+XOR S6 t84 t107
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 20
+XNOR S7 t108 S0
+XNOR S1 t109 t110
+XOR S2 t89 t109
+XNOR S5 t86 t111
+end SLP
+end circuit

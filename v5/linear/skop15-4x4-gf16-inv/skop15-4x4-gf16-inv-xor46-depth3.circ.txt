@@ -1,0 +1,74 @@
+%NCFF-0.1-2026 (NIST Circuit File Format)
+
+## File source
+  % Found by: V5-Overnight-Marathon
+
+## Index of circuits (circuitName numOutputs numInputs)
+  % skop15-4x4-gf16-inv-xor46-depth3 16 16   % skop15-4x4-gf16-inv; 16x16 bit matrix; 2-input XOR basis
+
+## Circuit
+begin circuit skop15-4x4-gf16-inv-xor46-depth3
+
+  % Description: y = A.x with A in skop15-4x4-gf16-inv.mat.txt (row i = y_i, column j = x_j)
+  % Tally of variables (62): 16 inputs; 16 outputs; 30 intermediates
+  % Tally of gates (46): 46 XOR
+  % Gate depth 3
+  % Gates per gate level: 14 16 16
+
+Inputs: x0:x15
+Outputs: y0:y15
+Internal: t1:t30
+GateSyntax: GateName Output Inputs
+
+begin SLP
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 1
+XOR t1 x1 x12
+XOR t2 x0 x9
+XOR t3 x10 x15
+XOR t4 x4 x5
+XOR t5 x2 x10
+XOR t6 x3 x10
+XOR t7 x0 x8
+XOR t8 x11 x14
+XOR t9 x11 x13
+XOR t10 x6 x14
+XOR t11 x3 x5
+XOR t12 x7 x14
+XOR t13 x8 x13
+XOR t14 x4 x12
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 2
+XOR t15 x0 t4
+XOR t16 x7 t7
+XOR t17 t2 t10
+XOR t18 x1 t10
+XOR t19 t3 t12
+XOR t20 t3 t7
+XOR t21 t13 t14
+XOR t22 x6 t6
+XOR t23 x15 t14
+XOR t24 t4 t7
+XOR t25 x12 t13
+XOR t26 t1 t5
+XOR t27 t12 t14
+XOR t28 x9 t5
+XOR t29 x2 t8
+XOR t30 t1 t2
+%%%%%%%%%%%%%%%%%%%%%%%% Gate level 3
+XOR y0 t17 t25
+XOR y1 t18 t19
+XOR y2 t27 t29
+XOR y3 t11 t25
+XOR y4 t21 t28
+XOR y5 t11 t29
+XOR y6 t20 t22
+XOR y7 t16 t30
+XOR y8 t18 t24
+XOR y9 t19 t28
+XOR y10 t6 t23
+XOR y11 t9 t15
+XOR y12 t15 t26
+XOR y13 t9 t22
+XOR y14 t8 t16
+XOR y15 t23 t30
+end SLP
+end circuit

@@ -1,0 +1,94 @@
+{
+  "benchmark": "G67 (Output-Basis B in GL(8,2) + G50 SLBeam + HyperFlux v26 Assembly) vs G59-v2 Baseline",
+  "protocol": "4 fixed R=37/38 Kuznyechik & Whirlpool 422 tensors x 8T equal budget",
+  "score": "1W-3L-0T",
+  "wins": 1,
+  "losses": 3,
+  "ties": 0,
+  "cases": [
+    {
+      "sbox": "kuznyechik-pi",
+      "tensor": "g59v2_kuznyechik-pi_422_59501_1797464534",
+      "R": 37,
+      "g59v2": {
+        "A": 74,
+        "AD": 4,
+        "G": 459,
+        "GD": 26,
+        "wall_s": 26.2
+      },
+      "g67": {
+        "A": 74,
+        "AD": 4,
+        "G": 465,
+        "GD": 32,
+        "wall_s": 26.0
+      },
+      "delta_G": 6,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "kuznyechik-pi",
+      "tensor": "g59v2_kuznyechik-pi_422_59502_1797464976",
+      "R": 38,
+      "g59v2": {
+        "A": 75,
+        "AD": 4,
+        "G": 441,
+        "GD": 28,
+        "wall_s": 26.0
+      },
+      "g67": {
+        "A": 75,
+        "AD": 4,
+        "G": 449,
+        "GD": 29,
+        "wall_s": 25.7
+      },
+      "delta_G": 8,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "tensor": "g59v2_whirlpool-sbox_422_59601_1797465313",
+      "R": 38,
+      "g59v2": {
+        "A": 75,
+        "AD": 4,
+        "G": 448,
+        "GD": 32,
+        "wall_s": 25.9
+      },
+      "g67": {
+        "A": 75,
+        "AD": 4,
+        "G": 451,
+        "GD": 29,
+        "wall_s": 25.5
+      },
+      "delta_G": 3,
+      "outcome": "G59_WIN"
+    },
+    {
+      "sbox": "whirlpool-sbox",
+      "tensor": "g59v2_whirlpool-sbox_422_59602_1797465660",
+      "R": 38,
+      "g59v2": {
+        "A": 75,
+        "AD": 4,
+        "G": 461,
+        "GD": 28,
+        "wall_s": 26.0
+      },
+      "g67": {
+        "A": 75,
+        "AD": 4,
+        "G": 460,
+        "GD": 28,
+        "wall_s": 25.6
+      },
+      "delta_G": -1,
+      "outcome": "G67_WIN"
+    }
+  ]
+}

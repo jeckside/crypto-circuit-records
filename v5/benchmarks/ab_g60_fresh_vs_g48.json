@@ -1,0 +1,280 @@
+{
+  "benchmark": "G60 boolhyperflux_v2 (OP13+14+15) vs V4 G48-v3 on 10 fresh unpolished G61 basins",
+  "protocol": "10 fresh G61 conjugated basins x 8s x 1T non-competing equal Win32 CPU-s at native max_ad",
+  "score": "5W-3L-2T",
+  "wins": 5,
+  "losses": 3,
+  "ties": 2,
+  "cases": [
+    {
+      "sbox": "aes-sbox",
+      "seed": "aes-invsbox-a28-ad4-g129-gd23-xx101-52.circ__to__aes-sbox__aut1070_r3_g141.slp",
+      "init": [
+        28,
+        4,
+        141,
+        30
+      ],
+      "v4": [
+        28,
+        4,
+        136,
+        28,
+        14630
+      ],
+      "g60": [
+        28,
+        4,
+        134,
+        30,
+        14330
+      ],
+      "c4": 7.64,
+      "c5": 7.86,
+      "outcome": "G60_WIN"
+    },
+    {
+      "sbox": "aes-sbox",
+      "seed": "aria-s2-a32-ad5-g106-gd27-xx74-6.circ__to__aes-sbox__aut363_255_tight_g106.slp",
+      "init": [
+        32,
+        5,
+        106,
+        34
+      ],
+      "v4": [
+        32,
+        5,
+        105,
+        26,
+        28826
+      ],
+      "g60": [
+        32,
+        5,
+        105,
+        26,
+        29565
+      ],
+      "c4": 7.81,
+      "c5": 7.83,
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "seed": "aes-invsbox-a28-ad4-g129-gd23-xx101-52.circ__to__aes-invsbox__aut1245_r7_g143.slp",
+      "init": [
+        28,
+        4,
+        143,
+        26
+      ],
+      "v4": [
+        28,
+        4,
+        135,
+        26,
+        16271
+      ],
+      "g60": [
+        28,
+        4,
+        136,
+        28,
+        17585
+      ],
+      "c4": 7.86,
+      "c5": 7.86,
+      "outcome": "V4_WIN"
+    },
+    {
+      "sbox": "aes-invsbox",
+      "seed": "aria-s2-a32-ad5-g106-gd27-xx74-6.circ__to__aes-invsbox__aut434_r3_g116.slp",
+      "init": [
+        32,
+        5,
+        116,
+        30
+      ],
+      "v4": [
+        32,
+        5,
+        111,
+        29,
+        28294
+      ],
+      "g60": [
+        32,
+        5,
+        110,
+        28,
+        28258
+      ],
+      "c4": 7.83,
+      "c5": 7.92,
+      "outcome": "G60_WIN"
+    },
+    {
+      "sbox": "clefia-s1",
+      "seed": "aes-invsbox-a28-ad4-g129-gd23-xx101-52.circ__to__clefia-s1__aut1038_255_minG_g136.slp",
+      "init": [
+        28,
+        4,
+        136,
+        29
+      ],
+      "v4": [
+        28,
+        4,
+        132,
+        28,
+        15566
+      ],
+      "g60": [
+        28,
+        4,
+        133,
+        25,
+        15809
+      ],
+      "c4": 7.86,
+      "c5": 7.84,
+      "outcome": "V4_WIN"
+    },
+    {
+      "sbox": "clefia-s1",
+      "seed": "aria-s2-a32-ad5-g106-gd27-xx74-6.circ__to__clefia-s1__aut120_r5_g111.slp",
+      "init": [
+        32,
+        5,
+        111,
+        23
+      ],
+      "v4": [
+        32,
+        5,
+        107,
+        25,
+        27090
+      ],
+      "g60": [
+        32,
+        5,
+        107,
+        22,
+        28520
+      ],
+      "c4": 7.83,
+      "c5": 7.88,
+      "outcome": "G60_WIN"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "seed": "aes-invsbox-a28-ad4-g129-gd23-xx101-52.circ__to__sm4-sbox__aut1099_r4_g139.slp",
+      "init": [
+        28,
+        4,
+        139,
+        27
+      ],
+      "v4": [
+        28,
+        4,
+        137,
+        22,
+        14584
+      ],
+      "g60": [
+        28,
+        4,
+        136,
+        23,
+        14560
+      ],
+      "c4": 7.91,
+      "c5": 7.86,
+      "outcome": "G60_WIN"
+    },
+    {
+      "sbox": "sm4-sbox",
+      "seed": "aria-s2-a32-ad5-g106-gd27-xx74-6.circ__to__sm4-sbox__aut214_r7_g115.slp",
+      "init": [
+        32,
+        5,
+        115,
+        30
+      ],
+      "v4": [
+        32,
+        5,
+        109,
+        24,
+        26558
+      ],
+      "g60": [
+        32,
+        5,
+        109,
+        24,
+        26445
+      ],
+      "c4": 7.83,
+      "c5": 7.73,
+      "outcome": "TIE"
+    },
+    {
+      "sbox": "camellia-s1",
+      "seed": "aes-invsbox-a28-ad4-g129-gd23-xx101-52.circ__to__camellia-s1__aut1599_r3_g140.slp",
+      "init": [
+        28,
+        4,
+        140,
+        28
+      ],
+      "v4": [
+        28,
+        4,
+        136,
+        22,
+        14336
+      ],
+      "g60": [
+        28,
+        4,
+        137,
+        22,
+        13979
+      ],
+      "c4": 7.89,
+      "c5": 7.8,
+      "outcome": "V4_WIN"
+    },
+    {
+      "sbox": "camellia-s1",
+      "seed": "aria-s2-a32-ad5-g106-gd27-xx74-6.circ__to__camellia-s1__aut720_255_minG_g115.slp",
+      "init": [
+        32,
+        5,
+        115,
+        28
+      ],
+      "v4": [
+        32,
+        5,
+        111,
+        25,
+        27566
+      ],
+      "g60": [
+        32,
+        5,
+        110,
+        27,
+        27202
+      ],
+      "c4": 7.8,
+      "c5": 7.86,
+      "outcome": "G60_WIN"
+    }
+  ]
+}
